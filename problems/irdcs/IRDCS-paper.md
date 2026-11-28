@@ -2,6 +2,8 @@
 
 [**Kimi**](https://x.com/KimiKnowsNothin) · [@KimiKnowsNothin](https://x.com/KimiKnowsNothin) | 28 November 2026 | Computational research note
 
+[Paper (PDF)](IRDCS-paper.pdf) · [Problem page](README.md) · [Verification audit](AUDIT.md)
+
 ## Abstract
 An incongruent restricted disjoint covering system (IRDCS) partitions a finite interval into full residue classes with distinct moduli, each meeting the interval at least twice. We give a computer-assisted proof that its heft, the sum of its reciprocal moduli, is at least 0.9862616. This answers the MathOverflow question of whether the heft can be below 0.98. A 55-class system on 146 points gives an explicit upper bound of 0.986516183796459… on the global infimum. The computational inequalities and the finite witness can be checked with exact rational arithmetic.
 
@@ -20,7 +22,7 @@ $$ d\left(\sum_{t\in s+2d\mathbb{Z}} w(t)-p(d)\right)\leq C. \qquad (1) $$
 ![Exact point weight and modulus penalty](figures/certificate-functions.svg)
 *Figure 1. The certificate functions w(t) and p(d), reconstructed directly from the integer nodal arrays in the verifier. Both are piecewise linear; the panels use independent vertical scales.*
 
-## 2.1. Verification of the progression inequality
+### 2.1. Verification of the progression inequality
 If k lattice points lie in the interval, reflect them so the midpoint s of the extreme points is nonnegative. The points have coordinates s+(2i−k+1)d, for i = 0,…,k−1. The closure of the admissible domain satisfies
 $$ \frac{1}{k+1}\leq d\leq\frac{1}{k-1},\qquad 0\leq s\leq\min\{1-(k-1)d,(k+1)d-1\}. $$
 For fixed d the point sum is piecewise linear in s, so a maximum occurs on a boundary or where one point crosses a knot of w. Restriction to each such line gives a piecewise quadratic objective in d after multiplication by d. The verifier checks segment endpoints and any interior critical point with rational comparisons. It uses p for k = 2,…,5, and zero penalty for k = 6,…,14, which gives a stronger inequality for those ranks.

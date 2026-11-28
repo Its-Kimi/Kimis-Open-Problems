@@ -35,7 +35,7 @@ X = 'https://x.com/KimiKnowsNothin'
 FONT_SOURCES = [
     ('65db142942c21dd5c8267798615a36de858c99e1',
      {'STIXRegular':{'wght':400}, 'STIXSemiBold':{'wght':600}, 'STIXBold':{'wght':700}}),
-    ('f7b444d116d5f00e678abb9f0b2e480869a31718', {'STIXItalic':{'wght':400}}),
+    ('f7b444d116d5f00e678abb9f0b2e480869a31718', {'STIXItalic':{'wght':400}, 'STIXSemiBoldItalic':{'wght':600}}),
     ('351bfabef1444deb578b2e7c3257257962970f82', {'STIXMath':None}),
     ('047c92f6e2212473dc436020afed689527076d44',
      {'InterRegular':{'wght':400,'opsz':14}, 'InterMedium':{'wght':500,'opsz':14},
@@ -106,7 +106,7 @@ BODY_EQ=style('Equation lead',spaceAfter=3.0,keepWithNext=True)
 ABSTRACT=style('Abstract',fontSize=11.6,leading=15.8,spaceAfter=11)
 SEC=style('Section',fontName='STIXBold',fontSize=15.0,leading=18,
           spaceBefore=15,spaceAfter=7,keepWithNext=True)
-SUB=style('Subsection',fontName='STIXBold',fontSize=12.4,leading=15.3,
+SUB=style('Subsection',fontName='STIXItalic',fontSize=12.4,leading=15.3,
           spaceBefore=12,spaceAfter=6,keepWithNext=True)
 REF=style('Reference',fontSize=10.4,leading=14.2,leftIndent=23,firstLineIndent=-23,
           spaceAfter=11)
@@ -163,9 +163,9 @@ class Title(Flowable):
         lines=['Heft bounds for incongruent','restricted disjoint covering systems']
         assert ' '.join(lines)==self.title
         c.setFillColor(INK)
-        c.setFont('STIXSemiBold',27.5)
+        c.setFont('STIXSemiBoldItalic',27.5)
         for i,line in enumerate(lines):
-            assert pdfmetrics.stringWidth(line,'STIXSemiBold',27.5)<=self.width
+            assert pdfmetrics.stringWidth(line,'STIXSemiBoldItalic',27.5)<=self.width
             c.drawString(0,self.height-26-32*i,line)
         baseline=self.height-89
         x=0
@@ -309,9 +309,9 @@ class FigureBlock(Flowable):
         self.drawing=make_figure(name,root,fonts)
         write_svg(name,self.drawing,figdir/(name+'.svg'))
         self.caption=Paragraph(
-            '<font name="InterSemiBold" size="8.6" color="#315FCD">FIGURE '+number+'</font>'
+            '<font name="STIXItalic" color="#315FCD">Figure '+number+'.</font>'
             +'&nbsp;&nbsp;'+format_inline(caption),
-            style('Caption',fontSize=10.4,leading=13.7,textColor=INK,spaceAfter=0))
+            style('Caption',fontName='STIXItalic',fontSize=10.4,leading=13.7,textColor=INK,spaceAfter=0))
     def wrap(self,w,h):
         self.width=w
         self.scale=min(1,w/self.drawing.width)
@@ -399,26 +399,26 @@ def build_document(source,output,cache):
     title=lines[0][2:]
     body=text[text.index('## Abstract'):]
     # Tokenize fenced blocks and mathematical displays before reflowing paragraphs.
-    tokens=re.split(r'(\$\$[\s\S]*?\$\$|~~~sh[\s\S]*?~~~|^!\[[^\n]*\]\(figures/[^\n]+\)\n\*Figure [^\n]+\*|^## [^\n]+)',body,flags=re.M)
+    tokens=re.split(r'(\$\$[\s\S]*?\$\$|~~~sh[\s\S]*?~~~|^!\[[^\n]*\]\(figures/[^\n]+\)\n\*Figure [^\n]+\*|^#{2,3} [^\n]+)',body,flags=re.M)
     blocks=[]
     for tok in tokens:
         tok=tok.strip()
         if not tok: continue
-        if tok.startswith('$$') or tok.startswith('~~~') or tok.startswith('## ') or tok.startswith('!['):
+        if tok.startswith('$$') or tok.startswith('~~~') or re.match(r'^#{2,3} ',tok) or tok.startswith('!['):
             blocks.append(tok)
         else:
             blocks.extend(p.strip() for p in re.split(r'\n\s*\n',tok) if p.strip())
     story=[Title(title)]
     current=None
     for i,block in enumerate(blocks):
-        if block.startswith('## '):
-            current=block[3:]
+        if re.match(r'^#{2,3} ',block):
+            current=block.split(' ',1)[1]
             if current.startswith(('6. Reproduction',)):
                 story.append(PageBreak())
             if current=='Abstract':
                 story.append(Paragraph('ABSTRACT',LABEL))
             else:
-                level=1 if re.match(r'\d+\.\d+\.',current) else 0
+                level=1 if block.startswith('### ') or re.match(r'\d+\.\d+\.',current) else 0
                 story.append(Heading(current,level,'section'+str(i)))
         elif block.startswith('$$'):
             story.append(Equation(block[2:-2].strip(),cache))

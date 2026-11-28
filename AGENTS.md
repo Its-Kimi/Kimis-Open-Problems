@@ -7,16 +7,41 @@
 - Preserve historical papers, certificates and release references. When moving material, update internal links and check that files remain accessible. Record material research milestones in [HISTORY.md](HISTORY.md).
 - Use the public alias Kimi for attribution. Document AI assistance and keep private investigations out of the public tree. A license requires the maintainer’s approval.
 
+
+## Publication navigation and typography
+
+### Paper links
+
+- Prioritize the PDF as the primary human-facing publication link throughout the repository. Label it **Paper (PDF)** in the problem-page navigation.
+- Provide the Markdown version as a secondary, clearly labeled **Paper (agent-friendly)** link. Place it after the PDF, not instead of it. Keep the Markdown file directly accessible through GitHub and raw file retrieval.
+- Both versions must remain synchronized in mathematical content, proof scope, numerical results, figures, references, acknowledgment and verification status. Regenerate and validate the PDF when the source changes.
+- Main catalogue entries must link to their respective problem pages, not directly to papers. Problem pages provide both publication formats and links to research materials and verification evidence.
+- Make the agent-friendly paper genuinely machine-readable: use UTF-8 Markdown, semantic heading levels, selectable prose, explicit LaTeX mathematics, clear theorem statements, textual captions and meaningful figure alt text. Preserve relevant exact values, hypotheses, provenance and verification status in text; do not make a reader or agent reconstruct critical information from an image or PDF layout.
+- Keep navigation links descriptive, stable and resolvable. Link directly to relevant verifiers, audit reports, data and figure-generation code when useful. Preserve immutable historical references and avoid duplicating mathematical content in ways that can drift.
+
+### Italic typography
+
+- Main paper titles: STIX Two Text Semibold Italic (600).
+- Section headings: STIX Two Text Bold (700), upright.
+- Subheadings: STIX Two Text Regular Italic (400).
+- Figure captions: STIX Two Text Regular Italic (400), including the figure label; retain the restrained accent color.
+- Body text: STIX Two Text Regular (400), upright, except where semantic emphasis or mathematical notation calls for italics.
+- Preserve the existing palette, spacing, grid, mathematical notation, and publication design standards. Apply these rules through the deterministic typesetter, not arbitrary manual formatting.
+
+Use italics deliberately to establish an elegant editorial identity while maintaining readability and a clear visual hierarchy. The semantic Markdown heading hierarchy must remain intact; PDF-specific presentation is handled by the typesetter.
+
 ## Paper style · Combo 01
 
 Use this style for new papers and paper revisions.
 
 | Element | Typeface |
 | --- | --- |
-| Title | STIX Two Text — Semibold (600) |
-| Body | STIX Two Text — Regular (400) |
+| Main paper title | STIX Two Text — Semibold Italic (600) |
+| Body | STIX Two Text — Regular (400), upright |
 | Mathematics | STIX Two Math |
-| Section headings | STIX Two Text — Bold (700) |
+| Section headings | STIX Two Text — Bold (700), upright |
+| Subheadings | STIX Two Text — Regular Italic (400) |
+| Figure captions | STIX Two Text — Regular Italic (400) |
 | Metadata | Inter |
 | Code | JetBrains Mono |
 
@@ -33,7 +58,7 @@ Render displayed mathematics with a transparent background so it blends into Sof
 
 - Treat papers as academic publications, not presentations. Favor a single readable text column, restrained hierarchy, generous outer margins, and consistent alignment.
 - Default to Letter (612 × 792 pt), 82 pt side margins, STIX Two Text 11.6 pt body on 15.8 pt leading, and 9 pt paragraph spacing. Use a ragged-right edge rather than forced wide justification.
-- Use STIX Two Text Semibold for a compact, grammatically balanced title (about 27–30 pt), Inter for linked author/date metadata and quiet running heads, and STIX Two Text Bold for headings (15 pt; subsections 12.4 pt).
+- Use STIX Two Text Semibold Italic for a compact, grammatically balanced title (about 27–30 pt), Inter for linked author/date metadata and quiet running heads, upright STIX Two Text Bold for section headings (15 pt), and STIX Two Text Regular Italic for subheadings (12.4 pt) and figure captions (10.4 pt). Body prose remains upright regular.
 - Use Deep Ink for prose and mathematics, Cobalt Blue for links and restrained accents, Slate Gray for metadata, and a light neutral hairline (#D6DCE5). Soft Paper remains the page background; no opaque white boxes.
 - Set displayed equations as native vector mathematics using STIX Two Math, with compatible scalable delimiter glyphs only where necessary. Use real italic variables, upright operators, subscripts, superscripts and consistent display-sized fractions. Allow about 9.5 pt of whitespace above and below each mathematical display. Center mathematical displays and align equation tags at the right margin; keep the introducing sentence with its equation.
 - Differentiate theorem statements with typography and a thin accent rule, not heavy panels. Keep headings with the following content, prevent widows and orphans, and prefer logical section boundaries for page breaks.
@@ -46,7 +71,7 @@ Design references: [Practical Typography — key rules](https://practicaltypogra
 
 ### Canonical paper references and deterministic builds
 
-The approved [IRDCS paper (PDF)](problems/irdcs/IRDCS-paper.pdf) is the canonical visual reference for Combo 01. Its [Markdown source](problems/irdcs/IRDCS-paper.md), [typesetter](problems/irdcs/typeset_paper.py), and [pinned build requirements](problems/irdcs/paper-requirements.txt) are the reference implementation. The [approved spacing revision](https://github.com/Its-Kimi/kimis-open-problems/blob/af74835f19ddf7796740d55e460a63fd7f310b52/problems/irdcs/IRDCS-paper.pdf) is an immutable visual reference.
+The approved [IRDCS paper (PDF)](problems/irdcs/IRDCS-paper.pdf) is the canonical visual reference for Combo 01. Its [Paper (agent-friendly)](problems/irdcs/IRDCS-paper.md), [typesetter](problems/irdcs/typeset_paper.py), and [pinned build requirements](problems/irdcs/paper-requirements.txt) are the reference implementation. The [approved spacing revision](https://github.com/Its-Kimi/kimis-open-problems/blob/af74835f19ddf7796740d55e460a63fd7f310b52/problems/irdcs/IRDCS-paper.pdf) is an immutable historical spacing reference; the current italic typography standard takes precedence.
 
 - Before creating or revising any paper, inspect the canonical PDF at normal reading size and compare its title, metadata, margins, line heights, whitespace, equations, theorem treatments, references, headers, footers, and page-break rhythm. Do not invent a new layout or vary the style between papers. The content determines pagination; the design rules remain fixed.
 - Additional approved papers may be listed here as references for other layouts or mathematical structures. Record their immutable commit links and what each demonstrates. Never treat an arbitrary draft as a reference or silently replace an approved reference.

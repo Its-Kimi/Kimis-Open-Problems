@@ -1,6 +1,6 @@
 # IRDCS heft bounds and extensions
 
-[Back to the catalogue](../../README.md#catalogue) · [Paper (PDF)](IRDCS-paper.pdf) · [Audit](AUDIT.md) · [Archival release](https://github.com/Its-Kimi/kimis-open-problems/releases/tag/irdcs-v0.1.0)
+[Back to the catalogue](../../README.md#catalogue) · [Paper (PDF)](IRDCS-paper.pdf) · [Paper (agent-friendly)](IRDCS-paper.md) · [Audit](AUDIT.md) · [Archival release](https://github.com/Its-Kimi/kimis-open-problems/releases/tag/irdcs-v0.1.0)
 
 ## Original question
 
@@ -10,7 +10,7 @@ Can an incongruent restricted disjoint covering system (IRDCS) have heft below 0
 
 | Result | Status and evidence |
 | --- | --- |
-| Heft below 0.98 | **Resolved.** The [paper](IRDCS-paper.md) and independently replayed [exact verifier](verify_standalone.py) give the stronger universal bound $h\geq0.9862616$. |
+| Heft below 0.98 | **Resolved.** The [paper](IRDCS-paper.pdf) and independently replayed [exact verifier](verify_standalone.py) give the stronger universal bound $h\geq0.9862616$. |
 | Explicit upper bound on the global infimum | **Verified witness.** The [length-146 system](verify_length146.py) has 55 classes and exact rational heft approximately $0.986516183796459$. The finite witness and its heft passed Lean kernel checks in the audit. |
 | Exact asymptotic and global infima | **Partial.** V22 proposes $H_*=\log(bdfh/(aceg))\approx0.98626919248130224684$. The root enclosure, exact dual value, spectral certificate, and finite exclusion checks were replayed. The final positive-density residual and exact strengthened hinge replays remain pending. The asymptotic identification relies on the continuum feasibility and rounding arguments. |
 | Arithmetic nature and attainment | The dossier derives transcendence of the candidate from the isolated algebraic root via Hermite–Lindemann. Finite hefts are rational. Nonattainment of the global infimum follows if its equality with the candidate is established. |
