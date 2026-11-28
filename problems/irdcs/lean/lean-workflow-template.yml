@@ -1,0 +1,20 @@
+name: Lean audit
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build: true
+          lint: false
+      - name: Audit declarations and assumptions
+        run: lake env lean Audit.lean | tee lean-audit.log
+      - name: Reject proof placeholders or extra axioms in project source
+        run: |
+          python3 check_no_placeholders.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-audit-log
+          path: lean-audit.log
