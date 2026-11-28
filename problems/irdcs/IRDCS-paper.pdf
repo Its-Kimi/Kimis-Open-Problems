@@ -719,7 +719,7 @@ startxref
 
 7 0 obj
 <<
-/Annots [57 0 R] /Contents 53 0 R /MediaBox [ 0 0 612 792 ] /Parent 52 0 R /Resources <<
+/Annots [57 0 R 58 0 R] /Contents 53 0 R /MediaBox [ 0 0 612 792 ] /Parent 52 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ] /XObject <<
 /FormXob.010d6eba842c0c75274f2e2b074ed7e5 5 0 R /FormXob.e5c5081ce13a120ceb82a4ed0555f150 3 0 R
 >>
@@ -730,7 +730,7 @@ startxref
 >>
 endobj
 53 0 obj
-<< /Length 4109 >>
+<< /Length 4272 >>
 stream
 1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
 q
@@ -758,7 +758,7 @@ q
 1 0 0 1 74 654 cm
 q
 .392157 .454902 .545098 rg
-BT 1 0 0 1 0 4 Tm /F2+0 9 Tf 13 TL .192157 .372549 .803922 rg (Kimi) Tj .392157 .454902 .545098 rg ( | 28 November 2026 | Computational research note) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2+0 9 Tf 13 TL .192157 .372549 .803922 rg .192157 .372549 .803922 RG .23 w 2 Tr (Kimi) Tj 0 Tr .392157 .454902 .545098 rg ( ) Tj /F1 9 Tf (\267) Tj /F2+0 9 Tf ( ) Tj .192157 .372549 .803922 rg (@KimiKnowsNothin) Tj .392157 .454902 .545098 rg ( | 28 November 2026 | Computational research note) Tj T* ET
 Q
 Q
 q
@@ -862,15 +862,20 @@ endobj
 57 0 obj
 << /Type /Annot /Subtype /Link /Rect [ 74.0000 655.8291 92.2900 664.8291 ] /Border [0 0 0] /A << /S /URI /URI (https://x.com/KimiKnowsNothin) >> /P 7 0 R >>
 endobj
+58 0 obj
+<< /Type /Annot /Subtype /Link /Rect [ 99.8545 655.8291 183.6539 664.8291 ] /Border [0 0 0] /A << /S /URI /URI (https://x.com/KimiKnowsNothin) >> /P 7 0 R >>
+endobj
 xref
 7 1
 0000341991 00000 n 
 53 1
-0000342314 00000 n 
+0000342321 00000 n 
 57 1
-0000346476 00000 n 
+0000346646 00000 n 
+58 1
+0000346819 00000 n 
 trailer
-<< /Size 58 /Root 50 0 R /Info 51 0 R /ID [<c1aa12cfdc8809bda45dff43d5ad0e00><c1aa12cfdc8809bda45dff43d5ad0e00>] /Prev 340633 >>
+<< /Size 59 /Root 50 0 R /Info 51 0 R /ID [<c1aa12cfdc8809bda45dff43d5ad0e00><c1aa12cfdc8809bda45dff43d5ad0e00>] /Prev 340633 >>
 startxref
-346649
+346993
 %%EOF
