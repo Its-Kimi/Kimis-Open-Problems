@@ -6,7 +6,7 @@ Google Fonts Git blobs when absent from the local cache. No font files are
 stored in the repository. All equations are embedded vector text.
 """
 from pathlib import Path
-import argparse, base64, hashlib, io, json, re, urllib.request
+import argparse, base64, hashlib, io, json, os, re, subprocess, sys, tempfile, urllib.request
 from xml.sax.saxutils import escape
 from fontTools.ttLib import TTFont as FTFont
 from fontTools.varLib.instancer import instantiateVariableFont
@@ -41,35 +41,47 @@ FONT_SOURCES = [
     ('aa310be8b717fe3774f9444dd89d5f4101cc6d10', {'JetBrainsMono':{'wght':400}})
 ]
 
-def prepare_fonts(cache):
+def prepare_fonts(cache, workdir):
+    """Verify immutable font blobs, then derive fresh deterministic instances."""
     cache.mkdir(parents=True, exist_ok=True)
     for sha, instances in FONT_SOURCES:
-        if all((cache/(name+'.ttf')).exists() for name in instances):
-            continue
-        req = urllib.request.Request(
-            'https://api.github.com/repos/google/fonts/git/blobs/'+sha,
-            headers={'Accept':'application/vnd.github+json','User-Agent':'kop-paper-builder'})
-        with urllib.request.urlopen(req, timeout=60) as response:
-            raw = base64.b64decode(json.load(response)['content'])
-        assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()==sha
-        for name, axes in instances.items():
-            font = FTFont(io.BytesIO(raw))
+        blob=cache/(sha+'.ttf')
+        if not blob.exists():
+            req=urllib.request.Request(
+                'https://api.github.com/repos/google/fonts/git/blobs/'+sha,
+                headers={'Accept':'application/vnd.github+json','User-Agent':'kop-paper-builder'})
+            with urllib.request.urlopen(req,timeout=60) as response:
+                raw=base64.b64decode(json.load(response)['content'])
+            if hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()!=sha:
+                raise ValueError('Font download hash mismatch: '+sha)
+            blob.write_bytes(raw)
+        raw=blob.read_bytes()
+        if hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()!=sha:
+            raise ValueError('Cached font hash mismatch: '+sha)
+        for name,axes in instances.items():
+            font=FTFont(io.BytesIO(raw),recalcTimestamp=False)
             if axes is not None:
-                font = instantiateVariableFont(font,axes,inplace=False)
-            font.save(cache/(name+'.ttf'))
-    for _, instances in FONT_SOURCES:
-        for name in instances:
-            # Variable instances share PostScript names unless explicitly renamed.
-            # Register distinct PDF faces, keeping the underlying outlines intact.
-            font=FTFont(cache/(name+'.ttf'))
+                font=instantiateVariableFont(font,axes,inplace=False)
+            font.recalcTimestamp=False
+            font.save(workdir/(name+'.ttf'),reorderTables=True)
+            # Distinct internal PostScript names prevent accidental face sharing.
             for rec in font['name'].names:
                 if rec.nameID==6:
                     rec.string=('KOP-'+name).encode(rec.getEncoding())
-            target=cache/(name+'.pdf.ttf')
-            font.save(target)
+            target=workdir/(name+'.pdf.ttf')
+            font.save(target,reorderTables=True)
             pdfmetrics.registerFont(TTFont(name,str(target)))
     pdfmetrics.registerFontFamily('STIXRegular',normal='STIXRegular',
         bold='STIXBold',italic='STIXItalic',boldItalic='STIXBold')
+    # Prevent installed system fonts and custom matplotlibrc settings from
+    # influencing the choice of glyphs.
+    mpl.rcdefaults()
+    bundled=(Path(mpl.get_data_path())/'fonts'/'ttf').resolve()
+    fm=font_manager.fontManager
+    fm.ttflist=[entry for entry in fm.ttflist
+                if Path(entry.fname).resolve().is_relative_to(bundled)]
+    fm._findfont_cached.cache_clear()
+    cache=workdir
     font_manager.fontManager.addfont(str(cache/'STIXMath.ttf'))
     font_manager.fontManager.addfont(str(cache/'STIXItalic.ttf'))
     mathfamily=font_manager.FontProperties(fname=str(cache/'STIXMath.ttf')).get_name()
@@ -341,7 +353,14 @@ def ref_paragraph(text):
         +f'<br/><font name="InterRegular" size="8.1"><link href="{escape(url)}" color="#315FCD">{escape(url)}</link></font>',REF)
 
 def build(source,output,cache):
-    prepare_fonts(cache)
+    # A stable epoch is build metadata, not the paper's displayed date.
+    os.environ['SOURCE_DATE_EPOCH']='946684800'
+    with tempfile.TemporaryDirectory(prefix='kop-fonts-') as tmp:
+        workdir=Path(tmp)
+        prepare_fonts(cache,workdir)
+        build_document(source,output,workdir)
+
+def build_document(source,output,cache):
     Equation.registered.clear()
     text=source.read_text(encoding='utf-8')
     lines=text.splitlines()
@@ -384,7 +403,7 @@ def build(source,output,cache):
             story.append(Paragraph(format_inline(paragraph),st))
     frame=Frame(MARGIN,BOTTOM,MEASURE,TOP-BOTTOM,leftPadding=0,rightPadding=0,
         topPadding=0,bottomPadding=0,id='main')
-    doc=BaseDocTemplate(str(output),pagesize=(W,H),pageCompression=1,
+    doc=BaseDocTemplate(str(output),pagesize=(W,H),pageCompression=1,invariant=1,
         title=title,author='Kimi (@KimiKnowsNothin)',
         subject='IRDCS heft bounds — computational research note',
         creator='Kimi’s Open Problems',allowSplitting=1)
@@ -396,6 +415,24 @@ def main():
     p.add_argument('--source',type=Path,default=ROOT/'IRDCS-paper.md')
     p.add_argument('--output',type=Path,default=ROOT/'IRDCS-paper.pdf')
     p.add_argument('--fonts',type=Path,default=Path.home()/'.cache'/'kop-paper-fonts')
+    p.add_argument('--check',action='store_true',
+                   help='Build twice and compare bytes against the reference PDF without modifying it.')
     a=p.parse_args()
-    build(a.source,a.output,a.fonts)
+    if not a.check:
+        build(a.source,a.output,a.fonts)
+        return
+    with tempfile.TemporaryDirectory(prefix='kop-repro-') as tmp:
+        results=[]
+        for seed in ('1','42'):
+            destination=Path(tmp)/('build-'+seed+'.pdf')
+            subprocess.run([sys.executable,str(Path(__file__).resolve()),
+                '--source',str(a.source.resolve()),'--output',str(destination),
+                '--fonts',str(a.fonts.resolve())],
+                env=dict(os.environ,PYTHONHASHSEED=seed),check=True)
+            results.append(destination.read_bytes())
+        if results[0]!=results[1]:
+            raise SystemExit('FAIL: independent builds are not byte-identical.')
+        if results[0]!=a.output.read_bytes():
+            raise SystemExit('FAIL: generated PDF does not match the reference. Review the build environment and inputs.')
+        print('PASS: both builds match the reference SHA-256:',hashlib.sha256(results[0]).hexdigest())
 if __name__=='__main__': main()

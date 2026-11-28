@@ -43,3 +43,23 @@ Render displayed mathematics with a transparent background so it blends into Sof
 - The [IRDCS typesetter](problems/irdcs/typeset_paper.py) is the reference implementation. It builds from the Markdown source, uses pinned font blobs, and requires Python with reportlab, matplotlib, and fonttools. Run it from any working directory.
 
 Design references: [Practical Typography — key rules](https://practicaltypography.com/summary-of-key-rules.html); [Ten simple rules for typographically appealing scientific texts](https://doi.org/10.1371/journal.pcbi.1008458).
+
+### Canonical paper references and deterministic builds
+
+The approved [IRDCS paper (PDF)](problems/irdcs/IRDCS-paper.pdf) is the canonical visual reference for Combo 01. Its [Markdown source](problems/irdcs/IRDCS-paper.md), [typesetter](problems/irdcs/typeset_paper.py), and [pinned build requirements](problems/irdcs/paper-requirements.txt) are the reference implementation. The [approved spacing revision](https://github.com/Its-Kimi/kimis-open-problems/blob/af74835f19ddf7796740d55e460a63fd7f310b52/problems/irdcs/IRDCS-paper.pdf) is an immutable visual reference.
+
+- Before creating or revising any paper, inspect the canonical PDF at normal reading size and compare its title, metadata, margins, line heights, whitespace, equations, theorem treatments, references, headers, footers, and page-break rhythm. Do not invent a new layout or vary the style between papers. The content determines pagination; the design rules remain fixed.
+- Additional approved papers may be listed here as references for other layouts or mathematical structures. Record their immutable commit links and what each demonstrates. Never treat an arbitrary draft as a reference or silently replace an approved reference.
+- Extend or generalize the reference typesetter for new papers when necessary; keep the shared design constants and deterministic behavior. Do not copy IRDCS-specific title breaks or section breaks into unrelated papers.
+- The same source, template, pinned fonts, dependency versions, and reference environment must produce byte-for-byte identical PDFs. Verify this by building twice in separate processes and comparing SHA-256 hashes, not merely by looking at the pages. Never depend on the clock, randomly generated identifiers, system font substitution, mutable remote assets, cache contents, or unpinned software versions.
+- Use the reference environment: CPython 3.13.18 on Linux x86_64; zlib 1.3.1 and Matplotlib FreeType 2.6.1. Install the exact dependencies from the pinned requirements file. The builder checks immutable font blob hashes, regenerates static font instances, restricts font selection to approved or bundled faces, and uses invariant PDF metadata. The publication date comes from the paper, not the build clock.
+- For IRDCS, run the following from the repository root:
+
+```sh
+python -m pip install --only-binary=:all: -r problems/irdcs/paper-requirements.txt
+python problems/irdcs/typeset_paper.py
+python problems/irdcs/typeset_paper.py --check
+```
+
+- For unchanged source, use the non-mutating check alone: `python problems/irdcs/typeset_paper.py --check`. It builds twice with different hash seeds and requires both outputs to match the committed reference PDF exactly. A mismatch is a failed build, not a reason to silently overwrite the reference. For intentional content or design revisions, review the new PDF before approving a replacement, then run the same check.
+- Render every page and compare against the approved reference when the source has not changed. For deliberate edits, inspect the differences and verify all non-target content remains intact. Do not claim cross-platform byte reproducibility unless separately tested. Design changes and reference changes require explicit maintainer approval.

@@ -1,0 +1,15 @@
+# IRDCS reference environment: CPython 3.13.18, Linux x86_64
+# Install these exact versions; prefer binary wheels.
+reportlab==5.1.0
+matplotlib==3.10.9
+fonttools==4.66.1
+numpy==2.3.5
+pillow==13.0.0
+pyparsing==3.3.3
+packaging==26.3
+contourpy==1.4.0
+cycler==0.12.1
+kiwisolver==1.5.1
+python-dateutil==2.9.0.post0
+six==1.17.0
+charset-normalizer==3.5.2
