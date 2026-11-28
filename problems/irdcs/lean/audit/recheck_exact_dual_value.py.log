@@ -1,0 +1,10 @@
+stationary elimination obtained
+PASS exact algebraic endpoint and switch equalities
+PASS rank 2 234 symbolic zeros 17 sec 2.515625238418579
+PASS rank 3 184 symbolic zeros 17 sec 3.5150036811828613
+PASS rank 4 318 symbolic zeros 17 sec 5.419194221496582
+PASS rank 5 234 symbolic zeros 17 sec 6.996577262878418
+PASS exact nonnegative envelope on active bands
+PASS exact algebraic tail k>=41 and uniform background 0.994305970687625
+PASS uniform comparison to rational proxy, error < 2.03e-38
+PASS exact symbolic dual value: integral weight = sum integral envelopes, without using any primal feasibility theorem
