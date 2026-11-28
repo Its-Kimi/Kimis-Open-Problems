@@ -1,0 +1,5 @@
+PASS polynomial kernel degree 0 dimension 4
+PASS polynomial kernel degree 1 dimension 3
+PASS polynomial kernel degree 2 dimension 1
+PASS all eight compatibility equalities as polynomial consequences of E1--E6
+PASS 38 strict exact geometric inequalities

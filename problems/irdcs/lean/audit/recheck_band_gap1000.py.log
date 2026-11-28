@@ -1,0 +1,9 @@
+stationary elimination obtained
+PASS exact algebraic endpoint and switch equalities
+PASS rank 2 80 symbolic zeros 7 sec 0.30989885330200195
+PASS rank 3 48 symbolic zeros 7 sec 0.548541784286499
+PASS rank 4 218 symbolic zeros 7 sec 2.003486394882202
+PASS rank 5 112 symbolic zeros 7 sec 2.7364931106567383
+PASS band-edge slopes > 1/2, interior penalty > 1/2500
+PASS one-sided quadrature budget < 0.4/n^2 for n>=1001, jumps 9.308122175819182 TV2 625.1496163305084
+PASS exact outward scan constants

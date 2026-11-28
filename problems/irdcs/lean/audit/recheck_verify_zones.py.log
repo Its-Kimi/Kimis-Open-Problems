@@ -1,0 +1,7 @@
+PASS rank 2 allowed cells 293 excluded cells 775 minimum certified proxy gap 6.8845319168782306e-09
+PASS rank 3 allowed cells 254 excluded cells 579 minimum certified proxy gap 1.9435921706999562e-08
+PASS rank 4 allowed cells 123 excluded cells 564 minimum certified proxy gap 6.884570135028222e-09
+PASS rank 5 allowed cells 178 excluded cells 601 minimum certified proxy gap 1.9435959925149555e-08
+PASS exact slopes and budget; odd-middle slack lower bound 0.45145092879061494 budget upper 0.3879
+PASS even-middle point quadrature lower 0.419208444158692 modulus quadrature upper 0.3879519167492649
+PASS all constants for seven-zone proof at n >= 100000000000000000000
