@@ -8,6 +8,35 @@
 - Use the public alias Kimi for attribution. Document AI assistance and keep private investigations out of the public tree. A license requires the maintainer’s approval.
 
 
+## Research status, extensions, and progressive disclosure
+
+Organize each investigation as **Catalogue → Problem overview → Paper → Detailed research and verification**. Keep the primary discovery immediately visible, and expose more detail only where useful.
+
+### Catalogue and status policy
+
+- Maintain exactly one catalogue row per research problem, with columns **Problem | Field | Research status | Extensions | Lean verification**. Link the problem name to its problem-specific README, never directly to the paper.
+- Research status applies only to the original question or explicitly defined research objective. Extensions describe additional investigated directions independently. Lean verification describes the formal proof scope, not the mathematical result or a successful numerical check.
+- Use the existing custom SVG badges (`assets/resolved.svg`, `assets/partial.svg`, `assets/open.svg`) as clickable links to the relevant problem-page sections: `#main-result`, `#extensions`, and `#lean-verification`. Give each image meaningful alt text. Use an em dash (—) for extensions not investigated; likewise use an em dash when no Lean work has been attempted.
+- **Resolved** means an established answer to the defined objective; **Partial** means substantive but incomplete progress; **Open** means unresolved. For the aggregate Extensions badge, use Resolved only if all investigated objectives are established, Partial when there is substantive progress but at least one investigated objective remains incomplete, and Open when none has been resolved or has established progress. Extension summaries may also specify conditional results or verified certificates. For Lean, distinguish complete end-to-end proofs, checked subresults, conditional theorem statements, uncompiled drafts, and unchecked goals.
+- Never downgrade an established original result because extensions or formalization remain unfinished. Equally, never promote a candidate, conditional argument, finite search, numerical experiment, or unverified proof to a resolved result. A maintainer may conclude an investigation and publish its established results without finishing every extension.
+- Check claims against the actual proof, exact verifier, audit and Lean statement. Distinguish current runs from historical logs, and mathematical implications from executable arithmetic. Status upgrades require adequate evidence, not merely an attractive presentation or an axiom/placeholder scan.
+
+### Problem-specific landing pages
+
+Use this hierarchy consistently: title and compact navigation; original problem and source; **Main result**; additional established results; **Extensions**; verification and reproduction (including **Lean verification** when applicable); research materials and references. Use stable heading anchors matching the catalogue.
+
+- Put the main theorem or discovery near the top, with a precise result, status, and direct proof/evidence links. Provide **Paper (PDF)** first and **Paper (agent-friendly)** second. Readers should not need to understand the file tree to find the research.
+- Separate additional established results from open, partial, conditional, or conjectural extensions. Give each significant extension a concise objective, principal progress, precise status and direct link to its proof, certificate, formalization, or detailed research section.
+- Prefer short paragraphs, succinct lists and only genuinely useful tables. Do not copy entire derivations, raw logs, or lengthy experiments into the landing page. Provide reproduction commands and describe what they do and do not establish.
+
+### Publication and supporting research
+
+- When relevant, include a concise **Further results and extensions** section in both paper formats. For each significant extension, identify the mathematical objective, principal result/progress, exact mathematical and verification status, and a direct link to the supporting material. Keep established and conditional claims distinct.
+- The main theorem and supporting argument must remain complete, rigorous and independently assessable; identify and reference every essential external dependency, certificate and verifier precisely. The extension summary does not replace the detailed research and must not imply that pending obligations are discharged.
+- Preserve detailed proofs, experiments, intermediate results, certificates, computational searches, archived releases and unfinished investigations under the corresponding problem directory. Do not remove research merely because it is not included in the publication. Link descriptively to existing materials; avoid unnecessary new files and duplication.
+- Maintain direct raw-file access and update the root `llms.txt` agent reading index when publication structure or evidence links change. The agent-friendly Markdown is canonical publication text; the PDF is the human-facing typeset edition. Maintain consistent mathematical content and verification status.
+- Apply the existing scientific visualization, typography, palette, spacing, and deterministic-build standards. Check every changed internal link and section anchor, external reference availability where possible, mathematical statements and evidence status, publication synchronization, full PDF rendering and reproducibility before committing. Report inaccessible sources, unfinished verification or untested environments rather than claiming validation that was not performed.
+
 ## Publication navigation and typography
 
 ### Paper links
@@ -72,7 +101,7 @@ Design references: [Practical Typography — key rules](https://practicaltypogra
 
 ### Canonical paper references and deterministic builds
 
-The approved [IRDCS paper (PDF)](problems/irdcs/IRDCS-paper.pdf) is the canonical visual reference for Combo 01. Its canonical text source, [Paper (agent-friendly)](problems/irdcs/IRDCS-paper.md), [typesetter](problems/irdcs/typeset_paper.py), and [pinned build requirements](problems/irdcs/paper-requirements.txt) are the reference implementation. The [approved spacing revision](https://github.com/Its-Kimi/kimis-open-problems/blob/af74835f19ddf7796740d55e460a63fd7f310b52/problems/irdcs/IRDCS-paper.pdf) is an immutable historical spacing reference; the current italic typography standard takes precedence.
+The approved [IRDCS paper (PDF)](problems/irdcs/IRDCS-paper.pdf) is the canonical visual reference for Combo 01. Its canonical text source, [Paper (agent-friendly)](problems/irdcs/IRDCS-paper.md), [typesetter](problems/irdcs/typeset_paper.py), and [pinned build requirements](problems/irdcs/paper-requirements.txt) are the reference implementation. The [approved spacing revision](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/af74835f19ddf7796740d55e460a63fd7f310b52/problems/irdcs/IRDCS-paper.pdf) is an immutable historical spacing reference; the current italic typography standard takes precedence.
 
 - Before creating or revising any paper, inspect the canonical PDF at normal reading size and compare its title, metadata, margins, line heights, whitespace, equations, theorem treatments, references, headers, footers, and page-break rhythm. Do not invent a new layout or vary the style between papers. The content determines pagination; the design rules remain fixed.
 - Additional approved papers may be listed here as references for other layouts or mathematical structures. Record their immutable commit links and what each demonstrates. Never treat an arbitrary draft as a reference or silently replace an approved reference.

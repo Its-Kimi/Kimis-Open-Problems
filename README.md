@@ -8,10 +8,12 @@ For AI agents and automated readers: follow the catalogue to the problem page, t
 
 ## Catalogue
 
-| Problem | Field | Research status | Lean verification |
-| --- | --- | --- | --- |
-| [IRDCS heft bounds and extensions](problems/irdcs/README.md) | Number theory · Combinatorics | <img src="assets/partial.svg" alt="Partial" width="58"> | <img src="assets/partial.svg" alt="Partial Lean verification" width="58"> |
+| Problem | Field | Research status | Extensions | Lean verification |
+| --- | --- | :---: | :---: | :---: |
+| [IRDCS heft bounds and extensions](problems/irdcs/README.md) | Number theory · Combinatorics | [![Resolved](assets/resolved.svg)](problems/irdcs/README.md#main-result) | [![Partial extensions](assets/partial.svg)](problems/irdcs/README.md#extensions) | [![Partial Lean verification](assets/partial.svg)](problems/irdcs/README.md#lean-verification) |
 
-**Resolved** — proofs and counterexamples. **Partial** — established progress. **Open** — published ongoing investigations.
+**Research status** describes the original question or defined research objective. **Extensions** and **Lean verification** are assessed independently.
+
+Resolved — established solution. Partial — established progress or incomplete verification. Open — unresolved. An em dash (—) indicates that no extensions have been investigated (or no formalization has been attempted, in the Lean column).
 
 AI assistance is documented in each entry.

@@ -4,25 +4,29 @@
 
 For AI agents, language models, automated readers and mathematical analysis: use the **Paper (agent-friendly)** Markdown as the canonical publication text. Read the raw file rather than extracting the PDF or relying on catalogue summaries. The PDF is the human-facing typeset edition.
 
-Read the paper's exact statements, hypotheses and scope, then consult its audit and verifiers before describing a result as proven or formally verified. Distinguish established results, computational certificates, conditional arguments, candidate values and open verification tasks.
+Read the paper's exact statements, hypotheses and scope, then consult its audit and verifiers before describing a result as proven or formally verified. Distinguish established results, computational certificates, conditional arguments, candidate values and open verification tasks. Research status for the original objective, extensions, computational verification and formal Lean verification are independent. A resolved original question is not downgraded by unfinished extensions or partial formalization.
 
 ## Catalogue and reading instructions
 
-- [Catalogue](https://raw.githubusercontent.com/Its-Kimi/kimis-open-problems/main/README.md): problem pages and status overview.
-- [Repository guidelines](https://raw.githubusercontent.com/Its-Kimi/kimis-open-problems/main/AGENTS.md): evidence standards, publication formats and reproducible builds.
+- [Catalogue](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/README.md): problem pages and status overview.
+- [Repository guidelines](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/AGENTS.md): evidence standards, publication formats and reproducible builds.
 
 ## IRDCS — incongruent restricted disjoint covering systems
 
-- [Paper (agent-friendly)](https://raw.githubusercontent.com/Its-Kimi/kimis-open-problems/main/problems/irdcs/IRDCS-paper.md): canonical text, exact equations, captions and data provenance. Read first.
-- [Problem page](https://raw.githubusercontent.com/Its-Kimi/kimis-open-problems/main/problems/irdcs/README.md): original question, results and extensions.
-- [Verification audit](https://raw.githubusercontent.com/Its-Kimi/kimis-open-problems/main/problems/irdcs/AUDIT.md): scope, evidence and pending checks.
-- [Exact lower-bound verifier](https://raw.githubusercontent.com/Its-Kimi/kimis-open-problems/main/problems/irdcs/verify_standalone.py): integer/rational certificates and nodal arrays W, P, D.
-- [Exact finite-witness verifier](https://raw.githubusercontent.com/Its-Kimi/kimis-open-problems/main/problems/irdcs/verify_length146.py): 146-point cover, residue-modulus pairs and exact heft.
-- [Lean project](https://raw.githubusercontent.com/Its-Kimi/kimis-open-problems/main/problems/irdcs/lean/README.md): formal verification scope and instructions.
-- [Proof dossier](https://raw.githubusercontent.com/Its-Kimi/kimis-open-problems/main/problems/irdcs/research/IRDCS_complete_proofs.md): broader investigation; distinguish from established publication claims.
-- [Open questions](https://raw.githubusercontent.com/Its-Kimi/kimis-open-problems/main/problems/irdcs/OPEN.md): remaining research questions.
+Status: original question **Resolved** (computer-assisted universal lower bound 0.9862616 > 0.98); extensions **Partial**; Lean verification **Partial**. The proposed exact infimum, rounding-dependent claims, and other open extensions are not established unconditionally. Read Section 6, Further results and extensions, for the current scope.
+
+- [Paper (agent-friendly)](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/IRDCS-paper.md): canonical text, exact equations, captions and data provenance. Read first.
+- [Problem page](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/README.md): original question, main result, additional results, independently assessed extensions, and verification.
+- [Verification audit](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/AUDIT.md): scope, evidence and pending checks.
+- [Exact lower-bound verifier](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/verify_standalone.py): integer/rational certificates and nodal arrays W, P, D.
+- [Exact finite-witness verifier](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/verify_length146.py): 146-point cover, residue-modulus pairs and exact heft.
+- [Lean project](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/lean/README.md): formal verification scope and instructions.
+- [Proof dossier](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/research/IRDCS_complete_proofs.md): detailed V22 candidate, supremum bounds, rounding, extensions, and inherited arguments; distinguish from established publication claims.
+- [Complete research dossier](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/research/IRDCS_complete_research.md): experiments, intermediate and historical results.
+- [Source manifest](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/research/IRDCS_source_manifest.json): inventory of archived supporting material.
+- [Open questions](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/OPEN.md): remaining research questions.
 
 ## Optional
 
-- [Paper (PDF)](https://github.com/Its-Kimi/kimis-open-problems/blob/main/problems/irdcs/IRDCS-paper.pdf): human-facing visual publication.
-- [Figure-generation code](https://raw.githubusercontent.com/Its-Kimi/kimis-open-problems/main/problems/irdcs/paper_figures.py): deterministic visualizations generated from the exact verifier inputs.
+- [Paper (PDF)](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/IRDCS-paper.pdf): human-facing visual publication.
+- [Figure-generation code](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/paper_figures.py): deterministic visualizations generated from the exact verifier inputs.

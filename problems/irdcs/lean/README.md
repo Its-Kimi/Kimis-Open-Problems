@@ -8,17 +8,17 @@ This project supplements, rather than replaces, the original IRDCS research doss
 
 | Module | Contents | Status |
 |---|---|---|
-| `IRDCS/Basic.lean` | Full residue-class partition definition, rational heft, infimum/supremum logic, large-minimum-modulus corollary | Draft proof terms |
-| `IRDCS/Dual.lean` | Finite weak duality, both directions | Draft proof terms |
-| `IRDCS/FiniteCertificates.lean` | Soundness of finite rational certificates | Draft proof terms |
-| `IRDCS/ExampleCertificates.lean` | Exact archived lower/upper certificates at n=23 | Draft proof terms; separately checked arithmetic |
-| `IRDCS/Witness.lean` | Explicit 55-class length-146 witness | Draft decidable proof; separately verified |
-| `IRDCS/Stationary.lean` | All sixteen exact stationary equations, root box, log candidate, endpoint relation | Definition + draft elementary proof; root existence/uniqueness open in Lean |
-| `IRDCS/V22Arithmetic.lean` | Envelope identities, folded-grid moments, parity, signed moment algebra and final contradictions | Draft proof terms |
+| `IRDCS/Basic.lean` | Full residue-class partition definition, rational heft, infimum/supremum logic, large-minimum-modulus corollary | Local compilation reported in the later audit |
+| `IRDCS/Dual.lean` | Finite weak duality, both directions | Local compilation reported in the later audit |
+| `IRDCS/FiniteCertificates.lean` | Soundness of finite rational certificates | Local compilation reported in the later audit |
+| `IRDCS/ExampleCertificates.lean` | Exact archived lower/upper certificates at n=23 | Two length-23 certificates passed later kernel checks |
+| `IRDCS/Witness.lean` | Explicit 55-class length-146 witness | Explicit finite witness and exact heft passed later kernel checks |
+| `IRDCS/Stationary.lean` | All sixteen exact stationary equations, root box, log candidate, endpoint relation | Stationary equations elaborated in an audit copy; root existence/uniqueness open in Lean |
+| `IRDCS/V22Arithmetic.lean` | Envelope identities, folded-grid moments, parity, signed moment algebra and final contradictions | Local compilation reported in the later audit |
 | `IRDCS/Continuum.lean` | Measure LP and rounding/primal specifications | Specifications, not proofs |
-| `IRDCS/Goals.lean` | Conditional V22 theorem and unproved end-to-end goals | Conditional only |
+| `IRDCS/Goals.lean` | Conditional V22 theorem and unproved end-to-end goals | Final implication checked with explicit hypotheses; end-to-end theorem open |
 
-`MainTheoremGoal` is a proposition, not a proved theorem. `V22_conditional` has explicit hypotheses encoding major outstanding proofs. None are asserted as axioms. The absence of `sorry` does not mean the main goal is discharged. The project does not formally prove the original 0.98 problem, the global infimum, or the supremum bounds.
+`MainTheoremGoal` is a proposition, not a proved theorem. `V22_conditional` has explicit hypotheses encoding major outstanding proofs. None are asserted as axioms. The absence of `sorry` does not mean the main goal is discharged. The project does not yet formally prove the original 0.98 problem, the global infimum, or the supremum bounds. The catalogue therefore reports **Resolved** for the original computer-assisted result and **Partial** for Lean verification; these are independent.
 
 ## Build and inspect on a network-enabled Lean installation
 

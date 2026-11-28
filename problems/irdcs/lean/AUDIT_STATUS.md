@@ -1,5 +1,7 @@
 # Verification status — IRDCS Lean addendum
 
+> Historical audit record. The compiler-unavailable statements below describe that earlier audit, not the current repository status. See the [later audit summary](../AUDIT.md) and [Lean overview](README.md) for subsequent local compilation and kernel checks.
+
 ## Scope and trust boundary
 
 The original research is preserved unchanged. The new Lean files are an attempt to express the claims precisely and prove elementary links in the proposed argument. The compiler was unavailable, so **zero Lean kernel-verified theorems are claimed**. The principal proposition `MainTheoremGoal` has not been proved. A successful build of the conditional theorem alone would not prove it either.

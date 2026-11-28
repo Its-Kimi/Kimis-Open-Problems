@@ -182,6 +182,20 @@ class Title(Flowable):
         c.line(0,5,self.width,5)
 
 def format_inline(text, links=True):
+    # Publication links are semantic Markdown; render their labels as live links.
+    # Split before applying inline mathematical styling to ordinary text.
+    if links:
+        matches=list(re.finditer(r'\[([^\[\]\n]+)\]\((https://[^\s)]+)\)',text))
+        if matches:
+            parts=[]; last=0
+            for match in matches:
+                parts.append(format_inline(text[last:match.start()],links=True))
+                label,url=match.groups()
+                parts.append('<link href="'+escape(url, {'"':'&quot;'})+'" color="#315FCD">'
+                             +format_inline(label,links=False)+'</link>')
+                last=match.end()
+            parts.append(format_inline(text[last:],links=True))
+            return ''.join(parts)
     # Keep textual content intact; apply math fonts, subscripts and cross-links.
     tokens=re.compile(
         r'(\[[123]\]|\([123]\)|(?<![A-Za-z_])(?:max|[A-Za-z]{1,2})_(?:\{[^}]+\}|[A-Za-z0-9]+)(?![A-Za-z_])'
@@ -355,7 +369,7 @@ class Code(Flowable):
                 script_name=line[7:]
                 start=15+pdfmetrics.stringWidth('python ','JetBrainsMono',9.5)
                 width=pdfmetrics.stringWidth(script_name,'JetBrainsMono',9.5)
-                c.linkURL('https://github.com/Its-Kimi/kimis-open-problems/blob/main/problems/irdcs/'+script_name,
+                c.linkURL('https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/'+script_name,
                     (start,baseline-2,start+width,baseline+9),relative=1,thickness=0)
 
 class Heading(Paragraph):
@@ -378,10 +392,11 @@ def ref_paragraph(text):
     idx=number[1:]
     citation,url=rest.rsplit(' https://',1)
     url='https://'+url
-    # Full URLs are preserved; typography distinguishes them from citations.
+    # Full URLs remain link destinations; use a concise readable label if needed.
+    display_url=url if pdfmetrics.stringWidth(url,'InterRegular',8.1)<=MEASURE-23 else 'Open source'
     return Paragraph(f'<a name="ref{idx}"/><font name="InterMedium" color="#315FCD" size="9">[{idx}]</font>'
         + '&nbsp;&nbsp;'+escape(citation)
-        +f'<br/><font name="InterRegular" size="8.1"><link href="{escape(url)}" color="#315FCD">{escape(url)}</link></font>',REF)
+        +f'<br/><font name="InterRegular" size="8.1"><link href="{escape(url)}" color="#315FCD">{escape(display_url)}</link></font>',REF)
 
 def build(source,output,cache):
     # A stable epoch is build metadata, not the paper's displayed date.
@@ -413,7 +428,7 @@ def build_document(source,output,cache):
     for i,block in enumerate(blocks):
         if re.match(r'^#{2,3} ',block):
             current=block.split(' ',1)[1]
-            if current.startswith(('6. Reproduction',)):
+            if current.startswith(('6. Further results','7. Reproduction')):
                 story.append(PageBreak())
             if current=='Abstract':
                 story.append(Paragraph('ABSTRACT',LABEL))

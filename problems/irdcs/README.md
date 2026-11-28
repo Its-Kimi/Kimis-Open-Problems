@@ -1,49 +1,74 @@
 # IRDCS heft bounds and extensions
 
-[Back to the catalogue](../../README.md#catalogue) · [Paper (PDF)](IRDCS-paper.pdf) · [Paper (agent-friendly)](IRDCS-paper.md) · [Audit](AUDIT.md) · [Archival release](https://github.com/Its-Kimi/kimis-open-problems/releases/tag/irdcs-v0.1.0)
+[Catalogue](../../README.md#catalogue) · **[Paper (PDF)](IRDCS-paper.pdf)** · [Paper (agent-friendly)](IRDCS-paper.md) · [Verification audit](AUDIT.md)
 
-**For AI agents and automated readers:** read [Paper (agent-friendly)](IRDCS-paper.md) first, preferably as [raw Markdown](https://raw.githubusercontent.com/Its-Kimi/kimis-open-problems/main/problems/irdcs/IRDCS-paper.md). It is the canonical publication text; the PDF is the human-facing typeset edition. Check the [verification audit](AUDIT.md) and linked exact verifiers before judging the strength or status of a result.
+[Main result](#main-result) · [Extensions](#extensions) · [Verification](#verification-and-reproduction) · [Research materials](#research-materials-and-references)
 
-## Original question
+## Original problem
 
-Can an incongruent restricted disjoint covering system (IRDCS) have heft below 0.98? An IRDCS partitions a finite integer interval into full residue classes with distinct moduli, each containing at least two interval points. Its heft is the sum of the reciprocal moduli. For existence questions, exclude the single modulus-1 class.
+Can an incongruent restricted disjoint covering system (IRDCS) have heft below $0.98$?
 
-## Main results
+An IRDCS partitions a finite integer interval into full residue classes with distinct positive moduli, each containing at least two points. Its heft is $h=\sum_R 1/m_R$, where $m_R$ is the modulus of class $R$. Exclude the single modulus-1 class for nontrivial existence questions.
 
-| Result | Status and evidence |
-| --- | --- |
-| Heft below 0.98 | **Resolved.** The [paper](IRDCS-paper.pdf) and independently replayed [exact verifier](verify_standalone.py) give the stronger universal bound $h\geq0.9862616$. |
-| Explicit upper bound on the global infimum | **Verified witness.** The [length-146 system](verify_length146.py) has 55 classes and exact rational heft approximately $0.986516183796459$. The finite witness and its heft passed Lean kernel checks in the audit. |
-| Exact asymptotic and global infima | **Partial.** V22 proposes $H_*=\log(bdfh/(aceg))\approx0.98626919248130224684$. The root enclosure, exact dual value, spectral certificate, and finite exclusion checks were replayed. The final positive-density residual and exact strengthened hinge replays remain pending. The asymptotic identification relies on the continuum feasibility and rounding arguments. |
-| Arithmetic nature and attainment | The dossier derives transcendence of the candidate from the isolated algebraic root via Hermite–Lindemann. Finite hefts are rational. Nonattainment of the global infimum follows if its equality with the candidate is established. |
+Source: [Gerry Myerson's MathOverflow question](https://mathoverflow.net/a/499017); see also [Myerson, Poon and Simpson (2009)](https://doi.org/10.1016/j.disc.2009.02.002).
+
+## Main result
+
+<img src="../../assets/resolved.svg" alt="Research status: Resolved" width="70">
+
+**No. Every IRDCS satisfies the stronger universal bound**
+
+$$h\geq\frac{1232827}{1250000}=0.9862616>0.98.$$
+
+The paper proves this by a progression inequality, shift averaging, exact quadrature and finite certificates. The computer-assisted proof uses exact rational and integer arithmetic; it does not depend on the proposed rounding theorem or exact-infimum candidate.
+
+[Read the proof (§§1–4)](IRDCS-paper.pdf) · [Canonical proof text](IRDCS-paper.md#1-problem-and-main-theorem) · [Exact verifier](verify_standalone.py)
+
+## Additional established results
+
+- **Explicit upper bound for the infimum.** A verified cover of length 146 with 55 classes has heft approximately $0.986516183796459$. Its exact rational value gives an upper bound for the global infimum. [Witness and exact heft](verify_length146.py) · [Lean witness](lean/IRDCS/Witness.lean).
+- **Universal upper bound for the supremum.** The computer-assisted bound $H_{\sup}\leq1.0823$ was reproduced in the recorded audit. This bound does not require the proposed rounding theorem. [Supremum proof and certificates](research/IRDCS_complete_proofs.md#supremum-v1-full-current-manuscript) · [Audit](AUDIT.md#reproduced-checks).
 
 ## Extensions
 
-| Question | Status and evidence |
-| --- | --- |
-| Arbitrarily large minimum modulus | **Conditional.** The proposed V11 rounding theorem yields $m_{\min}\geq cn$ along sufficiently large even lengths for a positive $c$. |
-| Supremum of finite heft | **Partial.** The exact verifier reproduced the unconditional upper bound $\sup h\leq1.0823$. The finite lower bound $\sup h>1.0815245285$ uses the proposed bidirectional rounding. An exact supremum value remains open in this audit. |
-| Continuum maximum | **Computational certificates.** The archived primal and dual certificates bound $C_{\max}$ between $1.0815245285$ and $1.08222081$, strictly. Identification with the asymptotic finite maximum depends on rounding. |
-| At least three hits in every class | **Open.** See the [nontrivial three-hit question](OPEN.md). A reported external search through length 107 does not settle existence, and the larger exclusions were not independently certified in this audit. |
-| Multidimensional analogue | **Open.** The dossier defers the formulation and records no theorem. |
+<img src="../../assets/partial.svg" alt="Extensions: Partial" width="58">
+
+The original question is resolved independently of these additional directions. Write $H_{\inf}$ and $H_{\sup}$ for the global infimum and supremum of finite hefts.
+
+- **Exact infimum (asymptotic and global) — Partial.** V22 proposes $H_*\approx0.98626919248130224684$. Several exact certificates were replayed, but the positive-density residual, exact strengthened hinge replay and analytic dependencies remain outstanding. The dossier derives transcendence of the candidate from its algebraic definition; nonattainment of the actual infimum depends on establishing equality with that candidate. [V22 proof and obligations](research/IRDCS_complete_proofs.md#v22-complete-proposed-all-length-proof) · [Audit](AUDIT.md#outstanding-checks).
+- **Arbitrarily large minimum modulus — Conditional.** V11 would yield covers with $m_{\min}\geq cn$ for a fixed $c>0$ and all sufficiently large even $n$. The repair and absorption argument still needs verification. [Extension III](research/IRDCS_complete_proofs.md#iii-arbitrarily-large-minimum-modulus) · [Rounding proof](research/IRDCS_complete_proofs.md#v11-asymptotic-rounding-spectral-repair-and-absorption).
+- **Exact supremum and continuum maximum — Partial.** Exact computational certificates bound the continuum maximum strictly between $1.0815245285$ and $1.08222081$. The proposed transfer of the lower bound to finite systems depends on objective-preserving rounding; exact optimality and attainment remain open. [Supremum V1](research/IRDCS_complete_proofs.md#supremum-v1-full-current-manuscript) · [Certificate archive](research/archives/irdcs_supremum_v1.zip).
+- **At least three hits per class — Open.** A nontrivial three-hit cover has not been established here. The dossier records an external search reporting exclusion of primitive lengths through 107, without independently certified proof traces for its larger runs. [Open question](OPEN.md#three-hit-irdcs) · [Search evidence](research/IRDCS_complete_proofs.md#external-evidence-and-reduction) · [Exact finite model](research/IRDCS_complete_proofs.md#exact-finite-feasibility-model).
+- **Multidimensional generalization — Open.** Candidate formulations are recorded, but no theorem or numerical certificate is claimed. [Extension VII](research/IRDCS_complete_proofs.md#vii-multidimensional-generalization).
 
 ## Verification and reproduction
 
-From this directory, run:
+### Computational verification
 
-```sh
+The main lower bound and finite witness use standalone, exact-arithmetic Python verifiers. Run from this directory (do not disable assertions):
+
+~~~sh
 python verify_standalone.py
 python verify_length146.py
-```
+~~~
 
-The first script uses exact rational and integer arithmetic to check the universal bound. The second checks the finite witness and its exact heft. The [audit](AUDIT.md) records which further certificates were replayed.
+[Recorded verification audit](AUDIT.md) distinguishes completed checks, conditional arguments and outstanding tasks. Certificate checks do not substitute for the analytic implications on which a theorem depends.
 
-The [Lean project](lean/README.md) pins Lean and mathlib v4.19.0 and gives the Lake commands. Selected finite certificates, duality and arithmetic modules passed kernel checks. The final V22 implication was checked with explicit hypotheses, and the full Lake build and unconditional V22 theorem remain unverified.
+### Lean verification
 
-## Sources and research materials
+<img src="../../assets/partial.svg" alt="Lean verification: Partial" width="58">
 
-- [Original questions on MathOverflow](https://mathoverflow.net/a/499017)
-- [Myerson, Poon and Simpson, *Incongruent restricted disjoint covering systems*](https://www.sciencedirect.com/science/article/pii/S0012365X09000399)
-- [Proof dossier](research/IRDCS_complete_proofs.md) · [Research dossier](research/IRDCS_complete_research.md) · [Original source archive and certificates](https://github.com/Its-Kimi/kimis-open-problems/releases/tag/irdcs-v0.1.0)
+Selected finite-model, duality and arithmetic modules passed a local Lean 4.19 audit. The two length-23 certificates and the exact length-146 witness passed kernel checks. The universal original lower bound and the unconditional V22 theorem have not been formally proved end to end; a full Lake build remains unverified.
 
-Research by [Kimi](https://x.com/KimiKnowsNothin). AI assisted the computational research, verification audit and preparation of the paper.
+[Lean project and build instructions](lean/README.md) · [Formal goals and hypotheses](lean/IRDCS/Goals.lean) · [Audit details](AUDIT.md#lean-419)
+
+## Research materials and references
+
+- [Proof dossier](research/IRDCS_complete_proofs.md) — V22, supremum, extensions, inherited arguments and reproduction instructions.
+- [Complete research dossier](research/IRDCS_complete_research.md) — experiments, intermediate results and historical investigations.
+- [Source manifest](research/IRDCS_source_manifest.json) · [Certificate archives](research/archives/) · [Archival release](https://github.com/Its-Kimi/Kimis-Open-Problems/releases/tag/irdcs-v0.1.0).
+- [Original MathOverflow discussion](https://mathoverflow.net/a/499017) · [Foundational paper (2009)](https://doi.org/10.1016/j.disc.2009.02.002).
+
+For agents: [raw canonical Markdown](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/IRDCS-paper.md) contains the proof, exact notation and verification scope; use the audit and verifiers rather than inferring status from a badge.
+
+Research by [Kimi](https://x.com/KimiKnowsNothin). AI assistance is documented in the paper.

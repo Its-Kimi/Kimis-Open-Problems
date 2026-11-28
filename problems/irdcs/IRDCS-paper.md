@@ -10,7 +10,7 @@ This Markdown file is the canonical publication text for AI agents, automated re
 An incongruent restricted disjoint covering system (IRDCS) partitions a finite interval into full residue classes with distinct moduli, each meeting the interval at least twice. We give a computer-assisted proof that its heft, the sum of its reciprocal moduli, is at least 0.9862616. This answers the MathOverflow question of whether the heft can be below 0.98. A 55-class system on 146 points gives an explicit upper bound of 0.986516183796459… on the global infimum. The computational inequalities and the finite witness can be checked with exact rational arithmetic.
 
 ## 1. Problem and main theorem
-Write [n] for the integers from 1 to n. For a residue a modulo m, use the full set of x in [n] with x congruent to a modulo m. An IRDCS selects such sets with distinct moduli and partitions [n], subject to each set having at least two points. This is the finite model of Myerson, Poon, and Simpson [1]. The original question appears in Myerson’s MathOverflow post [2].
+Write [n] for the integers from 1 to n. For a residue a modulo a positive integer m, use the full set of x in [n] with x congruent to a modulo m. An IRDCS selects such sets with distinct moduli and partitions [n], subject to each set having at least two points. The single modulus-1 class is excluded for nontrivial existence questions; the universal lower bound also holds if it is allowed. This is the finite model of Myerson, Poon, and Simpson [1]. The original question appears in Myerson’s MathOverflow post [2].
 
 **Theorem 1.** Every IRDCS has heft at least 1232827/1250000 = 0.9862616.
 
@@ -77,8 +77,32 @@ $$ \frac{141815007225717785884648616779831710277}{143753350989097891060894451413
 Figure 2. The verified 146-point cover. Each row represents one modulus m; dots mark class members and horizontal segments connect them. Each integer x from 1 to 146 appears exactly once. Unused moduli leave gaps.
 [Vector figure](figures/finite-cover.svg) · [Exact residue-modulus pairs (PAIRS)](verify_length146.py). Data definition: the verifier uses zero-based integers $0,\ldots,145$; the figure and paper use one-based integers $1,\ldots,146$. For each pair $(a,m)$, the displayed row is the full class $\{x\in\{1,\ldots,146\}:x-1\equiv a\pmod m\}$.
 
-## 6. Reproduction and scope
-Run the following commands from the repository directory. The first script uses the Python standard library and replays the all-length lower bound. The second checks the cover of length 146 and its exact rational heft.
+## 6. Further results and extensions
+
+The following directions are separate from Theorem 1. The original question is resolved by the universal lower bound; the proposed exact optima and rounding arguments are not required for that proof.
+
+### 6.1. Exact asymptotic and global infima (partial)
+
+V22 proposes the value 0.98626919248130224684 (rounded), expressed exactly as the logarithm of a ratio of isolated algebraic endpoints. The recorded audit reproduced the root enclosure, dual-value identity, spectral certificate and finite-exclusion checks under the stated constraints. The positive-density residual and exact strengthened hinge replays remain pending, as do the end-to-end analytic dependencies and unconditional Lean proof. The dossier derives transcendence of the candidate from its algebraic definition; nonattainment of the infimum depends on establishing equality with that candidate. See the [V22 proof and obligations](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/research/IRDCS_complete_proofs.md#v22-complete-proposed-all-length-proof) and [verification audit](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/AUDIT.md).
+
+### 6.2. Arbitrarily large minimum modulus (conditional)
+
+The proposed V11 rounding theorem yields covers with every modulus at least cn, for a fixed positive c and all sufficiently large even n. This would give nontrivial covers with every modulus above any prescribed threshold. The repair and absorption argument still needs verification; no independent integer construction is supplied here. See [Extension III](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/research/IRDCS_complete_proofs.md#iii-arbitrarily-large-minimum-modulus) and the [V11 rounding proof](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/research/IRDCS_complete_proofs.md#v11-asymptotic-rounding-spectral-repair-and-absorption).
+
+### 6.3. Supremum and continuum maximum (partial)
+
+The recorded audit reproduced the computer-assisted universal upper bound 1.0823 for the finite supremum, independently of rounding. Exact computational certificates bound the continuum maximum strictly between 1.0815245285 and 1.08222081. The proposed transfer of the lower bound to finite covers requires objective-preserving rounding. The exact supremum and its attainment remain open. See [Supremum V1](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/research/IRDCS_complete_proofs.md#supremum-v1-full-current-manuscript) and its [certificate archive](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/research/archives/irdcs_supremum_v1.zip).
+
+### 6.4. At least three hits per class (open)
+
+No nontrivial three-hit cover has been established here. The archived dossier records an external search reporting exclusion of primitive lengths through 107, with larger runs lacking independently certified proof traces. The earlier rounding construction uses two-hit classes and does not settle this question. See the [finite feasibility model](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/research/IRDCS_complete_proofs.md#exact-finite-feasibility-model) and [open question](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/OPEN.md).
+
+### 6.5. Multidimensional generalization (open)
+
+Possible models using lattice cosets or coordinatewise congruence classes have been proposed. No theorem or computational certificate is claimed. See [Extension VII](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/research/IRDCS_complete_proofs.md#vii-multidimensional-generalization).
+
+## 7. Reproduction and scope
+Run the following commands from the IRDCS problem directory. Do not disable Python assertions. The first script uses the Python standard library and replays the all-length lower bound. The second checks the cover of length 146 and its exact rational heft.
 ~~~sh
 python verify_standalone.py
 python verify_length146.py
@@ -86,14 +110,14 @@ python verify_length146.py
 
 The finite duality and V22 arithmetic modules compiled under Lean 4.19 in a local mathlib subset. After switching the finite checks to kernel reduction, Lean also accepted the two length-23 certificates and the length-146 witness calculations. The universal bound in Theorem 1 is a computer-assisted mathematical proof using the verifier and the argument above. The full Lake build and the corresponding unconditional Lean proof remain open verification items.
 
-The broader research dossier contains the V22 candidate for the exact infimum, approximately 0.98626919248130224684. V22 is recorded separately as a partial investigation because the audit has yet to complete the positive-density residual replay and the exact strengthened hinge replay. The proposed value is outside the statement of Theorem 1.
+The [verification audit](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/AUDIT.md) records the scope of the completed computations and the outstanding obligations. The [full proof dossier](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/research/IRDCS_complete_proofs.md) and [research dossier](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/research/IRDCS_complete_research.md) preserve the detailed extension arguments, experiments and archived evidence summarized in Section 6.
 
 ## References
 [1] Gerry Myerson, Jacky Poon, and Jamie Simpson. Incongruent restricted disjoint covering systems. Discrete Mathematics 309 (2009), 4428–4434. https://www.sciencedirect.com/science/article/pii/S0012365X09000399
 
 [2] Gerry Myerson et al. IRDCS questions in “Open problems which might benefit from computational experiments.” MathOverflow, answer 499017. https://mathoverflow.net/a/499017
 
-[3] Kimi. IRDCS research dossier, verifier, and audit materials. Kimis Open Problems. https://github.com/Its-Kimi/kimis-open-problems
+[3] Kimi. IRDCS standalone exact lower-bound verifier (integer nodal arrays and rational certificates). Kimi’s Open Problems. https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/verify_standalone.py
 
 ## Acknowledgment
 AI models developed by OpenAI and Anthropic assisted in the computational research, verification audit, and preparation of this manuscript. Responsibility for the mathematical claims and the stated scope of verification remains with the author.
