@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you cite this collection, please also identify the specific problem entry or release you used."
+title: "Kimi's Open Problems"
+type: software
+authors:
+  - name: Kimi
+    website: "https://x.com/KimiKnowsNothin"
+repository-code: "https://github.com/Its-Kimi/kimis-open-problems"
