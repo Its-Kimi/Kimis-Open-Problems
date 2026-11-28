@@ -1,0 +1,8 @@
+PASS exact slopes and budget; odd-middle slack lower bound 0.45145092879061494 budget upper 0.3879
+PASS even-middle point quadrature lower 0.419208444158692 modulus quadrature upper 0.3879519167492649
+PASS all constants for seven-zone proof at n >= 100000000000000000000
+PASS folded prefix formulas (direct integer checks n<=100)
+PASS polygon rank 2 allowed 72 excluded 160 min gap 6.8845319168782306e-09
+PASS polygon rank 3 allowed 24 excluded 62 min gap 1.9435921706999562e-08
+PASS polygon rank 4 allowed 15 excluded 82 min gap 6.884570135028222e-09
+PASS polygon rank 5 allowed 18 excluded 98 min gap 1.9435959925149555e-08
