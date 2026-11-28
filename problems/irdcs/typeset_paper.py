@@ -28,7 +28,7 @@ PAPER, INK, BLUE, SLATE, LINE = map(colors.HexColor,
     ('#F9F9F7', '#141820', '#315FCD', '#64748B', '#D6DCE5'))
 W, H = 612, 792
 MARGIN, MEASURE = 82, 448
-TOP, BOTTOM = 714, 63
+TOP, BOTTOM = 720, 61
 X = 'https://x.com/KimiKnowsNothin'
 FONT_SOURCES = [
     ('65db142942c21dd5c8267798615a36de858c99e1',
@@ -81,21 +81,21 @@ def prepare_fonts(cache):
     return cache
 
 def style(name, **kwargs):
-    defaults=dict(fontName='STIXRegular', fontSize=11.6, leading=15.4,
-        textColor=INK, alignment=TA_LEFT, spaceAfter=7.5,
+    defaults=dict(fontName='STIXRegular', fontSize=11.6, leading=15.8,
+        textColor=INK, alignment=TA_LEFT, spaceAfter=9,
         allowWidows=0, allowOrphans=0, splitLongWords=0)
     defaults.update(kwargs)
     return ParagraphStyle(name,**defaults)
 
 BODY=style('Body')
-BODY_EQ=style('Equation lead',spaceAfter=2.0,keepWithNext=True)
-ABSTRACT=style('Abstract',fontSize=11.6,leading=15.4,spaceAfter=11)
+BODY_EQ=style('Equation lead',spaceAfter=3.0,keepWithNext=True)
+ABSTRACT=style('Abstract',fontSize=11.6,leading=15.8,spaceAfter=11)
 SEC=style('Section',fontName='STIXBold',fontSize=15.0,leading=18,
-          spaceBefore=13,spaceAfter=6,keepWithNext=True)
+          spaceBefore=15,spaceAfter=7,keepWithNext=True)
 SUB=style('Subsection',fontName='STIXBold',fontSize=12.4,leading=15.3,
-          spaceBefore=9,spaceAfter=5,keepWithNext=True)
-REF=style('Reference',fontSize=10.4,leading=13.7,leftIndent=23,firstLineIndent=-23,
-          spaceAfter=8)
+          spaceBefore=12,spaceAfter=6,keepWithNext=True)
+REF=style('Reference',fontSize=10.4,leading=14.2,leftIndent=23,firstLineIndent=-23,
+          spaceAfter=11)
 THEOREM=style('Theorem',fontName='STIXItalic',fontSize=12.0,leading=16.3,spaceAfter=0)
 LABEL=style('Label',fontName='InterSemiBold',fontSize=8.5,leading=11,
             textColor=BLUE,spaceBefore=3,spaceAfter=7,keepWithNext=True)
@@ -220,13 +220,13 @@ class TheoremBlock(Flowable):
     def wrap(self,w,h):
         self.width=w
         self.ph=self.par.wrap(w-19,h)[1]
-        self.height=self.ph+16
+        self.height=self.ph+22
         return w,self.height
     def draw(self):
         c=self.canv
         c.setStrokeColor(BLUE); c.setLineWidth(1.5)
         c.line(1,5,1,self.height-5)
-        self.par.drawOn(c,16,8)
+        self.par.drawOn(c,16,11)
 
 class Equation(Flowable):
     parser=MathTextParser('path')
@@ -255,7 +255,7 @@ class Equation(Flowable):
             self.size*=limit/self.result.width
             self.parse()
         assert self.result.width<=limit+1
-        self.height=self.result.height+12
+        self.height=self.result.height+19
         return w,self.height
     def get_font(self,font):
         path=Path(font.fname)
@@ -271,7 +271,7 @@ class Equation(Flowable):
         c=self.canv
         p=self.result
         x=(self.width-p.width)/2
-        y=p.depth+6
+        y=p.depth+9.5
         c.setFillColor(INK)
         for font,size,num,dx,dy in p.glyphs:
             f=self.get_font(font)
@@ -291,7 +291,7 @@ class Code(Flowable):
         self.lines=lines
     def wrap(self,w,h):
         self.width=w
-        self.height=14*len(self.lines)+14
+        self.height=15*len(self.lines)+22
         return w,self.height
     def draw(self):
         c=self.canv
@@ -300,7 +300,7 @@ class Code(Flowable):
         c.setFont('JetBrainsMono',9.5); c.setFillColor(INK)
         for i,line in enumerate(self.lines):
             assert pdfmetrics.stringWidth(line,'JetBrainsMono',9.5)<self.width-18
-            baseline=self.height-13-14*i
+            baseline=self.height-17-15*i
             if line.startswith('python '):
                 c.drawString(15,baseline,'python ')
                 c.setFillColor(BLUE)

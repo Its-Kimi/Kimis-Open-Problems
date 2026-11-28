@@ -66,4 +66,4 @@ The broader research dossier contains the V22 candidate for the exact infimum, a
 [3] Kimi. IRDCS research dossier, verifier, and audit materials. Kimis Open Problems. https://github.com/Its-Kimi/kimis-open-problems
 
 ## Acknowledgment
-The computational research, verification audit, and preparation of this note used AI assistance.
+AI models developed by OpenAI and Anthropic assisted in the computational research, verification audit, and preparation of this manuscript. Responsibility for the mathematical claims and the stated scope of verification remains with the author.
