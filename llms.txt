@@ -9,7 +9,8 @@ Read the paper's exact statements, hypotheses and scope, then consult its audit 
 ## Catalogue and reading instructions
 
 - [Catalogue](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/README.md): problem pages and status overview.
-- [Repository guidelines](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/AGENTS.md): evidence standards, publication formats and reproducible builds.
+- [Repository guidelines](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/AGENTS.md): research scope, evidence standards, status and publication navigation.
+- [Publication design guide](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/DESIGN.md): typography, visual identity, scientific figures and deterministic PDF/SVG builds.
 
 ## IRDCS — incongruent restricted disjoint covering systems
 
