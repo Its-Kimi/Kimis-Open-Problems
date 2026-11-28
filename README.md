@@ -16,6 +16,6 @@ A research notebook for mathematical problems and physics investigations. Each e
 
 ## IRDCS
 
-[Paper (PDF)](IRDCS-paper.pdf) · [Paper source](IRDCS-paper.md) · [Lower-bound verifier](verify_standalone.py) · [Length-146 witness](verify_length146.py) · [Audit](AUDIT.md)
+[Paper (PDF)](IRDCS-paper.pdf) · [Paper source](IRDCS-paper.md) · [Lower-bound verifier](verify_standalone.py) · [Length-146 witness](verify_length146.py) · [Audit](AUDIT.md) · [Full research and Lean bundle](https://github.com/Its-Kimi/kimis-open-problems/releases/tag/irdcs-v0.1.0)
 
 The verification column records the evidence for each result. A Lean-checked component and a computer-assisted proof are reported at their respective scopes.
