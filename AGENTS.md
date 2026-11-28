@@ -61,5 +61,38 @@ python problems/irdcs/typeset_paper.py
 python problems/irdcs/typeset_paper.py --check
 ```
 
-- For unchanged source, use the non-mutating check alone: `python problems/irdcs/typeset_paper.py --check`. It builds twice with different hash seeds and requires both outputs to match the committed reference PDF exactly. A mismatch is a failed build, not a reason to silently overwrite the reference. For intentional content or design revisions, review the new PDF before approving a replacement, then run the same check.
+- For unchanged source, use the non-mutating check alone: `python problems/irdcs/typeset_paper.py --check`. It builds twice with different hash seeds and requires both outputs to match the committed reference PDF and all referenced SVG figures exactly. A mismatch is a failed build, not a reason to silently overwrite the reference. For intentional content or design revisions, review the new PDF before approving a replacement, then run the same check.
 - Render every page and compare against the approved reference when the source has not changed. For deliberate edits, inspect the differences and verify all non-target content remains intact. Do not claim cross-platform byte reproducibility unless separately tested. Design changes and reference changes require explicit maintainer approval.
+
+### Scientific figures and visualizations
+
+Actively consider opportunities to communicate mathematical and scientific concepts, results, mechanisms and evidence visually. A visualization is part of the scientific argument or explanation, not decoration.
+
+The following inventory is deliberately non-exhaustive. Select, combine, adapt, or invent methods suited to the research rather than limiting the paper to these examples:
+
+- Function plots, distributions, statistical charts and numerical tables.
+- Bounds, uncertainty intervals, convergence curves, comparative results and candidate optima.
+- Geometric constructions, proof diagrams, cross-sections and structural illustrations.
+- Heatmaps, contour maps, 3D surfaces, vector fields and phase portraits.
+- Networks, graph diagrams, simulation states or sequences, and scientific illustrations.
+- Any other representation that provides meaningful mathematical or scientific insight.
+
+Include a figure only when it is necessary or substantially improves comprehension, intuition, interpretation, verification, or communication. A paper may contain many figures, one figure, or none. There is no figure quota. Do not force a chart, table, or diagram onto content better expressed in prose or equations.
+
+#### Tools and scientific integrity
+
+- Use appropriate tools actively: Python, Matplotlib, NumPy, SciPy, SymPy, ReportLab, SVG, TikZ/PGFPlots, Graphviz, numerical solvers, or other relevant rendering and scientific software. These are examples, not mandatory tools. Choose by suitability, accuracy, and reproducibility.
+- Derive quantitative figures from authentic research data, exact definitions, proof certificates, verified examples, or documented simulations. Never fabricate data or use an image-generation model to draw quantitative plots, precise geometry, scientific evidence, or proof diagrams.
+- Clearly distinguish proven results, computational evidence, approximations, conjectures, and illustrative examples. Label axes, units, scales, parameters, uncertainty and legends whenever applicable; state assumptions and data provenance in captions or accompanying text.
+- Preserve the figure-generation source beside its research materials. Prefer native vector output (SVG/PDF) and live/vector mathematical notation; use high-resolution raster output only when the subject warrants it. Set deterministic seeds and pin all relevant data, fonts, software and rendering parameters.
+- Keep scientific figures reproducible as part of the paper build. On unchanged inputs, compare figure assets byte for byte as well as the final PDF. Any stochastic experiment must have a documented seed and reproducible configuration.
+
+#### Visual integration and quality control
+
+- Follow Combo 01: STIX Two mathematics and text, Inter labels and metadata, Soft Paper, Deep Ink, Cobalt Blue and Slate Gray. Use subtle tints and restrained additional colors only when scientifically meaningful; distinguish series with shape, line style or annotation as well as color when needed.
+- Match the paper's grid, line weights, type scale, caption hierarchy, margins, and whitespace. Avoid cramped labels, unnecessary frames, gratuitous gradients, overplotting, visual clutter and mismatched backgrounds. Use transparent backgrounds within the PDF; standalone SVG figures may use the exact Soft Paper background for legibility in light and dark viewers.
+- Prefer readable proportions, carefully aligned axes, appropriate tick density, meaningful legends and self-contained captions. Avoid misleading scales or decorative embellishments. Number figures consistently and place them near the relevant discussion, with enough space to remain legible.
+- Use the available analysis, plotting and rendering tools to inspect actual outputs, not just their source code. Review every page and figure at reading size and magnified scale; check clipping, glyphs, mathematical accuracy, color contrast, spacing, and data coverage. Iterate when necessary, and never approve a visually appealing but scientifically misleading figure.
+- The [IRDCS paper](problems/irdcs/IRDCS-paper.pdf) provides two approved examples: [certificate functions](problems/irdcs/figures/certificate-functions.svg) and [a verified finite-cover incidence diagram](problems/irdcs/figures/finite-cover.svg). Their [figure-generation code](problems/irdcs/paper_figures.py) reads the actual verifier data and renders the same vector drawings for PDF and SVG. Reuse these visual principles, not necessarily their layouts or plot types.
+
+Scientific substance, clarity, and visual elegance are joint priorities. Choose the most effective representation for the subject, even when it does not appear in this inventory.

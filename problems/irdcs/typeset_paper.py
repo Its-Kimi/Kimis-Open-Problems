@@ -22,6 +22,8 @@ from reportlab.platypus import (
 import matplotlib as mpl
 from matplotlib import font_manager
 from matplotlib.mathtext import MathTextParser
+from reportlab.graphics import renderPDF
+from paper_figures import make as make_figure, write_svg
 
 ROOT = Path(__file__).resolve().parent
 PAPER, INK, BLUE, SLATE, LINE = map(colors.HexColor,
@@ -297,6 +299,35 @@ class Equation(Flowable):
             c.drawRightString(self.width,y+1,'('+self.tag+')')
             c.bookmarkHorizontalAbsolute('eq'+self.tag,c.absolutePosition(0,self.height)[1])
 
+class FigureBlock(Flowable):
+    def __init__(self,source,root,fonts,figdir):
+        super().__init__()
+        match=re.fullmatch(r'!\[([^\n]*)\]\(figures/([a-z-]+)\.svg\)\n\*Figure (\d+)\. ([^\n]+)\*',source)
+        if not match:
+            raise ValueError('Malformed figure block: '+source)
+        alt,name,number,caption=match.groups()
+        self.drawing=make_figure(name,root,fonts)
+        write_svg(name,self.drawing,figdir/(name+'.svg'))
+        self.caption=Paragraph(
+            '<font name="InterSemiBold" size="8.6" color="#315FCD">FIGURE '+number+'</font>'
+            +'&nbsp;&nbsp;'+format_inline(caption),
+            style('Caption',fontSize=10.4,leading=13.7,textColor=INK,spaceAfter=0))
+    def wrap(self,w,h):
+        self.width=w
+        self.scale=min(1,w/self.drawing.width)
+        self.dh=self.drawing.height*self.scale
+        self.ch=self.caption.wrap(w,h)[1]
+        self.height=self.dh+self.ch+23
+        return w,self.height
+    def draw(self):
+        c=self.canv
+        c.saveState()
+        c.translate((self.width-self.drawing.width*self.scale)/2,self.ch+15)
+        c.scale(self.scale,self.scale)
+        renderPDF.draw(self.drawing,c,0,0)
+        c.restoreState()
+        self.caption.drawOn(c,0,6)
+
 class Code(Flowable):
     def __init__(self,lines):
         super().__init__()
@@ -361,18 +392,19 @@ def build(source,output,cache):
         build_document(source,output,workdir)
 
 def build_document(source,output,cache):
+    figdir=output.resolve().parent/'figures'
     Equation.registered.clear()
     text=source.read_text(encoding='utf-8')
     lines=text.splitlines()
     title=lines[0][2:]
     body=text[text.index('## Abstract'):]
     # Tokenize fenced blocks and mathematical displays before reflowing paragraphs.
-    tokens=re.split(r'(\$\$[\s\S]*?\$\$|~~~sh[\s\S]*?~~~|^## [^\n]+)',body,flags=re.M)
+    tokens=re.split(r'(\$\$[\s\S]*?\$\$|~~~sh[\s\S]*?~~~|^!\[[^\n]*\]\(figures/[^\n]+\)\n\*Figure [^\n]+\*|^## [^\n]+)',body,flags=re.M)
     blocks=[]
     for tok in tokens:
         tok=tok.strip()
         if not tok: continue
-        if tok.startswith('$$') or tok.startswith('~~~') or tok.startswith('## '):
+        if tok.startswith('$$') or tok.startswith('~~~') or tok.startswith('## ') or tok.startswith('!['):
             blocks.append(tok)
         else:
             blocks.extend(p.strip() for p in re.split(r'\n\s*\n',tok) if p.strip())
@@ -381,7 +413,7 @@ def build_document(source,output,cache):
     for i,block in enumerate(blocks):
         if block.startswith('## '):
             current=block[3:]
-            if current.startswith(('4. Exact quadrature','6. Reproduction')):
+            if current.startswith(('6. Reproduction',)):
                 story.append(PageBreak())
             if current=='Abstract':
                 story.append(Paragraph('ABSTRACT',LABEL))
@@ -390,6 +422,8 @@ def build_document(source,output,cache):
                 story.append(Heading(current,level,'section'+str(i)))
         elif block.startswith('$$'):
             story.append(Equation(block[2:-2].strip(),cache))
+        elif block.startswith('!['):
+            story.append(FigureBlock(block,source.parent,cache,figdir))
         elif block.startswith('~~~'):
             story.append(Code(block.splitlines()[1:-1]))
         elif block.startswith('**Theorem 1.** '):
@@ -416,23 +450,29 @@ def main():
     p.add_argument('--output',type=Path,default=ROOT/'IRDCS-paper.pdf')
     p.add_argument('--fonts',type=Path,default=Path.home()/'.cache'/'kop-paper-fonts')
     p.add_argument('--check',action='store_true',
-                   help='Build twice and compare bytes against the reference PDF without modifying it.')
+                   help='Build twice and compare the PDF and referenced SVGs without modifying them.')
     a=p.parse_args()
     if not a.check:
         build(a.source,a.output,a.fonts)
         return
     with tempfile.TemporaryDirectory(prefix='kop-repro-') as tmp:
         results=[]
+        figure_names=re.findall(r'!\[[^\n]*\]\(figures/([a-z-]+)\.svg\)',a.source.read_text(encoding='utf-8'))
         for seed in ('1','42'):
-            destination=Path(tmp)/('build-'+seed+'.pdf')
+            destination=Path(tmp)/seed/'paper.pdf'
+            destination.parent.mkdir()
             subprocess.run([sys.executable,str(Path(__file__).resolve()),
                 '--source',str(a.source.resolve()),'--output',str(destination),
                 '--fonts',str(a.fonts.resolve())],
                 env=dict(os.environ,PYTHONHASHSEED=seed),check=True)
             results.append(destination.read_bytes())
+            for name in figure_names:
+                relative=Path('figures')/(name+'.svg')
+                if (destination.parent/relative).read_bytes()!=(a.output.resolve().parent/relative).read_bytes():
+                    raise SystemExit('FAIL: generated figure does not match the reference: '+name)
         if results[0]!=results[1]:
             raise SystemExit('FAIL: independent builds are not byte-identical.')
         if results[0]!=a.output.read_bytes():
             raise SystemExit('FAIL: generated PDF does not match the reference. Review the build environment and inputs.')
-        print('PASS: both builds match the reference SHA-256:',hashlib.sha256(results[0]).hexdigest())
+        print('PASS: both builds match the PDF and',len(figure_names),'referenced SVGs. PDF SHA-256:',hashlib.sha256(results[0]).hexdigest())
 if __name__=='__main__': main()

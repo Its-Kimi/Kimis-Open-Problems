@@ -17,6 +17,9 @@ Let w be an even, nonnegative piecewise-linear function on [−1,1], extended by
 $$ I = \frac{1}{2}\int_{-1}^{1}w(t)\,dt = \frac{1587772317}{1600000000},\quad B=\int_0^1p(t)\,dt=\frac{312115161}{51200000000}. $$
 Set C = 3977152223820889/3977152000000000. For a lattice of spacing 2d with at least two points in (−1,1), the certificate proves
 $$ d\left(\sum_{t\in s+2d\mathbb{Z}} w(t)-p(d)\right)\leq C. \qquad (1) $$
+![Exact point weight and modulus penalty](figures/certificate-functions.svg)
+*Figure 1. The certificate functions w(t) and p(d), reconstructed directly from the integer nodal arrays in the verifier. Both are piecewise linear; the panels use independent vertical scales.*
+
 ## 2.1. Verification of the progression inequality
 If k lattice points lie in the interval, reflect them so the midpoint s of the extreme points is nonnegative. The points have coordinates s+(2i−k+1)d, for i = 0,…,k−1. The closure of the admissible domain satisfies
 $$ \frac{1}{k+1}\leq d\leq\frac{1}{k-1},\qquad 0\leq s\leq\min\{1-(k-1)d,(k+1)d-1\}. $$
@@ -47,6 +50,9 @@ Every one of the 573 checks meets the target rational. No class on a one-point i
 ## 5. An explicit cover on 146 points
 The supplied witness uses 55 distinct moduli. Its verifier reconstructs full classes as well as checking the listed residue–modulus pairs directly. It checks that every point occurs exactly once and that every class has at least two points. Summing reciprocal moduli gives the fraction below, approximately 0.986516183796459.
 $$ \frac{141815007225717785884648616779831710277}{143753350989097891060894451413015058880}. $$
+![Incidence diagram of the verified 146-point cover](figures/finite-cover.svg)
+*Figure 2. The verified 146-point cover. Each row represents one modulus m; dots mark class members and horizontal segments connect them. Each integer x from 1 to 146 appears exactly once. Unused moduli leave gaps.*
+
 ## 6. Reproduction and scope
 Run the following commands from the repository directory. The first script uses the Python standard library and replays the all-length lower bound. The second checks the cover of length 146 and its exact rational heft.
 ~~~sh
