@@ -1,0 +1,2 @@
+PASS rational density geometry, factor slopes, correction slopes, and deterministic branches
+PASS exact transfer residual < 1e-6; positivity repair bound 0.05893333333333333 and final density ratio > .06

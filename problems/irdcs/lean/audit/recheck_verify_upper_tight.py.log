@@ -1,0 +1,2 @@
+PASS exact continuous constraints 1380378 vertex evaluations
+PASS asymptotic upper < 1.08222081 and tail n >= 4070

@@ -1,0 +1,5 @@
+PASS exact Banach contraction certificate
+radius 1e-30 contraction bound 5.349898982084785e-22 center correction bound 4.237038401282138e-46 Hessian row bound 268752.0 inverse norm 1990.645185209699
+candidate lower 0.986269192481302246842130584091139202378495628
+candidate upper 0.986269192481302246842130584145845682579800798
+PASS isolated algebraic candidate, not an optimality certificate
