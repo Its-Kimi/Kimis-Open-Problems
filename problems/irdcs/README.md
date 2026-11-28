@@ -56,11 +56,35 @@ python verify_length146.py
 
 ### Lean verification
 
-<img src="../../assets/partial.svg" alt="Lean verification: Partial" width="58">
+[Main](#main-result-verification) · [Extensions](#extension-verification) · [Lean project and build instructions](lean/README.md) · [Recorded audit](AUDIT.md#lean-419)
 
-Selected finite-model, duality and arithmetic modules passed a local Lean 4.19 audit. The two length-23 certificates and the exact length-146 witness passed kernel checks. The universal original lower bound and the unconditional V22 theorem have not been formally proved end to end; a full Lake build remains unverified.
+The following statuses reflect the recorded local Lean 4.19 audit, not a new end-to-end build. Computational verification is separate.
 
-[Lean project and build instructions](lean/README.md) · [Formal goals and hypotheses](lean/IRDCS/Goals.lean) · [Audit details](AUDIT.md#lean-419)
+#### Main result verification
+
+<img src="../../assets/partial.svg" alt="Main result Lean verification: Partial" width="58">
+
+**Original 0.98 question.** The finite model, duality and certificate soundness modules compiled in the recorded local audit, and the length-23 lower certificate passed kernel checks. These are components of a proof, not an all-length formalization.
+
+- [Finite model and lower-bound implication](lean/IRDCS/Basic.lean) · [Finite duality](lean/IRDCS/Dual.lean) · [Certificate soundness](lean/IRDCS/FiniteCertificates.lean) · [Length-23 certificate](lean/IRDCS/ExampleCertificates.lean).
+- Outstanding: prove the universal lower bound (including the progression inequality, transfer, quadrature and all finite cases) in Lean, and discharge `OriginalQuestionGoal` in [Goals.lean](lean/IRDCS/Goals.lean). Neither the original 0.98 statement nor the stronger 0.9862616 bound is verified end to end.
+
+#### Extension verification
+
+<img src="../../assets/partial.svg" alt="Extension Lean verification: Partial" width="58">
+
+The additional results and extensions are assessed independently of the original question.
+
+| Result or extension | Lean status and evidence |
+| --- | --- |
+| Length-146 witness | **Verified finite claim.** Validity and exact rational heft passed recorded kernel checks. [Witness.lean](lean/IRDCS/Witness.lean) |
+| Exact asymptotic and global infima; transcendence and nonattainment | **Partial.** Arithmetic and final conditional implication checked; root isolation, primal feasibility, geometry, finite exclusions, approximation and nonrationality remain proof obligations. [Arithmetic](lean/IRDCS/V22Arithmetic.lean) · [Root definitions](lean/IRDCS/Stationary.lean) · [V22 goals](lean/IRDCS/Goals.lean) |
+| Arbitrarily large minimum modulus | **Partial.** A conditional scaling implication is present in the locally compiled finite-model module; its existence hypothesis and rounding argument are unproved. [Scaling lemma](lean/IRDCS/Basic.lean) · [Rounding specification](lean/IRDCS/Continuum.lean) |
+| Supremum and continuum maximum | **Partial.** Upper certificate at length 23 checked; continuum and global bounds are not formally proved. [Finite upper certificate](lean/IRDCS/ExampleCertificates.lean) · [Continuum specification](lean/IRDCS/Continuum.lean) · [Supremum goals](lean/IRDCS/Goals.lean) |
+| At least three hits per class | **Open (goal only).** `ThreeHitQuestion` is a proposition, not a proof of existence or impossibility. [Goal](lean/IRDCS/Goals.lean) |
+| Multidimensional generalization | — No formalization attempted. [Research formulation](research/IRDCS_complete_proofs.md#vii-multidimensional-generalization) |
+
+A full Lake build is unverified. In particular, `V22_conditional` does not discharge its four hypotheses, and `MainTheoremGoal` refers to V22, not the original 0.98 question. See [outstanding proof obligations](AUDIT.md#outstanding-checks) and the [historical Lean audit](lean/AUDIT_STATUS.md#remaining-lean-obligations).
 
 ## Research materials and references
 

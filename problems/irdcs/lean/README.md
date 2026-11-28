@@ -18,7 +18,7 @@ This project supplements, rather than replaces, the original IRDCS research doss
 | `IRDCS/Continuum.lean` | Measure LP and rounding/primal specifications | Specifications, not proofs |
 | `IRDCS/Goals.lean` | Conditional V22 theorem and unproved end-to-end goals | Final implication checked with explicit hypotheses; end-to-end theorem open |
 
-`MainTheoremGoal` is a proposition, not a proved theorem. `V22_conditional` has explicit hypotheses encoding major outstanding proofs. None are asserted as axioms. The absence of `sorry` does not mean the main goal is discharged. The project does not yet formally prove the original 0.98 problem, the global infimum, or the supremum bounds. The catalogue therefore reports **Resolved** for the original computer-assisted result and **Partial** for Lean verification; these are independent.
+`MainTheoremGoal` is a proposition, not a proved theorem. `V22_conditional` has explicit hypotheses encoding major outstanding proofs. None are asserted as axioms. The absence of `sorry` does not mean the main goal is discharged. The project does not yet formally prove the original 0.98 problem, the global infimum, or the supremum bounds. The catalogue reports **Resolved** for the original computer-assisted result, **Partial** for main Lean verification, and **Partial** for extension Lean verification. These scopes are independent. See [main result verification](../README.md#main-result-verification) and [extension verification](../README.md#extension-verification) for the corresponding evidence and obligations.
 
 ## Build and inspect on a network-enabled Lean installation
 

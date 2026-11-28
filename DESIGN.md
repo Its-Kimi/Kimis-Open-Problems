@@ -2,6 +2,10 @@
 
 The visual identity and deterministic typesetting standard for all papers, scientific figures and publication assets. For research scope, verification, status labels, repository structure and navigation, follow [AGENTS.md](AGENTS.md). Design must never change the meaning or evidence status of a result.
 
+## Catalogue status presentation
+
+Keep the existing custom SVG status labels and their intrinsic sizes. For investigated extensions, stack the Main and Extensions Lean statuses inside the existing left-aligned Lean cell. Place each clickable badge first, then a small scope label using GitHub-compatible `<sub>` text; use a single HTML line break between entries. Align the badges to the same leading edge. Avoid nested tables, added columns, new badge artwork, and decorative formatting. When extensions have not been investigated, display only the main badge with no scope label. Follow [AGENTS.md](AGENTS.md#lean-verification-scopes) for status meaning and link targets.
+
 ## Paper style · Combo 01
 
 Use this style for new papers and paper revisions. Maintain the repository’s established visual identity, including its existing SVG status labels. For label semantics and navigation, see [AGENTS.md](AGENTS.md#catalogue-and-status-policy).

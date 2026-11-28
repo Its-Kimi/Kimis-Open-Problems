@@ -9,11 +9,11 @@ For AI agents and automated readers: follow the catalogue to the problem page, t
 ## Catalogue
 
 | Problem | Field | Research status | Extensions | Lean verification |
-| --- | --- | :---: | :---: | :---: |
-| [IRDCS heft bounds and extensions](problems/irdcs/README.md) | Number theory · Combinatorics | [![Resolved](assets/resolved.svg)](problems/irdcs/README.md#main-result) | [![Partial extensions](assets/partial.svg)](problems/irdcs/README.md#extensions) | [![Partial Lean verification](assets/partial.svg)](problems/irdcs/README.md#lean-verification) |
+| --- | --- | :---: | :---: | :--- |
+| [IRDCS heft bounds and extensions](problems/irdcs/README.md) | Number theory · Combinatorics | [![Resolved](assets/resolved.svg)](problems/irdcs/README.md#main-result) | [![Partial extensions](assets/partial.svg)](problems/irdcs/README.md#extensions) | [![Partial — main Lean verification](assets/partial.svg)](problems/irdcs/README.md#main-result-verification)&nbsp;<sub>Main</sub><br>[![Partial — extension Lean verification](assets/partial.svg)](problems/irdcs/README.md#extension-verification)&nbsp;<sub>Extensions</sub> |
 
-**Research status** describes the original question or defined research objective. **Extensions** and **Lean verification** are assessed independently.
+**Research status** describes the original question or defined research objective. **Extensions** and **Lean verification** are assessed independently; Lean distinguishes the main objective from its extensions.
 
-Resolved — established solution. Partial — established progress or incomplete verification. Open — unresolved. An em dash (—) indicates that no extensions have been investigated (or no formalization has been attempted, in the Lean column).
+Resolved — established solution. Partial — established progress or incomplete verification. Open — unresolved. An em dash (—) means no extensions investigated or no formalization attempted in the relevant Lean scope. For Lean, Open includes stated but unproved goals; Partial requires checked relevant components.
 
 AI assistance is documented in each entry.

@@ -14,14 +14,14 @@ Read the paper's exact statements, hypotheses and scope, then consult its audit 
 
 ## IRDCS — incongruent restricted disjoint covering systems
 
-Status: original question **Resolved** (computer-assisted universal lower bound 0.9862616 > 0.98); extensions **Partial**; Lean verification **Partial**. The proposed exact infimum, rounding-dependent claims, and other open extensions are not established unconditionally. Read Section 6, Further results and extensions, for the current scope.
+Status: original question **Resolved** (computer-assisted universal lower bound 0.9862616 > 0.98); extensions **Partial**; Lean verification: main **Partial**, extensions **Partial**. The proposed exact infimum, rounding-dependent claims, and other open extensions are not established unconditionally. Read Section 6, Further results and extensions, for the current scope.
 
 - [Paper (agent-friendly)](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/IRDCS-paper.md): canonical text, exact equations, captions and data provenance. Read first.
 - [Problem page](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/README.md): original question, main result, additional results, independently assessed extensions, and verification.
 - [Verification audit](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/AUDIT.md): scope, evidence and pending checks.
 - [Exact lower-bound verifier](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/verify_standalone.py): integer/rational certificates and nodal arrays W, P, D.
 - [Exact finite-witness verifier](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/verify_length146.py): 146-point cover, residue-modulus pairs and exact heft.
-- [Lean project](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/lean/README.md): formal verification scope and instructions.
+- [Lean project](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/lean/README.md): formal verification scope and instructions. The problem README has separate Main result verification and Extension verification sections.
 - [Proof dossier](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/research/IRDCS_complete_proofs.md): detailed V22 candidate, supremum bounds, rounding, extensions, and inherited arguments; distinguish from established publication claims.
 - [Complete research dossier](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/research/IRDCS_complete_research.md): experiments, intermediate and historical results.
 - [Source manifest](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/research/IRDCS_source_manifest.json): inventory of archived supporting material.
