@@ -28,3 +28,18 @@ Use this style for new papers and paper revisions.
 | Soft Paper | `#F9F9F7` | Page background |
 
 Render displayed mathematics with a transparent background so it blends into Soft Paper (`#F9F9F7`). Do not embed opaque white equation boxes.
+
+### Editorial typesetting and quality control
+
+- Treat papers as academic publications, not presentations. Favor a single readable text column, restrained hierarchy, generous outer margins, and consistent alignment.
+- Default to Letter (612 × 792 pt), 82 pt side margins, STIX Two Text 11.6 pt body on 15.4 pt leading, and 7.5 pt paragraph spacing. Use a ragged-right edge rather than forced wide justification.
+- Use STIX Two Text Semibold for a compact, grammatically balanced title (about 27–30 pt), Inter for linked author/date metadata and quiet running heads, and STIX Two Text Bold for headings (15 pt; subsections 12.4 pt).
+- Use Deep Ink for prose and mathematics, Cobalt Blue for links and restrained accents, Slate Gray for metadata, and a light neutral hairline (#D6DCE5). Soft Paper remains the page background; no opaque white boxes.
+- Set displayed equations as native vector mathematics using STIX Two Math, with compatible scalable delimiter glyphs only where necessary. Use real italic variables, upright operators, subscripts, superscripts and consistent display-sized fractions. Center mathematical displays and align equation tags at the right margin; keep the introducing sentence with its equation.
+- Differentiate theorem statements with typography and a thin accent rule, not heavy panels. Keep headings with the following content, prevent widows and orphans, and prefer logical section boundaries for page breaks.
+- Use hanging numbered references, live citation and equation cross-links, linked author names and handles, unobtrusive running headers, numbered footers, and PDF bookmarks. Render commands in JetBrains Mono and keep links readable.
+- Preserve the original research claims, proof scope, numerical values, references, and acknowledgment. Typographic improvements must not silently revise mathematical content or evidence status.
+- Before committing a paper, render every page; check glyph coverage, equation legibility, text/annotation bounds, color continuity, hyperlinks, page breaks, and absence of raster equation images. Verify the prose against its source.
+- The [IRDCS typesetter](problems/irdcs/typeset_paper.py) is the reference implementation. It builds from the Markdown source, uses pinned font blobs, and requires Python with reportlab, matplotlib, and fonttools. Run it from any working directory.
+
+Design references: [Practical Typography — key rules](https://practicaltypography.com/summary-of-key-rules.html); [Ten simple rules for typographically appealing scientific texts](https://doi.org/10.1371/journal.pcbi.1008458).
