@@ -716,3 +716,161 @@ trailer
 startxref
 340633
 %%EOF
+
+7 0 obj
+<<
+/Annots [57 0 R] /Contents 53 0 R /MediaBox [ 0 0 612 792 ] /Parent 52 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ] /XObject <<
+/FormXob.010d6eba842c0c75274f2e2b074ed7e5 5 0 R /FormXob.e5c5081ce13a120ceb82a4ed0555f150 3 0 R
+>>
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+53 0 obj
+<< /Length 4109 >>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+.976471 .976471 .968627 rg
+n 0 0 612 792 re f*
+.796078 .835294 .882353 RG
+.192157 .372549 .803922 RG
+1.5 w
+n 68 754 m 99 754 l S
+.796078 .835294 .882353 RG
+.5 w
+n 68 48 m 544 48 l S
+.392157 .454902 .545098 rg
+BT 1 0 0 1 68 33 Tm /F2+0 8 Tf 9.6 TL (KIMI\001S OPEN PROBLEMS  /  IRDCS) Tj T* ET
+BT 1 0 0 1 540.7461 33 Tm /F2+0 8 Tf 9.6 TL (1) Tj T* ET
+Q
+q
+1 0 0 1 74 677 cm
+q
+.078431 .094118 .12549 rg
+BT 1 0 0 1 0 31 Tm /F3+0 27 Tf 29 TL (Heft bounds for incongruent) Tj T* (restricted disjoint covering systems) Tj T* ET
+Q
+Q
+q
+1 0 0 1 74 654 cm
+q
+.392157 .454902 .545098 rg
+BT 1 0 0 1 0 4 Tm /F2+0 9 Tf 13 TL .192157 .372549 .803922 rg (Kimi) Tj .392157 .454902 .545098 rg ( | 28 November 2026 | Computational research note) Tj T* ET
+Q
+Q
+q
+1 0 0 1 74 628 cm
+Q
+q
+1 0 0 1 74 608 cm
+q
+.078431 .094118 .12549 rg
+BT 1 0 0 1 0 4 Tm /F4+0 16 Tf 20 TL (Abstract) Tj T* ET
+Q
+Q
+q
+1 0 0 1 74 510.2 cm
+q
+.078431 .094118 .12549 rg
+BT 1 0 0 1 0 80.5 Tm /F5+0 11.3 Tf 15.3 TL (An incongruent restricted disjoint covering system \(IRDCS\) partitions a finite interval into full) Tj T* (residue classes with distinct moduli, each meeting the interval at least twice. We give a) Tj T* (computer-assisted proof that its heft, the sum of its reciprocal moduli, is at least 0.9862616. This) Tj T* (answers the MathOverflow question of whether the heft can be below 0.98. A 55-class system on) Tj T* (146 points gives an explicit upper bound of 0.986516183796459\001 on the global infimum. The) Tj T* (computational inequalities and the finite witness can be checked with exact rational arithmetic.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 74 495.2 cm
+Q
+q
+1 0 0 1 74 475.2 cm
+q
+.078431 .094118 .12549 rg
+BT 1 0 0 1 0 4 Tm /F4+0 16 Tf 20 TL (1. Problem and main theorem) Tj T* ET
+Q
+Q
+q
+1 0 0 1 74 408 cm
+q
+.078431 .094118 .12549 rg
+BT 1 0 0 1 0 49.9 Tm /F5+0 11.3 Tf 15.3 TL (Write [n] for the integers from 1 to n. For a residue a modulo m, use the full set of x in [n] with x) Tj T* (congruent to a modulo m. An IRDCS selects such sets with distinct moduli and partitions [n],) Tj T* (subject to each set having at least two points. This is the finite model of Myerson, Poon, and) Tj T* (Simpson [1]. The original question appears in Myerson\002s MathOverflow post [2].) Tj T* ET
+Q
+Q
+q
+1 0 0 1 74 384.7 cm
+q
+BT 1 0 0 1 0 4 Tm 15.3 TL .078431 .094118 .12549 rg /F4+0 11.3 Tf 15.3 TL (Theorem 1.) Tj /F5+0 11.3 Tf 15.3 TL ( Every IRDCS has heft at least 1232827/1250000 = 0.9862616.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 74 315.5 cm
+q
+.078431 .094118 .12549 rg
+BT 1 0 0 1 0 49.9 Tm /F5+0 11.3 Tf 15.3 TL (The proof uses a weight on points and a nonnegative charge on moduli. The continuum) Tj T* (inequality controls each progression. Shift averaging transfers it to finite intervals, and a rational) Tj T* (calculation treats the exceptional small lengths. All proof-critical comparisons in the supplied) Tj T* (standalone verifier use exact arithmetic.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 74 300.5 cm
+Q
+q
+1 0 0 1 74 280.5 cm
+q
+.078431 .094118 .12549 rg
+BT 1 0 0 1 0 4 Tm /F4+0 16 Tf 20 TL (2. A progression inequality) Tj T* ET
+Q
+Q
+q
+1 0 0 1 74 213.3 cm
+q
+.078431 .094118 .12549 rg
+BT 1 0 0 1 0 49.9 Tm /F5+0 11.3 Tf 15.3 TL (Let w be an even, nonnegative piecewise-linear function on [\0031,1], extended by zero outside. Its) Tj T* (knots on [0,1] lie on the mesh j/160. Let p be a nonnegative piecewise-linear penalty on [0,1] with) Tj T* (knots j/5120 and zero endpoint values. The integer nodal arrays W and P, both scaled by D = 10\004,) Tj T* (are embedded in the verifier [3]. Define) Tj T* ET
+Q
+Q
+q
+1 0 0 1 74 202.3 cm
+Q
+q
+1 0 0 1 156.51 183.4 cm
+q
+298.98 0 0 18.9 0 0 cm
+/FormXob.e5c5081ce13a120ceb82a4ed0555f150 Do
+Q
+Q
+q
+1 0 0 1 74 174.4 cm
+Q
+q
+1 0 0 1 74 143.8 cm
+q
+.078431 .094118 .12549 rg
+BT 1 0 0 1 0 19.3 Tm /F5+0 11.3 Tf 15.3 TL (Set C = 3977152223820889/3977152000000000. For a lattice of spacing 2d with at least two points) Tj T* (in \(\0031,1\), the certificate proves) Tj T* ET
+Q
+Q
+q
+1 0 0 1 74 132.8 cm
+Q
+q
+1 0 0 1 210.06 108.86 cm
+q
+191.88 0 0 23.94 0 0 cm
+/FormXob.010d6eba842c0c75274f2e2b074ed7e5 Do
+Q
+Q
+ 
+
+endstream
+endobj
+57 0 obj
+<< /Type /Annot /Subtype /Link /Rect [ 74.0000 655.8291 92.2900 664.8291 ] /Border [0 0 0] /A << /S /URI /URI (https://x.com/KimiKnowsNothin) >> /P 7 0 R >>
+endobj
+xref
+7 1
+0000341991 00000 n 
+53 1
+0000342314 00000 n 
+57 1
+0000346476 00000 n 
+trailer
+<< /Size 58 /Root 50 0 R /Info 51 0 R /ID [<c1aa12cfdc8809bda45dff43d5ad0e00><c1aa12cfdc8809bda45dff43d5ad0e00>] /Prev 340633 >>
+startxref
+346649
+%%EOF

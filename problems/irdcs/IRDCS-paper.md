@@ -1,6 +1,6 @@
 # Heft bounds for incongruent restricted disjoint covering systems
 
-Kimi | 28 November 2026 | Computational research note
+[Kimi](https://x.com/KimiKnowsNothin) | 28 November 2026 | Computational research note
 
 ## Abstract
 An incongruent restricted disjoint covering system (IRDCS) partitions a finite interval into full residue classes with distinct moduli, each meeting the interval at least twice. We give a computer-assisted proof that its heft, the sum of its reciprocal moduli, is at least 0.9862616. This answers the MathOverflow question of whether the heft can be below 0.98. A 55-class system on 146 points gives an explicit upper bound of 0.986516183796459… on the global infimum. The computational inequalities and the finite witness can be checked with exact rational arithmetic.
