@@ -302,10 +302,10 @@ class Equation(Flowable):
 class FigureBlock(Flowable):
     def __init__(self,source,root,fonts,figdir):
         super().__init__()
-        match=re.fullmatch(r'!\[([^\n]*)\]\(figures/([a-z-]+)\.svg\)\n\*Figure (\d+)\. ([^\n]+)\*',source)
+        match=re.fullmatch(r'Figure (\d+)\. ([^\n]+)\n\[Vector figure\]\(figures/([a-z-]+)\.svg\)[^\n]*',source)
         if not match:
             raise ValueError('Malformed figure block: '+source)
-        alt,name,number,caption=match.groups()
+        number,caption,name=match.groups()
         self.drawing=make_figure(name,root,fonts)
         write_svg(name,self.drawing,figdir/(name+'.svg'))
         self.caption=Paragraph(
@@ -399,12 +399,12 @@ def build_document(source,output,cache):
     title=lines[0][2:]
     body=text[text.index('## Abstract'):]
     # Tokenize fenced blocks and mathematical displays before reflowing paragraphs.
-    tokens=re.split(r'(\$\$[\s\S]*?\$\$|~~~sh[\s\S]*?~~~|^!\[[^\n]*\]\(figures/[^\n]+\)\n\*Figure [^\n]+\*|^#{2,3} [^\n]+)',body,flags=re.M)
+    tokens=re.split(r'(\$\$[\s\S]*?\$\$|~~~sh[\s\S]*?~~~|^Figure \d+\. [^\n]+\n\[Vector figure\]\(figures/[a-z-]+\.svg\)[^\n]*|^#{2,3} [^\n]+)',body,flags=re.M)
     blocks=[]
     for tok in tokens:
         tok=tok.strip()
         if not tok: continue
-        if tok.startswith('$$') or tok.startswith('~~~') or re.match(r'^#{2,3} ',tok) or tok.startswith('!['):
+        if tok.startswith('$$') or tok.startswith('~~~') or re.match(r'^#{2,3} ',tok) or re.match(r'^Figure \d+\. ',tok):
             blocks.append(tok)
         else:
             blocks.extend(p.strip() for p in re.split(r'\n\s*\n',tok) if p.strip())
@@ -422,7 +422,7 @@ def build_document(source,output,cache):
                 story.append(Heading(current,level,'section'+str(i)))
         elif block.startswith('$$'):
             story.append(Equation(block[2:-2].strip(),cache))
-        elif block.startswith('!['):
+        elif re.match(r'^Figure \d+\. ',block):
             story.append(FigureBlock(block,source.parent,cache,figdir))
         elif block.startswith('~~~'):
             story.append(Code(block.splitlines()[1:-1]))
@@ -457,7 +457,7 @@ def main():
         return
     with tempfile.TemporaryDirectory(prefix='kop-repro-') as tmp:
         results=[]
-        figure_names=re.findall(r'!\[[^\n]*\]\(figures/([a-z-]+)\.svg\)',a.source.read_text(encoding='utf-8'))
+        figure_names=re.findall(r'^\[Vector figure\]\(figures/([a-z-]+)\.svg\)',a.source.read_text(encoding='utf-8'),flags=re.M)
         for seed in ('1','42'):
             destination=Path(tmp)/seed/'paper.pdf'
             destination.parent.mkdir()

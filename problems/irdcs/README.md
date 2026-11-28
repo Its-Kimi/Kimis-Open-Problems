@@ -2,6 +2,8 @@
 
 [Back to the catalogue](../../README.md#catalogue) · [Paper (PDF)](IRDCS-paper.pdf) · [Paper (agent-friendly)](IRDCS-paper.md) · [Audit](AUDIT.md) · [Archival release](https://github.com/Its-Kimi/kimis-open-problems/releases/tag/irdcs-v0.1.0)
 
+**For AI agents and automated readers:** read [Paper (agent-friendly)](IRDCS-paper.md) first, preferably as [raw Markdown](https://raw.githubusercontent.com/Its-Kimi/kimis-open-problems/main/problems/irdcs/IRDCS-paper.md). It is the canonical publication text; the PDF is the human-facing typeset edition. Check the [verification audit](AUDIT.md) and linked exact verifiers before judging the strength or status of a result.
+
 ## Original question
 
 Can an incongruent restricted disjoint covering system (IRDCS) have heft below 0.98? An IRDCS partitions a finite integer interval into full residue classes with distinct moduli, each containing at least two interval points. Its heft is the sum of the reciprocal moduli. For existence questions, exclude the single modulus-1 class.

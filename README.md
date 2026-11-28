@@ -4,6 +4,8 @@ Independent research into open problems across mathematics, physics and computer
 
 [Catalogue](#catalogue) · [History](HISTORY.md) · [Cite](CITATION.cff)
 
+For AI agents and automated readers: follow the catalogue to the problem page, then read **Paper (agent-friendly)** as the canonical publication text. See the [agent reading index](llms.txt) for raw sources and verification materials.
+
 ## Catalogue
 
 | Problem | Field | Research status | Lean verification |
