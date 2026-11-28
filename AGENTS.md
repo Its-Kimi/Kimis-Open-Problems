@@ -26,3 +26,5 @@ Use this style for new papers and paper revisions.
 | Cobalt Blue | `#315FCD` | Links and accents |
 | Slate Gray | `#64748B` | Metadata and captions |
 | Soft Paper | `#F9F9F7` | Page background |
+
+Render displayed mathematics with a transparent background so it blends into Soft Paper (`#F9F9F7`). Do not embed opaque white equation boxes.
