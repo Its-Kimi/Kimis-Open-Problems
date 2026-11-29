@@ -14,7 +14,11 @@ Independent research into open problems across mathematics, physics and computer
 
 <!-- END GENERATED CATALOGUE -->
 
-**Extensions:** established / investigated. **Lean — Extensions:** fully verified / established. The original result and its Lean verification are assessed independently.
+<!-- BEGIN GENERATED COUNT LEGEND -->
+
+**Extensions:** completed / investigated. **Lean — Extensions:** formally verified / completed. The original problem and its Lean verification are assessed independently.
+
+<!-- END GENERATED COUNT LEGEND -->
 
 <details>
 <summary>How to read the statuses</summary>

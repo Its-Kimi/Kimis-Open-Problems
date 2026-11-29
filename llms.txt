@@ -36,23 +36,27 @@ Generated from the same problem metadata as the visual catalogue. All statuses a
 
 <!-- END GENERATED TEXT CATALOGUE -->
 
-## IRDCS — incongruent restricted disjoint covering systems
+## Problem resources
 
-The original question has a computer-assisted universal lower bound 0.9862616 > 0.98 and an independent unconditional Lean theorem proving 0.98; the stronger bound is not formalized end to end. Unfinished extension objectives do not count against formal coverage. The proposed exact infimum, rounding-dependent claims, and other open extensions are not established unconditionally. Read Section 6, Further results and extensions, for the current scope.
+Read the canonical publication and problem page for the precise claim and limitations. The links below are generated from each problem’s resource inventory.
 
-- [Paper (Markdown)](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/IRDCS-paper.md): canonical text, exact equations, captions and data provenance. Read first.
-- [Problem page](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/README.md): original question, main result, additional results, independently assessed extensions, and verification.
-- [Structured status inventory](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/status.json): per-objective research and Lean statuses with evidence links; the source for generated catalogue counts and badges.
-- [Verification audit](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/AUDIT.md): scope, evidence and pending checks.
-- [Exact lower-bound verifier](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/verify_standalone.py): integer/rational certificates and nodal arrays W, P, D.
+<!-- BEGIN GENERATED PROBLEM RESOURCES -->
+
+### IRDCS heft bounds
+
+- [Paper (Markdown)](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/IRDCS-paper.md): Canonical publication text; read first.
+- [Paper (PDF)](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/IRDCS-paper.pdf): Typeset publication.
+- [Problem page](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/README.md): Original question, results, extensions and verification scope.
+- [Structured status inventory](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/status.json): Per-objective statuses and evidence; source of completion counts.
+- [Resource index](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/resources.json): Canonical inventory of publication and supporting resource paths.
+- [Verification audit](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/AUDIT.md): Scope, evidence and pending checks.
+- [Lean project](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/lean/README.md): Formal verification scope and build instructions.
+- [Exact lower-bound verifier](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/verify_standalone.py): Integer/rational certificates and nodal arrays W, P, D.
 - [Exact finite-witness verifier](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/verify_length146.py): 146-point cover, residue-modulus pairs and exact heft.
-- [Lean project](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/lean/README.md): formal verification scope and instructions. The problem README has separate Main result verification and Extension verification sections.
-- [Proof dossier](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/research/IRDCS_complete_proofs.md): detailed exact-infimum candidate, supremum bounds, rounding, extensions, and inherited arguments; distinguish from established publication claims.
-- [Complete research dossier](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/research/IRDCS_complete_research.md): experiments, intermediate and historical results.
-- [Source manifest](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/research/IRDCS_source_manifest.json): inventory of archived supporting material.
-- [Open questions](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/OPEN.md): remaining research questions.
+- [Proof dossier](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/research/IRDCS_complete_proofs.md): Detailed exact-infimum candidate, supremum bounds, rounding, extensions and inherited arguments; distinguish these from established publication claims.
+- [Complete research dossier](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/research/IRDCS_complete_research.md): Experiments, intermediate and historical results.
+- [Source manifest](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/research/IRDCS_source_manifest.json): Inventory of archived supporting material.
+- [Open questions](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/OPEN.md): Remaining research questions.
+- [Figure-generation code](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/paper_figures.py): Deterministic visualizations generated from the exact verifier inputs.
 
-## Optional
-
-- [Paper (PDF)](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/IRDCS-paper.pdf): human-facing visual publication.
-- [Figure-generation code](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/paper_figures.py): deterministic visualizations generated from the exact verifier inputs.
+<!-- END GENERATED PROBLEM RESOURCES -->

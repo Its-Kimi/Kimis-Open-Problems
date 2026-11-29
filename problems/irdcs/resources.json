@@ -1,0 +1,44 @@
+{
+  "paper": {
+    "markdown": "IRDCS-paper.md",
+    "pdf": "IRDCS-paper.pdf"
+  },
+  "audit": "AUDIT.md",
+  "resources": [
+    {
+      "label": "Exact lower-bound verifier",
+      "path": "verify_standalone.py",
+      "description": "Integer/rational certificates and nodal arrays W, P, D."
+    },
+    {
+      "label": "Exact finite-witness verifier",
+      "path": "verify_length146.py",
+      "description": "146-point cover, residue-modulus pairs and exact heft."
+    },
+    {
+      "label": "Proof dossier",
+      "path": "research/IRDCS_complete_proofs.md",
+      "description": "Detailed exact-infimum candidate, supremum bounds, rounding, extensions and inherited arguments; distinguish these from established publication claims."
+    },
+    {
+      "label": "Complete research dossier",
+      "path": "research/IRDCS_complete_research.md",
+      "description": "Experiments, intermediate and historical results."
+    },
+    {
+      "label": "Source manifest",
+      "path": "research/IRDCS_source_manifest.json",
+      "description": "Inventory of archived supporting material."
+    },
+    {
+      "label": "Open questions",
+      "path": "OPEN.md",
+      "description": "Remaining research questions."
+    },
+    {
+      "label": "Figure-generation code",
+      "path": "paper_figures.py",
+      "description": "Deterministic visualizations generated from the exact verifier inputs."
+    }
+  ]
+}

@@ -10,6 +10,9 @@ import sys
 from pathlib import Path
 from xml.sax.saxutils import escape
 
+from navigation import (LEGEND, AGENT_SUMMARY, MATERIALS_HEADING, load_resources,
+                        publication_nav, section_nav, agent_nav, agent_entry)
+
 ROOT = Path(__file__).resolve().parents[1]
 # OKLCH (L, C, h) is the authoritative palette. Derive a matching sRGB
 # fallback in the generator so modern and legacy SVG viewers agree.
@@ -128,8 +131,12 @@ def exact_keys(obj, keys, context):
             f"{context}: missing keys {sorted(set(keys)-set(obj))}; unknown keys {sorted(set(obj)-set(keys))}")
 
 
+def load_json(path):
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+
+
 def load_status(path):
-    data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+    data = load_json(path)
     exact_keys(data, ("title", "field", "research", "lean_main", "extensions"), path)
     return data
 
@@ -242,7 +249,7 @@ def require_collapsed_section(text, name, *, after):
     require(text.count(marker) == text.count(end) == 1, f"Missing/duplicate generated section {name}")
     require(after in text and text.index(after) < text.index(marker),
             f"{name}: machine-readable view must follow primary content")
-    sections = list(re.finditer(r"<details>\s*<summary>[^<]+</summary>(.*?)</details>", text, flags=re.S))
+    sections = list(re.finditer(r"<details>\s*<summary>"+re.escape(AGENT_SUMMARY)+r"</summary>(.*?)</details>", text, flags=re.S))
     matching = [section for section in sections if marker in section.group(1) and end in section.group(1)]
     require(bool(matching), f"{name}: expected a closed details disclosure")
     require(not text[matching[0].end():].strip(), f"{name}: agent disclosure must be the final section")
@@ -280,6 +287,7 @@ def build(root: Path) -> dict[Path, bytes]:
     rows = []
     text_rows = []
     raw_rows = []
+    agent_entries = []
     for metadata in sorted((root / "problems").glob("*/status.json")):
         directory = metadata.parent
         slug = directory.name
@@ -288,11 +296,17 @@ def build(root: Path) -> dict[Path, bytes]:
         for key in ("title", "field"):
             require(isinstance(data[key], str) and data[key].strip() and not any(c in data[key] for c in "|\n\r[]"), f"{slug}: invalid {key}")
         specs = derive(directory, data)
+        resources = load_resources(directory, load_json=load_json, exact_keys=exact_keys)
+        agent_entries.append(agent_entry(slug, data["title"], resources, has_lean=(directory/"lean/README.md").is_file()))
         rows.append(catalogue_row(slug, data, specs))
         text_rows.append(text_catalogue_row(slug, data, specs))
         raw_rows.append(text_catalogue_row(slug, data, specs, raw=True))
         readme = directory / "README.md"
         text = readme.read_text(encoding="utf-8")
+        require(text.splitlines()[0] == "# " + data["title"], f"{slug}: title must match status.json")
+        text = replace_section(text, "PUBLICATION NAV", publication_nav(resources))
+        text = replace_section(text, "SECTION NAV", section_nav(text))
+        text = replace_section(text, "AGENT NAV", agent_nav(slug, resources))
         for key, spec in specs.items():
             dest = root / "assets" / "badges" / slug / f"{key}.svg"
             # No meaningless 0/0 or unused extension assets for a main-only problem.
@@ -308,7 +322,8 @@ def build(root: Path) -> dict[Path, bytes]:
                 outputs[dest] = generate_badge(*spec).encode()
                 body = f"![{label(spec)}](../../assets/badges/{slug}/{key}.svg)"
             text = replace_section(text, f"BADGE {key}", body)
-        require_collapsed_section(text, "STATUS SUMMARY", after="## Research materials and references")
+        require_collapsed_section(text, "STATUS SUMMARY", after=MATERIALS_HEADING)
+        require_collapsed_section(text, "AGENT NAV", after=MATERIALS_HEADING)
         outputs[readme] = update_optional_summary(text, specs).encode("utf-8")
         lean_readme = directory / "lean" / "README.md"
         if lean_readme.is_file():
@@ -332,10 +347,12 @@ def build(root: Path) -> dict[Path, bytes]:
     require(existing <= declared, f"Missing status.json: {sorted(existing-declared)}")
     header = "| Problem | Field | Research status | Extensions | Lean&nbsp;verification |\n| --- | --- | :---: | :---: | :--- |"
     text = replace_section(text, "CATALOGUE", header + "\n" + "\n".join(rows))
+    text = replace_section(text, "COUNT LEGEND", LEGEND)
     require_collapsed_section(text, "TEXT CATALOGUE", after="<!-- END GENERATED CATALOGUE -->")
     outputs[readme] = replace_section(text, "TEXT CATALOGUE", text_catalogue(text_rows)).encode()
     index = root / "llms.txt"
-    outputs[index] = replace_section(index.read_text(encoding="utf-8"), "TEXT CATALOGUE", text_catalogue(raw_rows)).encode()
+    index_text = replace_section(index.read_text(encoding="utf-8"), "TEXT CATALOGUE", text_catalogue(raw_rows))
+    outputs[index] = replace_section(index_text, "PROBLEM RESOURCES", "\n\n".join(agent_entries)).encode()
     return outputs
 
 

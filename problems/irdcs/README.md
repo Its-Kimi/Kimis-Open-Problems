@@ -1,10 +1,18 @@
 # IRDCS heft bounds
 
-Research author: [Kimi](https://x.com/KimiKnowsNothin) ([GitHub](https://github.com/Its-Kimi)). Original question: Gerry Myerson. See the [paper](IRDCS-paper.md) and its references for attribution and prior work.
+Research by [Kimi](https://x.com/KimiKnowsNothin) ([GitHub](https://github.com/Its-Kimi)) · Original question by Gerry Myerson
+
+<!-- BEGIN GENERATED PUBLICATION NAV -->
 
 [Catalogue](../../README.md#catalogue) · **[Paper (PDF)](IRDCS-paper.pdf)** · [Paper (Markdown)](IRDCS-paper.md) · [Verification audit](AUDIT.md)
 
+<!-- END GENERATED PUBLICATION NAV -->
+
+<!-- BEGIN GENERATED SECTION NAV -->
+
 [Main result](#main-result) · [Extensions](#extensions) · [Verification](#verification-and-reproduction) · [Research materials](#research-materials-and-references)
+
+<!-- END GENERATED SECTION NAV -->
 
 ## Original problem
 
@@ -126,14 +134,18 @@ The full Lake build passed, but extension proofs remain incomplete. In particula
 - [Source manifest](research/IRDCS_source_manifest.json) · [Certificate archives](research/archives/) · [Archival release](https://github.com/Its-Kimi/Kimis-Open-Problems/releases/tag/irdcs-v0.1.0).
 - [Original MathOverflow discussion](https://mathoverflow.net/a/499017) · [Foundational paper (2009)](https://doi.org/10.1016/j.disc.2009.02.002).
 
-Research by [Kimi](https://x.com/KimiKnowsNothin). AI assistance is documented in the paper. Original research and figures: [CC BY 4.0](../../LICENSES/CC-BY-4.0.txt); original code and Lean formalization: [Apache 2.0](../../LICENSES/Apache-2.0.txt). See [licensing scope](../../LICENSE.md).
+AI assistance is documented in the paper. Original research and figures: [CC BY 4.0](../../LICENSES/CC-BY-4.0.txt); original code and Lean formalization: [Apache 2.0](../../LICENSES/Apache-2.0.txt). See [licensing scope](../../LICENSE.md).
 
 <details>
 <summary>For agents and automated readers</summary>
 
-[Raw canonical paper](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/IRDCS-paper.md) · [Structured status inventory](status.json) · [Agent index](../../llms.txt) · [Audit](AUDIT.md)
+<!-- BEGIN GENERATED AGENT NAV -->
 
-Use the canonical Markdown for the proof, exact notation and verification scope, and consult the audit and verifiers rather than inferring status from badges.
+[Raw canonical paper](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/IRDCS-paper.md) · [Structured status inventory](status.json) · [Resource index](resources.json) · [Agent index](../../llms.txt) · [Audit](AUDIT.md)
+
+<!-- END GENERATED AGENT NAV -->
+
+Use the canonical research text and available evidence to assess the precise claim; do not infer proof scope from badges.
 
 <!-- BEGIN GENERATED STATUS SUMMARY -->
 

@@ -18,6 +18,24 @@ Do not dismiss a visible or avoidable defect simply because the underlying resul
 
 Prioritize scientific correctness and clarity over decoration. Improve the work proactively within the authorized scope; do not invent results, alter mathematical claims, introduce unrelated features, rewrite historical evidence, or make discretionary design changes requiring maintainer approval. If an improvement requires broader scope, identify it separately. Do not equate excellence with endless polishing: the appropriate standard is the best justified, reproducible result within the task and available resources. Disclose remaining limitations rather than concealing them.
 
+## Repository map and ownership
+
+Read the relevant sections rather than inventing a parallel convention. These are the authoritative homes for custom systems:
+
+| Responsibility | Canonical source |
+| --- | --- |
+| Research scope, evidence, status semantics, repository structure, contribution and publication workflow | This file |
+| Reader experience, layout, labels, badge geometry and palette, notation, typography and visual verification | [DESIGN.md](DESIGN.md) |
+| Per-problem facts and evidence | `problems/<slug>/status.json` |
+| Per-problem publication paths and supporting resource inventory | `problems/<slug>/resources.json` |
+| Shared status, badges, catalogue, publication links and agent index generation | [generate_badges.py](scripts/generate_badges.py) and [navigation.py](scripts/navigation.py) |
+| Shared consistency gate and regression tests | [validate.py](scripts/validate.py), [scripts/](scripts/) |
+| Canonical research text, exact data, evidence, verification and archives | The relevant `problems/<slug>/` directory |
+| Public usage, review and credit | [CONTRIBUTING.md](CONTRIBUTING.md), [LICENSE.md](LICENSE.md), [NOTICE](NOTICE), [CITATION.cff](CITATION.cff) |
+| Collection milestones | [HISTORY.md](HISTORY.md) |
+
+Keep policy in the appropriate authoritative guide. When adding or changing a custom component, explicitly document its purpose, source of truth, public interface, inputs, generated outputs, optional states, validation and compatibility requirements in AGENTS.md or DESIGN.md. Link the implementation instead of copying its constants into prose. Do not scatter competing instructions across problem pages or create new instruction files for routine variation. Preserve section anchors when reorganizing these guides.
+
 ## Repository-wide scalability
 
 Scalability is a mandatory design constraint for the entire repository, not a feature reserved for the catalogue or badge generator. Design every new system, file structure, workflow, publication pipeline and shared component so the collection can grow from one problem to many, across different disciplines, authors, research statuses and verification methods, without repeated manual redesign or fragile problem-specific exceptions. Follow [DESIGN.md](DESIGN.md) for all shared visual and publication standards.
@@ -143,21 +161,51 @@ Use two distinct denominators. In the Extensions column, show the number of esta
 - Preserve the status color semantics and the one-row, five-column visual catalogue; use the current badge palette in [DESIGN.md](DESIGN.md#catalogue-status-presentation). Embed the compact research count and formal coverage count within their generated SVG badges, not in adjacent text. The Main Lean badge refers solely to the original question; stronger results and extensions must not downgrade it. For zero established extensions, show an em dash for aggregate extension Lean coverage rather than a green 0/0; list any ongoing formal work separately. When established claims exist but none is fully verified, the coverage count is 0/N, with the appropriate badge or em dash.
 - Recalculate both counts whenever an objective is added, established, retracted or formally verified. Synchronize the catalogue, problem page, Lean overview and agent index. Link to evidence for every counted result; explain the counting unit so the numbers are auditable. Never change statuses merely to obtain a green badge.
 
+### Registering a problem
+
+Create a descriptive lowercase hyphenated slug under `problems/`; do not use a version number as the public title. A registered problem requires its own README, `status.json` and `resources.json`. Its title is defined in status.json and must match its README H1. Use a single status inventory for both research and formal verification; cite real evidence for each attempted scope. The shared generator rejects unknown keys, duplicate identifiers and inconsistent claims.
+
+The status inventory has exactly these top-level keys: `title`, `field`, `research`, `lean_main`, `extensions`. Main claims are objects with `status` and `evidence` (an array of evidence references). Extension entries additionally have a distinct `id` and `title`, and separate `research` and `lean` claim objects. Use an empty extensions array for no investigated extensions; use Lean status `none` with no evidence for a scope never attempted. For the concrete schema and evidence examples, see the [current inventory](problems/irdcs/status.json).
+
+The resource inventory contains exactly `paper`, `audit`, and `resources`. The paper is either null (no publication yet) or an object with a canonical Markdown path and a PDF path (null until a typeset edition exists). The audit is a local Markdown path or null. Each additional resource is an object containing a unique `label`, `path`, and concise `description`. Paths are canonical problem-relative file paths; they must exist and stay inside the problem directory. Do not repeat automatically discovered problem pages, status or resource inventories, canonical papers, audits or Lean READMEs in the resource list. For a minimal entry with no publication or audit:
+
+```json
+{
+  "paper": null,
+  "audit": null,
+  "resources": []
+}
+```
+
+See the [current resource inventory](problems/irdcs/resources.json) for a complete example. A published paper has both formats; research without a paper can still be registered. Do not invent a paper, audit, extension or formalization to fill a template. A Lean project is discovered through its actual `lean/README.md`; other research materials are explicit resources. Use the existing problem-page hierarchy and required generated markers described below. Keep all proof content, scientific assumptions, authorship, evidence and research-specific explanations local.
+
 ### Deterministic status badge generation
 
 Run the shared read-only [validation gate](scripts/validate.py) on the exact proposed tree before publishing a commit. For local clones, use the optional staged-tree [Git hook](.githooks/README.md); for API commits, explicitly run the gate because hooks do not apply. If the gate fails, stop and correct the cause. Never bypass it or weaken tests to obtain a pass. CI runs lightweight consistency checks on every change; problem-specific Lean and exact arithmetic audits run on relevant source or toolchain changes or manual dispatch. The Lean audit must confirm the expected declarations and their permitted axioms. Internal link checks do not establish mathematical correctness or external availability.
 
 
-Maintain one `status.json` per problem with its title, field, main research/Lean statuses and evidence, and a distinct ID, title, research status, Lean status and evidence links for each extension objective. Treat this metadata as the source for catalogue and badge generation; it is an evidence inventory, not a substitute for proof review. Derive both extension denominators from the listed objectives, not manually entered totals.
+Treat the registered status and resource inventories as the sources for generated views; neither is a substitute for proof review. Derive both extension denominators from the listed objectives, not manually entered totals.
 
-Run the shared [badge generator](scripts/generate_badges.py) after every status or objective change:
+Run the shared [catalogue and navigation generator](scripts/generate_badges.py) after every metadata, publication path, resource or objective change:
 
 ```sh
 python scripts/generate_badges.py
 python scripts/validate.py
 ```
 
-The generator produces self-contained SVGs, the marked visual catalogue and problem-page badge blocks, ordinary-text catalogue tables in the root README and `llms.txt`, and marked status summaries on problem and Lean overview pages. Keep aggregate counts and status labels in generated sections rather than duplicating them in hand-written prose. All are derived from the same metadata and status logic, never maintained independently. Do not edit generated SVGs or these blocks by hand. Preserve the existing standalone SVGs as historical visual references. For new problems, create the metadata and the generated badge markers in the problem README (research and lean-main, plus extensions and lean-extensions when applicable). For new problem pages, include the required `STATUS SUMMARY` generated block inside the final collapsed agent-access disclosure; include the same marker in any Lean overview to generate its Lean-only summary. Keep substantive evidence explanations and problem-specific agent links synchronized separately. The non-mutating check must pass; CI checks the generator tests and committed outputs. Recheck actual light/dark rendering, meaningful alt text, OKLCH/sRGB fallback parity and text-only catalogue consistency. Never require image extraction to determine a research or verification status. See [DESIGN.md](DESIGN.md#catalogue-status-presentation) for visual rules.
+The generator owns the following marked blocks and assets. Each block uses one `<!-- BEGIN GENERATED NAME -->` and one matching `<!-- END GENERATED NAME -->` comment. Do not edit the generated contents.
+
+| Location | Generated blocks or assets |
+| --- | --- |
+| Root README | `CATALOGUE`, `COUNT LEGEND`, `TEXT CATALOGUE` |
+| Problem README | `PUBLICATION NAV`, `SECTION NAV`, `BADGE research`, `BADGE lean-main`, extension badge blocks when investigated, `AGENT NAV`, `STATUS SUMMARY` |
+| Lean README, when present | `STATUS SUMMARY` (Lean scopes only) |
+| Agent index | `TEXT CATALOGUE`, `PROBLEM RESOURCES` |
+| Badge assets | `assets/badges/<slug>/<badge-key>.svg`, only used variants |
+
+Place the agent navigation and status summary together in the final closed agent disclosure; keep the resource directory and status text accessible in raw Markdown. The generator requires this placement, the matching problem title, and the registered resource files. The human-facing publication links and complete raw agent resource list are derived from resources.json; do not maintain a second per-problem resource list in llms.txt. Published evidence, curated human-facing research links, substantive scope explanations and paper content remain authored locally. Preserve the existing standalone SVGs as historical visual references.
+
+The validation gate rejects stale outputs, invalid metadata, incorrect disclosure placement and broken internal references. Test optional states (no paper, Markdown-only draft, no Lean work, no extensions), multiple entries, long titles, and resource paths with spaces. Recheck actual light/dark rendering, meaningful alt text, OKLCH/sRGB fallback parity and text-only access. See [DESIGN.md](DESIGN.md#catalogue-status-presentation) for visual rules.
 
 ### Image-independent agent access
 
@@ -189,7 +237,7 @@ Use this hierarchy consistently: title and compact navigation; original problem 
 - When relevant, include a concise **Further results and extensions** section in both paper formats. For each significant extension, identify the mathematical objective, principal result/progress, exact mathematical and verification status, and a direct link to the supporting material. Keep established and conditional claims distinct.
 - The main theorem and supporting argument must remain complete, rigorous and independently assessable; identify and reference every essential external dependency, certificate and verifier precisely. The extension summary does not replace the detailed research and must not imply that pending obligations are discharged.
 - Preserve detailed proofs, experiments, intermediate results, certificates, computational searches, archived releases and unfinished investigations under the corresponding problem directory. Do not remove research merely because it is not included in the publication. Link descriptively to existing materials; avoid unnecessary new files and duplication.
-- Maintain direct raw-file access and update the root `llms.txt` agent reading index when publication structure or evidence links change. The agent-friendly Markdown is canonical publication text; the PDF is the human-facing typeset edition. Maintain consistent mathematical content and verification status.
+- Maintain direct raw-file access by updating the problem’s resource inventory and regenerating the root `llms.txt` agent reading index when publication structure or evidence links change. The agent-friendly Markdown is canonical publication text; the PDF is the human-facing typeset edition. Maintain consistent mathematical content and verification status.
 - Apply the [publication design, scientific visualization, typography and deterministic-build standards](DESIGN.md). Check every changed internal link and section anchor, external reference availability where possible, mathematical statements and evidence status, publication synchronization, full PDF rendering and reproducibility before committing. Report inaccessible sources, unfinished verification or untested environments rather than claiming validation that was not performed.
 
 ## Publication navigation
@@ -199,7 +247,7 @@ Use this hierarchy consistently: title and compact navigation; original problem 
 - Both versions must remain synchronized in mathematical content, proof scope, numerical results, figures, references, acknowledgment and verification status. Regenerate and validate the PDF when the source changes. Navigation and machine-readable data notes may appear only in Markdown; they must not contradict or alter the publication’s mathematical content.
 - Main catalogue entries must link to their respective problem pages, not directly to papers. Problem pages provide both publication formats and links to research materials and verification evidence.
 - Make the agent-friendly paper genuinely machine-readable: use UTF-8 Markdown, semantic heading levels, plain selectable prose, explicit LaTeX mathematics, clear theorem statements, textual captions and direct links to figures, exact data and generation code. Do not embed figures or photographs in the agent-friendly paper. Graphics belong in the PDF and separate assets; the Markdown contains the information needed to reconstruct them when scientifically relevant. Preserve relevant exact values, hypotheses, definitions, indexing conventions, provenance and verification status in text; do not make a reader or agent reconstruct critical information from an image or PDF layout.
-- Add a concise agent-reading note to the root and problem READMEs and maintain the root [llms.txt](llms.txt) index with direct raw Markdown, verification and evidence links. Never substitute catalogue summaries or extracted PDF text for the canonical source when it is available. If source, audit or verifier disagree, report the discrepancy rather than upgrading a claim.
+- Keep the agent-reading note in the final closed disclosure of the root and problem READMEs; generate the problem resource entries in [llms.txt](llms.txt) from their inventories. Never substitute catalogue summaries or extracted PDF text for the canonical source when it is available. If source, audit or verifier disagree, report the discrepancy rather than upgrading a claim.
 - Keep navigation links descriptive, stable and resolvable. Link directly to relevant verifiers, audit reports, data and figure-generation code when useful. Preserve immutable historical references and avoid duplicating mathematical content in ways that can drift.
 
 ## Publication design and build handoff

@@ -107,9 +107,9 @@ class BadgeTests(unittest.TestCase):
             def marker(name, body="old"):
                 return f"<!-- BEGIN GENERATED {name} -->\n\n{body}\n\n<!-- END GENERATED {name} -->\n"
             def disclosure(name):
-                return "<details>\n<summary>For agents</summary>\n\n"+marker(name)+"\n</details>\n"
-            (root/"README.md").write_text(marker("CATALOGUE")+disclosure("TEXT CATALOGUE"),encoding="utf-8")
-            (root/"llms.txt").write_text(marker("TEXT CATALOGUE"),encoding="utf-8")
+                return "<details>\n<summary>For agents and automated readers</summary>\n\n"+marker(name)+"\n</details>\n"
+            (root/"README.md").write_text(marker("CATALOGUE")+marker("COUNT LEGEND")+disclosure("TEXT CATALOGUE"),encoding="utf-8")
+            (root/"llms.txt").write_text(marker("TEXT CATALOGUE")+marker("PROBLEM RESOURCES"),encoding="utf-8")
             cases=[("alpha",[], "none"),("beta",[("resolved","resolved")]*3+[("open","none")]*2,"resolved"),
                    ("gamma",[("open","partial")],"partial")]
             for slug, states, main in cases:
@@ -122,10 +122,20 @@ class BadgeTests(unittest.TestCase):
                            "research":self.claim(rs),"lean":self.claim(ls)}
                           for i,(rs,ls) in enumerate(states)]}
                 (directory/"status.json").write_text(json.dumps(data),encoding="utf-8")
+                resources = {"paper": None, "audit": None, "resources": []}
+                if slug == "beta":
+                    (directory/"paper.md").write_text("Canonical source")
+                    (directory/"paper.pdf").write_bytes(b"fixture")
+                    resources["paper"] = {"markdown":"paper.md", "pdf":"paper.pdf"}
+                    resources["audit"] = "evidence.md"
+                if slug == "gamma":
+                    (directory/"working notes.md").write_text("Draft")
+                    resources["paper"] = {"markdown":"working notes.md", "pdf":None}
+                (directory/"resources.json").write_text(json.dumps(resources),encoding="utf-8")
                 # Include optional markers even for the uninvestigated case.
-                (directory/"README.md").write_text("".join(marker("BADGE "+key)
+                (directory/"README.md").write_text("# "+data["title"]+"\n\n"+marker("PUBLICATION NAV")+marker("SECTION NAV")+"".join(marker("BADGE "+key)
                       for key in ("research","extensions","lean-main","lean-extensions"))+
-                      "## Research materials and references\n\n"+disclosure("STATUS SUMMARY"),encoding="utf-8")
+                      "## Research materials and references\n\n"+disclosure("STATUS SUMMARY").replace("</details>",marker("AGENT NAV")+"</details>"),encoding="utf-8")
                 if slug == "beta":
                     (directory/"lean").mkdir()
                     (directory/"lean/README.md").write_bytes(
@@ -136,6 +146,22 @@ class BadgeTests(unittest.TestCase):
             self.assertIn("| Alpha",visual.replace("[Alpha]","Alpha"))
             self.assertIn("| Resolved | Partial · 3/5 | Resolved | Resolved · 3/3 |",index)
             self.assertIn("| Resolved | — | — | — |",index)
+            self.assertIn("### Alpha",index)
+            self.assertIn("### Beta",index)
+            self.assertIn("### Gamma",index)
+            self.assertIn("working%20notes.md",index)
+            self.assertEqual(index.count("[Paper (PDF)]"),1)
+            self.assertEqual(index.count("[Paper (Markdown)]"),2)
+            self.assertEqual(index.count("[Lean project]"),1)
+            self.assertIn("completed / investigated",visual)
+            alpha_text = outputs[root/"problems/alpha/README.md"].decode()
+            self.assertNotIn("Paper (PDF)",alpha_text)
+            self.assertNotIn("Paper (Markdown)",alpha_text)
+            self.assertIn("[Research materials](#research-materials-and-references)",alpha_text)
+            self.assertNotIn("[Extensions](#extensions)",alpha_text)
+            beta_text = outputs[root/"problems/beta/README.md"].decode()
+            self.assertLess(beta_text.index("Paper (PDF)"), beta_text.index("Paper (Markdown)"))
+            self.assertIn("Raw canonical paper",beta_text)
             self.assertNotIn(root/"assets/badges/alpha/extensions.svg",outputs)
             self.assertIn("**Research:** Resolved · **Extensions:** —",outputs[root/"problems/alpha/README.md"].decode())
             beta=root/"problems/beta"
@@ -165,6 +191,20 @@ class BadgeTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "must follow primary content"):
                 build(root)
             landing.write_bytes(saved_landing)
+            resources_path = beta/"resources.json"
+            original_resources = resources_path.read_bytes()
+            resource_data = json.loads(original_resources)
+            resource_data["paper"]["markdown"] = "../alpha/evidence.md"
+            resources_path.write_text(json.dumps(resource_data))
+            with self.assertRaisesRegex(ValueError, "canonical problem-relative"):
+                build(root)
+            resources_path.write_bytes(original_resources)
+            resource_data = json.loads(original_resources)
+            resource_data["audit"] = resource_data["paper"]["markdown"]
+            resources_path.write_text(json.dumps(resource_data))
+            with self.assertRaisesRegex(ValueError, "duplicate resource"):
+                build(root)
+            resources_path.write_bytes(original_resources)
             lean_path = beta/"lean/README.md"
             saved = lean_path.read_bytes()
             lean_path.write_text("# Lean notes")
