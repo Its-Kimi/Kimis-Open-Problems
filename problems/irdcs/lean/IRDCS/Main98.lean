@@ -76,7 +76,7 @@ theorem penalty_sum_eq (n : ℕ) :
     penaltySum n (fun m => penalty (bin n m)) = (penaltyUnits n:ℚ)/10000 := by
   simp [penaltySum,penalty,penaltyUnits,Finset.sum_div]
 
-theorem mass_ge_I (d : ℚ) (hd0 : 0≤d) (hd1 : d≤1/3) : I≤mass 1 d 0 := by
+theorem mass_ge_I (d : ℚ) (hd0 : 0≤d) (hd1 : d≤1/3) : I ≤ mass 1 d 0 := by
   rw [point_mass_formula]
   have hmul := mul_nonneg (sub_nonneg.mpr hd1) (add_nonneg hd0 (by norm_num : (0:ℚ)≤1/3))
   have hd2 : d^2≤1/9 := by nlinarith only [hmul]
@@ -159,14 +159,16 @@ theorem row_dual (n : ℕ) (r : Row)
 
 theorem valid_length_ge_three {n : ℕ} {rs : Finset Row} (hv : Valid n 2 rs) : 3≤n := by
   by_contra hn
-  have hn2 : n=2 := by omega [hv.1]
+  have hnge : 2 ≤ n := hv.1
+  have hn2 : n=2 := by omega
   have hc : rs.card≤1 := Finset.card_le_one.mpr (by
     intro r hr s hs
     apply hv.2.2.2.1 r hr s hs
     have h1 := hv.2.2.1 r hr
     have h2 := hv.2.2.1 s hs
     omega)
-  omega [hv.2.1]
+  have hcge : 2 ≤ rs.card := hv.2.1
+  omega
 
 /-- The original research objective, with no geometric, arithmetic, rounding,
     or certificate hypotheses remaining. -/
@@ -190,12 +192,16 @@ theorem rational_lower98 {n : ℕ} {rs : Finset Row} (hv : Valid n 2 rs) :
   have hscale : 0<C*(n:ℚ) := mul_pos (by norm_num [C]) hnq
   have hcost : C*(n:ℚ)*((98:ℚ)/100) ≤ C*(n:ℚ)*heft rs := by
     linarith only [hsum,hp,hbudget]
-  exact (mul_le_mul_left₀ hscale).1 hcost
+  by_contra h
+  exact (not_lt_of_ge hcost) (mul_lt_mul_of_pos_left (lt_of_not_ge h) hscale)
 
 theorem noBelow98 : NoBelow98 := by
   intro n rs hv
   unfold heftReal
-  exact_mod_cast rational_lower98 hv
+  have hq := rational_lower98 hv
+  have hr : (( (98:ℚ)/100 : ℚ):ℝ) ≤ (heft rs : ℝ) := by exact_mod_cast hq
+  push_cast at hr
+  exact hr
 
 theorem original_question_proved : OriginalQuestionGoal := noBelow98
 
