@@ -16,11 +16,19 @@ jobs:
         working-directory: problems/irdcs/lean
     steps:
       - uses: actions/checkout@v4
-      - uses: leanprover/lean-action@v1
-        with:
-          lake-package-directory: problems/irdcs/lean
-          build: true
-          lint: false
+      - name: Install pinned Lean toolchain and resolve dependencies
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lake update
+      - name: Retrieve mathlib build cache
+        run: lake exe cache get
+      - name: Build Lean project
+        run: |
+          set -o pipefail
+          lake build | tee lean-build.log
       - name: Audit declarations and assumptions
         run: |
           set -o pipefail
@@ -31,5 +39,8 @@ jobs:
         if: always()
         with:
           name: lean-audit-log
-          path: problems/irdcs/lean/lean-audit.log
+          path: |
+            problems/irdcs/lean/lean-audit.log
+            problems/irdcs/lean/lean-build.log
+            problems/irdcs/lean/lake-manifest.json
           if-no-files-found: warn
