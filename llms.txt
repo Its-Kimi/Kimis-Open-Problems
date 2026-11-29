@@ -26,6 +26,7 @@ Status: original question **Resolved** (computer-assisted universal lower bound 
 
 - [Paper (agent-friendly)](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/IRDCS-paper.md): canonical text, exact equations, captions and data provenance. Read first.
 - [Problem page](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/README.md): original question, main result, additional results, independently assessed extensions, and verification.
+- [Structured status inventory](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/status.json): per-objective research and Lean statuses with evidence links; the source for generated catalogue counts and badges.
 - [Verification audit](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/AUDIT.md): scope, evidence and pending checks.
 - [Exact lower-bound verifier](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/verify_standalone.py): integer/rational certificates and nodal arrays W, P, D.
 - [Exact finite-witness verifier](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/verify_length146.py): 146-point cover, residue-modulus pairs and exact heft.

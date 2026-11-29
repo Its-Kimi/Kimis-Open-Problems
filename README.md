@@ -8,9 +8,13 @@ For AI agents and automated readers: follow the catalogue to the problem page, t
 
 ## Catalogue
 
+<!-- BEGIN GENERATED CATALOGUE -->
+
 | Problem | Field | Research status | Extensions | Lean&nbsp;verification |
 | --- | --- | :---: | :---: | :--- |
-| [IRDCS heft bounds and extensions](problems/irdcs/README.md) | Number theory · Combinatorics | [![Resolved](assets/resolved.svg)](problems/irdcs/README.md#main-result) | [![Partial extensions — 2 of 7 established](assets/partial.svg)](problems/irdcs/README.md#extensions)&nbsp;<sub>2/7</sub> | [![Resolved — main Lean verification](assets/resolved.svg)](problems/irdcs/README.md#main-result-verification)&nbsp;<sub>Main</sub><br>[![Partial — extension Lean verification, 1 of 2 established objectives](assets/partial.svg)](problems/irdcs/README.md#extension-verification)&nbsp;<sub>Extensions&nbsp;1/2</sub> |
+| [IRDCS heft bounds and extensions](problems/irdcs/README.md) | Number theory · Combinatorics | [![Resolved](assets/badges/irdcs/research.svg)](problems/irdcs/README.md#main-result) | [![Partial · 2/7](assets/badges/irdcs/extensions.svg)](problems/irdcs/README.md#extensions) | [![Main · Resolved](assets/badges/irdcs/lean-main.svg)](problems/irdcs/README.md#main-result-verification)<br>[![Extensions · Partial · 1/2](assets/badges/irdcs/lean-extensions.svg)](problems/irdcs/README.md#extension-verification) |
+
+<!-- END GENERATED CATALOGUE -->
 
 **Research status** describes the original question or defined research objective. **Extensions** counts established objectives / investigated objectives; **Lean — Extensions** counts fully verified established objectives / established objectives. Open research directions do not reduce formal coverage. Lean — Main assesses the original objective alone.
 

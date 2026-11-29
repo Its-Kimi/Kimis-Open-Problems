@@ -1,0 +1,136 @@
+{
+  "title": "IRDCS heft bounds and extensions",
+  "field": "Number theory · Combinatorics",
+  "research": {
+    "status": "resolved",
+    "evidence": [
+      "IRDCS-paper.md#1-problem-and-main-theorem",
+      "verify_standalone.py"
+    ]
+  },
+  "lean_main": {
+    "status": "resolved",
+    "evidence": [
+      "lean/IRDCS/Main98.lean",
+      "lean/audit/original-question-kernel.log"
+    ]
+  },
+  "extensions": [
+    {
+      "id": "finite-witness",
+      "title": "Explicit length-146 witness / upper bound for infimum",
+      "research": {
+        "status": "resolved",
+        "evidence": [
+          "verify_length146.py"
+        ]
+      },
+      "lean": {
+        "status": "resolved",
+        "evidence": [
+          "lean/IRDCS/Witness.lean"
+        ]
+      }
+    },
+    {
+      "id": "supremum-upper-bound",
+      "title": "Universal supremum upper bound 1.0823",
+      "research": {
+        "status": "resolved",
+        "evidence": [
+          "AUDIT.md#reproduced-checks",
+          "research/IRDCS_complete_proofs.md#supremum--current-bounds-and-proposed-proof"
+        ]
+      },
+      "lean": {
+        "status": "partial",
+        "evidence": [
+          "lean/IRDCS/ExampleCertificates.lean",
+          "lean/IRDCS/Goals.lean"
+        ]
+      }
+    },
+    {
+      "id": "exact-infimum",
+      "title": "Exact asymptotic and global infima",
+      "research": {
+        "status": "partial",
+        "evidence": [
+          "research/IRDCS_complete_proofs.md#exact-global-infimum--proposed-all-length-proof",
+          "AUDIT.md#outstanding-checks"
+        ]
+      },
+      "lean": {
+        "status": "partial",
+        "evidence": [
+          "lean/IRDCS/V22Arithmetic.lean",
+          "lean/IRDCS/Goals.lean"
+        ]
+      }
+    },
+    {
+      "id": "large-minimum-modulus",
+      "title": "Arbitrarily large minimum modulus",
+      "research": {
+        "status": "partial",
+        "evidence": [
+          "research/IRDCS_complete_proofs.md#iii-arbitrarily-large-minimum-modulus"
+        ]
+      },
+      "lean": {
+        "status": "partial",
+        "evidence": [
+          "lean/IRDCS/Basic.lean",
+          "lean/IRDCS/Continuum.lean"
+        ]
+      }
+    },
+    {
+      "id": "exact-supremum",
+      "title": "Exact supremum and continuum maximum",
+      "research": {
+        "status": "partial",
+        "evidence": [
+          "research/IRDCS_complete_proofs.md#supremum--current-bounds-and-proposed-proof"
+        ]
+      },
+      "lean": {
+        "status": "partial",
+        "evidence": [
+          "lean/IRDCS/ExampleCertificates.lean",
+          "lean/IRDCS/Goals.lean"
+        ]
+      }
+    },
+    {
+      "id": "three-hit",
+      "title": "At least three hits per class",
+      "research": {
+        "status": "open",
+        "evidence": [
+          "OPEN.md#three-hit-irdcs"
+        ]
+      },
+      "lean": {
+        "status": "open",
+        "evidence": [
+          "lean/IRDCS/Goals.lean"
+        ]
+      }
+    },
+    {
+      "id": "multidimensional",
+      "title": "Multidimensional generalization",
+      "research": {
+        "status": "open",
+        "evidence": [
+          "research/IRDCS_complete_proofs.md#vii-multidimensional-generalization"
+        ]
+      },
+      "lean": {
+        "status": "none",
+        "evidence": []
+      }
+    }
+  ]
+}
