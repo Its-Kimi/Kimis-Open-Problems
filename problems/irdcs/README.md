@@ -116,4 +116,4 @@ The full Lake build passed, but extension proofs remain incomplete. In particula
 
 For agents: [raw canonical Markdown](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/IRDCS-paper.md) contains the proof, exact notation and verification scope; use the audit and verifiers rather than inferring status from a badge.
 
-Research by [Kimi](https://x.com/KimiKnowsNothin). AI assistance is documented in the paper.
+Research by [Kimi](https://x.com/KimiKnowsNothin). AI assistance is documented in the paper. Original research and figures: [CC BY 4.0](../../LICENSES/CC-BY-4.0.txt); original code and Lean formalization: [Apache 2.0](../../LICENSES/Apache-2.0.txt). See [licensing scope](../../LICENSE.md).

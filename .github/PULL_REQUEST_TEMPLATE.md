@@ -24,6 +24,7 @@
 - [ ] Claims, limitations and sources are clearly stated.
 - [ ] Relevant checks were run, or unavailable checks are explicitly identified.
 - [ ] Relevant AI assistance and third-party material are disclosed, if applicable.
+- [ ] I have authority to submit this contribution under the applicable repository license, or have identified alternative terms for review.
 - [ ] Paper formats, evidence links and generated status metadata/catalogues are synchronized if affected.
 
 ## Research attribution

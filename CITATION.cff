@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the actual authors of the specific paper, result, or release used. This metadata credits Kimi as collection creator and maintainer; it does not assign authorship of contributed results. Kimi's public profiles: https://github.com/Its-Kimi and https://x.com/KimiKnowsNothin."
+message: "Please cite the actual authors of the specific paper, result, or release used. This metadata credits Kimi as collection creator and maintainer; it does not assign authorship of contributed results. Kimi's public profiles: https://github.com/Its-Kimi and https://x.com/KimiKnowsNothin. Original research and figures: CC BY 4.0; original software and Lean source: Apache 2.0. See https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/LICENSE.md for the material-specific scope."
 title: "Kimi's Open Problems"
 type: software
 authors:

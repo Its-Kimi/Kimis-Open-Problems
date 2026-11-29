@@ -7,7 +7,7 @@ This file governs research, evidence, repository architecture, scalability and p
 - Before stating a result, check its exact scope and evidence. Distinguish computer-assisted proofs, replayed certificates, Lean-checked statements, conditional arguments, and open questions.
 - Run the documented verifiers before upgrading a status. An archived log records a historical run. For Lean, inspect the theorem statement and its hypotheses as well as the axiom report.
 - Preserve historical papers, certificates and release references. When moving material, update internal links and check that files remain accessible. Record material research milestones in [HISTORY.md](HISTORY.md).
-- Use the public alias Kimi for Kimi's own research and maintainer role; preserve each contributor's preferred attribution. Document AI assistance and keep private investigations out of the public tree. A license requires the maintainer’s approval.
+- Use the public alias Kimi for Kimi's own research and maintainer role; preserve each contributor's preferred attribution. Document AI assistance and keep private investigations out of the public tree. Changes to the licensing policy require the maintainer’s explicit approval.
 
 
 ## Quality beyond the minimum
@@ -59,6 +59,12 @@ Apply this protocol whenever an agent obtains a new mathematical, scientific or 
 4. For mathematical results, proactively attempt Lean formalization where feasible. Formalize the actual problem and theorem, not a weakened surrogate or a proposition declaration. Check the full build, theorem hypotheses, imported dependencies, placeholder scan and axiom report; disclose any trusted computation and unproved obligations. Never claim kernel verification for an unchecked proof or for an implication whose hypotheses remain open. A verified proof of the original objective may be independent of stronger extensions.
 5. Apply an explicit completion gate. An original objective is resolved only when all essential mathematical obligations for that objective have been discharged by adequate evidence. Stronger bounds, exact optima, extensions, independent peer review and formal verification each have their own scope and status. If essential steps remain, preserve the result as partial, conditional or conjectural, record the exact blocker and the next meaningful verification step. Do not invent further objectives merely to prolong an otherwise completed investigation.
 6. Prepare the reproducible research record: complete argument, precise sources, evidence and limitations, code/data/certificates, audit results, appropriate attribution and synchronized publication formats. Run the mandatory two-pass review, verify all affected links and actual outputs, and update status only after its evidence gate passes. Report what passed, what failed and what was not tested. Independent expert review and peer review must never be implied without evidence.
+
+## Licensing and reuse
+
+Follow [LICENSE.md](LICENSE.md) and [NOTICE](NOTICE). Original research publications, explanatory documentation, figures and data are CC-BY-4.0; original software, Lean formalizations, executable verification and build source are Apache-2.0. Retain the full official texts under LICENSES/. Apply the appropriate license by material, not by file extension alone. Preserve existing per-file notices, third-party terms and archive provenance. Do not relicense material whose rights are unclear or claim ownership of mathematical facts, external work or contributors' results.
+
+For new source files, add the appropriate SPDX identifier (Apache-2.0 for original software, CC-BY-4.0 for original research content) where practical; never alter immutable historical evidence or insert text that changes generated artifacts. For publications and releases, make the applicable license and actual authors discoverable, include relevant notices and license texts with standalone distributions, and retain citation links. Credit actual result authors; the preferred citation format and scholarly citation guidance are not additional license restrictions. Follow [CONTRIBUTING.md](CONTRIBUTING.md#licensing-contributions) for incoming contributions. Verify rights, scope and notice preservation in the preflight and final review.
 
 ## Research attribution
 

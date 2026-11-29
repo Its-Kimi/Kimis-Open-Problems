@@ -23,7 +23,11 @@ State exact hypotheses, distinguish proofs from conjectures and numerical eviden
 
 ## Review and credit
 
-Kimi personally reviews contributions and makes final acceptance decisions. Submission does not imply endorsement or mathematical verification. Changes may be accepted, revised or declined based on correctness, evidence and relevance. Substantial contributions will be credited by agreement, with appropriate acknowledgment or authorship reflecting actual intellectual contributions. Identify your preferred public attribution in the PR if desired. Respect third-party rights; do not submit material you lack permission to share. No new license or copyright transfer is implied by these guidelines. This collection currently has no repository-wide license; public access alone does not grant blanket permission to redistribute, modify or reuse the material beyond applicable law and GitHub’s terms. Individual third-party materials may have their own terms.
+Kimi personally reviews contributions and makes final acceptance decisions. Submission does not imply endorsement or mathematical verification. Changes may be accepted, revised or declined based on correctness, evidence and relevance. Substantial contributions will be credited by agreement, with appropriate acknowledgment or authorship reflecting actual intellectual contributions. Identify your preferred public attribution in the PR if desired. Respect third-party rights; do not submit material you lack permission to share. No copyright transfer is required. Contributions are licensed as described in the [licensing policy](LICENSE.md). Individual third-party materials retain their own terms.
+
+## Licensing contributions
+
+By intentionally submitting a contribution for inclusion, you agree to license the rights you hold in the submitted original material under the applicable repository license: Apache-2.0 for software and formal proof source, or CC-BY-4.0 for research publications, documentation, figures and original data. You retain copyright and result-level authorship. Identify pre-existing third-party material and its license, preserve its notices, and disclose any different proposed licensing terms before acceptance. Do not submit material you lack authority to license. Alternative terms require explicit agreement before merging; no copyright assignment is required. See [LICENSE.md](LICENSE.md) and [NOTICE](NOTICE).
 
 ## Research attribution
 
