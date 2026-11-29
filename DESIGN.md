@@ -2,9 +2,17 @@
 
 The visual identity and deterministic typesetting standard for all papers, scientific figures and publication assets. For research scope, verification, status labels, repository structure and navigation, follow [AGENTS.md](AGENTS.md). Design must never change the meaning or evidence status of a result.
 
+## Excellence beyond the written rules
+
+The publication standard is not simply to pass a checklist or produce something that functions. Aim for exceptional scientific communication: clear, coherent, legible, restrained, precise and thoughtfully executed. These rules establish a floor, not the full extent of good judgment. Proactively notice and resolve avoidable visual, editorial and usability defects even when they are not explicitly listed.
+
+A mathematically correct equation in a code box, for example, may convey the same information as proper LaTeX, but it is not an acceptable reader-facing presentation. Similarly, inconvenient line breaks, misaligned badges, inconsistent notation, awkward spacing, broken cross-references, clipped labels and hard-to-read tables deserve attention even when they do not prevent access to the result. Inspect the work as a reader, at normal reading size and relevant narrower widths. Prefer the most effective professional solution rather than the first acceptable one; refine it when a meaningful improvement is available.
+
+Quality is not decoration, complexity, or perfectionism without purpose. Preserve scientific meaning, the approved visual identity, accessibility, reproducibility and literal evidence. Respect the authorized scope and the maintainer's approval requirements for changing design standards. Identify worthwhile improvements outside that scope rather than silently redesigning unrelated material. If a necessary quality check is unavailable, state the limitation instead of declaring the work fully validated.
+
 ## Mandatory two-pass design review
 
-Before creating or modifying any visual or publication material, read both DESIGN.md and AGENTS.md. Inspect the current rendered reference, source and dependencies. Double-check the proposed change against all applicable design and evidence rules before editing; explicitly look for omissions, scope errors, mathematical notation problems and downstream effects.
+Before starting any task, read the current DESIGN.md and AGENTS.md in full and verify the applicable rules and starting state twice before acting. For visual or publication work, inspect the current rendered reference, source and dependencies. Double-check the proposed approach against all applicable design, evidence and excellence standards before editing; explicitly look for omissions, scope errors, mathematical notation problems and downstream effects.
 
 After editing, perform a second independent review of the diff and actual rendered result, not only a source inspection. Check equations, narrow layouts, link targets, typography and preservation of the underlying research. Fix detected problems before committing. If a renderer or required check is unavailable, state that limitation rather than claiming visual verification.
 
