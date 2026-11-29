@@ -33,9 +33,11 @@ The paper proves this by a progression inequality, shift averaging, exact quadra
 
 ## Extensions
 
-<img src="../../assets/partial.svg" alt="Extensions: Partial" width="58">
+<img src="../../assets/partial.svg" alt="Extensions: Partial, 2 of 7 established" width="58"> <sub>2/7</sub>
 
 The original question is resolved independently of these additional directions. Write $H_{\inf}$ and $H_{\sup}$ for the global infimum and supremum of finite hefts.
+
+**Research completion: 2/7.** The two separately scoped [additional established results](#additional-established-results) and the five unfinished objectives below constitute the seven counted extension objectives. The finite witness and universal supremum upper bound are established claims in their own right; the exact optima are separate, stronger questions.
 
 - **Exact infimum (asymptotic and global) — Partial.** The exact-infimum investigation proposes $H_*\approx0.98626919248130224684$. Several exact certificates were replayed, but the positive-density residual, exact strengthened hinge replay and analytic dependencies remain outstanding. The dossier derives transcendence of the candidate from its algebraic definition; nonattainment of the actual infimum depends on establishing equality with that candidate. [Exact-infimum proof and obligations](research/IRDCS_complete_proofs.md#exact-global-infimum--proposed-all-length-proof) · [Audit](AUDIT.md#outstanding-checks).
 - **Arbitrarily large minimum modulus — Conditional.** V11 would yield covers with $m_{\min}\geq cn$ for a fixed $c>0$ and all sufficiently large even $n$. The repair and absorption argument still needs verification. [Extension III](research/IRDCS_complete_proofs.md#iii-arbitrarily-large-minimum-modulus) · [Rounding proof](research/IRDCS_complete_proofs.md#v11-asymptotic-rounding-spectral-repair-and-absorption).
@@ -73,13 +75,14 @@ The full pinned Lean and mathlib 4.19 project passed the [29 November 2026 kerne
 
 #### Extension verification
 
-<img src="../../assets/partial.svg" alt="Extension Lean verification: Partial" width="58">
+<img src="../../assets/partial.svg" alt="Extension Lean verification: Partial, 1 of 2 established objectives" width="58"> <sub>1/2</sub>
 
-The additional results and extensions are assessed independently of the original question.
+**Formal coverage: 1/2 established extension objectives.** The length-146 witness is fully verified; the universal supremum upper bound is not yet verified end to end in Lean. The five unfinished research objectives are reported below for transparency, but do not enter the formal coverage denominator.
 
 | Result or extension | Lean status and evidence |
 | --- | --- |
-| Length-146 witness | **Verified finite claim.** Validity and exact rational heft passed recorded kernel checks. [Witness.lean](lean/IRDCS/Witness.lean) |
+| Length-146 witness (established) | **Resolved.** Validity and exact rational heft passed kernel checks. [Witness.lean](lean/IRDCS/Witness.lean) |
+| Universal supremum upper bound (established) | **Partial.** The length-23 upper certificate is checked, but the universal bound 1.0823 is not formally proved. [Finite certificate](lean/IRDCS/ExampleCertificates.lean) · [Universal upper-bound goal](lean/IRDCS/Goals.lean) |
 | Exact asymptotic and global infima; transcendence and nonattainment | **Partial.** Arithmetic and final conditional implication checked; root isolation, primal feasibility, geometry, finite exclusions, approximation and nonrationality remain proof obligations. [Arithmetic](lean/IRDCS/V22Arithmetic.lean) · [Root definitions](lean/IRDCS/Stationary.lean) · [Exact-infimum goals](lean/IRDCS/Goals.lean) |
 | Arbitrarily large minimum modulus | **Partial.** A conditional scaling implication is present in the locally compiled finite-model module; its existence hypothesis and rounding argument are unproved. [Scaling lemma](lean/IRDCS/Basic.lean) · [Rounding specification](lean/IRDCS/Continuum.lean) |
 | Supremum and continuum maximum | **Partial.** Upper certificate at length 23 checked; continuum and global bounds are not formally proved. [Finite upper certificate](lean/IRDCS/ExampleCertificates.lean) · [Continuum specification](lean/IRDCS/Continuum.lean) · [Supremum goals](lean/IRDCS/Goals.lean) |

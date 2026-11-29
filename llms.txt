@@ -22,7 +22,7 @@ Publication timeline: research completion, manuscript dating, GitHub uploads/rel
 
 ## IRDCS — incongruent restricted disjoint covering systems
 
-Status: original question **Resolved** (computer-assisted universal lower bound 0.9862616 > 0.98); extensions **Partial**; Lean verification: main **Resolved** (unconditional 0.98 theorem; stronger 0.9862616 bound not formalized end to end), extensions **Partial**. The proposed exact infimum, rounding-dependent claims, and other open extensions are not established unconditionally. Read Section 6, Further results and extensions, for the current scope.
+Status: original question **Resolved** (computer-assisted universal lower bound 0.9862616 > 0.98); extensions **Partial (2/7 established objectives)**; Lean verification: main **Resolved** (unconditional 0.98 theorem; stronger 0.9862616 bound not formalized end to end), extensions **Partial (1/2 established objectives verified)**. The five unfinished extension objectives do not count against formal coverage. The proposed exact infimum, rounding-dependent claims, and other open extensions are not established unconditionally. Read Section 6, Further results and extensions, for the current scope.
 
 - [Paper (agent-friendly)](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/IRDCS-paper.md): canonical text, exact equations, captions and data provenance. Read first.
 - [Problem page](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/README.md): original question, main result, additional results, independently assessed extensions, and verification.
