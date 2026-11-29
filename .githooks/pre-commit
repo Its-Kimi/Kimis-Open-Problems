@@ -1,0 +1,12 @@
+#!/bin/sh
+# Validate exactly the staged tree, not potentially unrelated unstaged edits.
+set -eu
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+tree=$(git write-tree)
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT HUP INT TERM
+git archive --format=tar "$tree" > "$tmp/staged.tar"
+tar -xf "$tmp/staged.tar" -C "$tmp"
+python_cmd=${PYTHON:-python3}
+"$python_cmd" "$tmp/scripts/validate.py"

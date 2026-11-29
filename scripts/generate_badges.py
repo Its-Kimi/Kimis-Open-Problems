@@ -114,15 +114,37 @@ def evidence_ok(directory: Path, ref: str) -> bool:
     return target.is_relative_to(directory.resolve()) and target.is_file()
 
 
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        require(key not in result, f"Duplicate JSON key: {key}")
+        result[key] = value
+    return result
+
+
+def exact_keys(obj, keys, context):
+    require(isinstance(obj, dict), f"{context}: expected an object")
+    require(set(obj) == set(keys),
+            f"{context}: missing keys {sorted(set(keys)-set(obj))}; unknown keys {sorted(set(obj)-set(keys))}")
+
+
+def load_status(path):
+    data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+    exact_keys(data, ("title", "field", "research", "lean_main", "extensions"), path)
+    return data
+
+
 def read_claim(directory: Path, claim: dict, *, lean: bool) -> str:
+    exact_keys(claim, ("status", "evidence"), directory)
     status = claim["status"]
     allowed = PALETTES if lean else {"resolved", "partial", "open"}
-    require(status in allowed, f"{directory}: invalid status {status}")
+    require(isinstance(status, str) and status in allowed, f"{directory}: invalid status {status}")
     evidence = claim.get("evidence", [])
-    require(isinstance(evidence, list) and (status == "none" or bool(evidence)),
-            f"{directory}: missing evidence for {status}")
+    require(isinstance(evidence, list) and (not evidence if status == "none" else bool(evidence)),
+            f"{directory}: inconsistent evidence for {status}")
     require(all(isinstance(ref, str) and evidence_ok(directory, ref) for ref in evidence),
             f"{directory}: missing evidence file")
+    require(len(evidence) == len(set(evidence)), f"{directory}: duplicate evidence reference")
     return status
 
 
@@ -138,9 +160,10 @@ def derive(directory: Path, data: dict):
     formal = []
     research_states = []
     for item in objectives:
+        exact_keys(item, ("id", "title", "research", "lean"), directory)
         key = item["id"]
         require(isinstance(item.get("title"), str) and item["title"].strip(), f"{directory}: missing objective title")
-        require(re.fullmatch(r"[a-z0-9][a-z0-9-]*", key) and key not in ids,
+        require(isinstance(key, str) and re.fullmatch(r"[a-z0-9][a-z0-9-]*", key) and key not in ids,
                 f"{directory}: duplicate or invalid objective id {key}")
         ids.add(key)
         rs = read_claim(directory, item["research"], lean=False)
@@ -248,7 +271,7 @@ def build(root: Path) -> dict[Path, bytes]:
         directory = metadata.parent
         slug = directory.name
         require(bool(re.fullmatch(r"[a-z0-9][a-z0-9-]*", slug)), f"Invalid problem slug {slug}")
-        data = json.loads(metadata.read_text(encoding="utf-8"))
+        data = load_status(metadata)
         for key in ("title", "field"):
             require(isinstance(data[key], str) and data[key].strip() and not any(c in data[key] for c in "|\n\r[]"), f"{slug}: invalid {key}")
         specs = derive(directory, data)
@@ -272,6 +295,7 @@ def build(root: Path) -> dict[Path, bytes]:
                 outputs[dest] = generate_badge(*spec).encode()
                 body = f"![{label(spec)}](../../assets/badges/{slug}/{key}.svg)"
             text = replace_section(text, f"BADGE {key}", body)
+        require("<!-- BEGIN GENERATED STATUS SUMMARY -->" in text, f"{slug}: missing text-only status summary")
         outputs[readme] = update_optional_summary(text, specs).encode("utf-8")
         lean_readme = directory / "lean" / "README.md"
         if lean_readme.is_file():
@@ -280,6 +304,7 @@ def build(root: Path) -> dict[Path, bytes]:
             raw = lean_readme.read_bytes()
             lean_text = raw.decode("utf-8")
             normalized = lean_text.replace("\r\n", "\n")
+            require("<!-- BEGIN GENERATED STATUS SUMMARY -->" in normalized, f"{slug}: missing Lean status summary")
             updated = update_optional_summary(normalized, specs, lean_only=True)
             if updated != normalized or "<!-- BEGIN GENERATED STATUS SUMMARY -->" in normalized:
                 if "\r\n" in lean_text:

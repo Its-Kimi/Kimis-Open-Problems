@@ -21,6 +21,10 @@ Everyone is welcome to contribute. You do not need a formal academic affiliation
 
 State exact hypotheses, distinguish proofs from conjectures and numerical evidence, cite sources, disclose relevant AI assistance, and provide reproducible commands or certificates where applicable. For Lean, report the theorem scope, build results, remaining assumptions and axioms. Keep main research, extensions and formal verification statuses independent. Do not mark an objective resolved without adequate evidence. Preserve publication history and synchronize paper formats when mathematical content changes.
 
+## Before submitting
+
+Run `python scripts/validate.py` from the repository root before submitting changes. If you intentionally change status metadata, first regenerate its derived views with `python scripts/generate_badges.py`. The validation gate is read-only and runs in CI. Local contributors can also install the [optional staged-tree hook](.githooks/README.md). Add a regression test when fixing a reusable infrastructure defect.
+
 ## Review and credit
 
 Kimi personally reviews contributions and makes final acceptance decisions. Submission does not imply endorsement or mathematical verification. Changes may be accepted, revised or declined based on correctness, evidence and relevance. Substantial contributions will be credited by agreement, with appropriate acknowledgment or authorship reflecting actual intellectual contributions. Identify your preferred public attribution in the PR if desired. Respect third-party rights; do not submit material you lack permission to share. No copyright transfer is required. Contributions are licensed as described in the [licensing policy](LICENSE.md). Individual third-party materials retain their own terms.

@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from generate_badges import derive, generate_badge, PALETTES, srgb_hex, text_catalogue_row, build
+from generate_badges import derive, generate_badge, PALETTES, srgb_hex, text_catalogue_row, build, load_status
 
 class BadgeTests(unittest.TestCase):
     def claim(self, status):
@@ -147,6 +147,12 @@ class BadgeTests(unittest.TestCase):
                 path.parent.mkdir(parents=True,exist_ok=True)
                 path.write_bytes(data)
             self.assertEqual(outputs,build(root))
+            lean_path = beta/"lean/README.md"
+            saved = lean_path.read_bytes()
+            lean_path.write_text("# Lean notes")
+            with self.assertRaisesRegex(ValueError, "missing Lean status summary"):
+                build(root)
+            lean_path.write_bytes(saved)
             data=json.loads((beta/"status.json").read_text())
             data["extensions"][-1]["research"]=self.claim("resolved")
             (beta/"status.json").write_text(json.dumps(data),encoding="utf-8")
@@ -156,6 +162,27 @@ class BadgeTests(unittest.TestCase):
             (root/"problems/delta").mkdir()
             with self.assertRaisesRegex(ValueError,"Missing status.json"):
                 build(root)
+
+    def test_invalid_metadata_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            (directory/"evidence.md").write_text("test")
+            path = directory/"status.json"
+            path.write_text('{"title":"A","title":"B"}')
+            with self.assertRaisesRegex(ValueError, "Duplicate JSON key"):
+                load_status(path)
+            data = {"title":"Example","field":"Math","research":self.claim("resolved"),
+                    "lean_main":self.claim("none"),"extensions":[]}
+            path.write_text(json.dumps(dict(data, extension=[])))
+            with self.assertRaisesRegex(ValueError, "unknown keys"):
+                load_status(path)
+            data["research"]["evidence"] *= 2
+            with self.assertRaisesRegex(ValueError, "duplicate evidence"):
+                derive(directory, data)
+            data["research"] = self.claim("resolved")
+            data["lean_main"]["evidence"] = ["evidence.md"]
+            with self.assertRaisesRegex(ValueError, "inconsistent evidence"):
+                derive(directory, data)
 
     def test_evidence_cannot_escape_problem(self):
         with tempfile.TemporaryDirectory() as tmp:
