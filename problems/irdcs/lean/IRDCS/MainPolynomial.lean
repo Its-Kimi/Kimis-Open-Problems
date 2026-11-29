@@ -150,8 +150,11 @@ theorem row_parameters (n : ℕ) (r : Row)
     have hp : 2<(2*((r.residue:ℚ)+((q:ℚ)+1)*(r.modulus:ℚ))+1)/(n:ℚ) :=
       (lt_div_iff₀ hnq).2 (by linarith)
     linarith
-  refine ⟨k,s,hk',hd,by linarith,by linarith,abs_le.mpr ⟨by linarith,by linarith⟩,
-    abs_le.mpr ⟨by linarith,by linarith⟩,?_⟩
+  have hdlo : 1 < ((k:ℚ)+1)*d := by linarith only [hprev,hnext']
+  have hdhi : ((k:ℚ)-1)*d < 1 := by linarith only [hfirst,hlast']
+  have hs1 : |s| ≤ 1-((k:ℚ)-1)*d := abs_le.mpr ⟨by linarith only [hfirst],by linarith only [hlast']⟩
+  have hs2 : |s| ≤ ((k:ℚ)+1)*d-1 := abs_le.mpr ⟨by linarith only [hnext'],by linarith only [hprev]⟩
+  refine ⟨k,s,hk',hd,hdlo,hdhi,hs1,hs2,?_⟩
   change d * rowSum n r (fun x => weight (coord n x)) = mass ((k:ℚ)*d) d (s^2)
   rw [rowSum, hhit, Finset.sum_image]
   · have hsum : (∑ i ∈ Finset.range k, weight (coord n (r.residue+i*r.modulus))) =
@@ -180,7 +183,8 @@ theorem point_mass (n : ℕ) (hn : 0<n) :
     field_simp
     <;> ring
   rw [hsum, progression_mass]
-  simp [hnq]
+  rw [show (n:ℚ)*(1/(n:ℚ))=1 by field_simp [hnq]]
+  norm_num
 
 theorem point_mass_formula (d : ℚ) :
     mass 1 d 0 = I + (4441:ℚ)/15000*d^2 -
