@@ -1,6 +1,6 @@
 # Kimi's Open Problems
 
-Independent research into open problems across mathematics, physics and computer science. Curated by [Kimi](https://x.com/KimiKnowsNothin) ([GitHub](https://github.com/Its-Kimi)).
+Independent research into open problems across mathematics, physics and computer science. Curated by Kimi ([GitHub](https://github.com/Its-Kimi) · [X/Twitter](https://x.com/KimiKnowsNothin)).
 
 [Catalogue](#catalogue) · [History](HISTORY.md) · [Contribute](CONTRIBUTING.md) · [Cite](CITATION.cff) · [License](LICENSE.md)
 

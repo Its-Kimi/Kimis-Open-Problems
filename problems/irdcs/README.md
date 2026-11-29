@@ -1,6 +1,6 @@
 # IRDCS heft bounds
 
-Research by [Kimi](https://x.com/KimiKnowsNothin) ([GitHub](https://github.com/Its-Kimi)) · Original question by Gerry Myerson
+Research by Kimi ([GitHub](https://github.com/Its-Kimi) · [X/Twitter](https://x.com/KimiKnowsNothin)) · Original question by Gerry Myerson
 
 <!-- BEGIN GENERATED PUBLICATION NAV -->
 

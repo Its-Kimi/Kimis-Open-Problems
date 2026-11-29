@@ -16,7 +16,7 @@ Both licenses permit reuse, adaptation and commercial use subject to their own t
 
 Credit the actual author(s) of the material reused, not automatically the collection maintainer. For original material authored by Kimi, the preferred attribution is:
 
-> Kimi, *Kimi's Open Problems* — [specific paper or result], [source repository](https://github.com/Its-Kimi/Kimis-Open-Problems), [X](https://x.com/KimiKnowsNothin).
+> Kimi, *Kimi's Open Problems* — [specific paper or result], [source repository](https://github.com/Its-Kimi/Kimis-Open-Problems), [X/Twitter](https://x.com/KimiKnowsNothin).
 
 Use [CITATION.cff](CITATION.cff), the individual publication's attribution and the [research attribution policy](CONTRIBUTING.md#research-attribution) to identify the relevant work and its authors. This preferred citation format is guidance, not an additional license condition. Do not imply endorsement or authorship of an independent contribution. Scholarly citation remains important even when copyright restrictions do not apply.
 
