@@ -2,9 +2,7 @@
 
 Independent research into open problems across mathematics, physics and computer science. Curated by [Kimi](https://x.com/KimiKnowsNothin) ([GitHub](https://github.com/Its-Kimi)).
 
-[Catalogue](#catalogue) · [History](HISTORY.md) · [Cite](CITATION.cff) · [Contribute](CONTRIBUTING.md) · [License](LICENSE.md)
-
-For AI agents and automated readers: follow the catalogue to the problem page, then read **Paper (agent-friendly)** as the canonical publication text. See the [agent reading index and text-only catalogue](llms.txt) ([raw text](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/llms.txt)) for statuses, raw sources and verification materials.
+[Catalogue](#catalogue) · [History](HISTORY.md) · [Contribute](CONTRIBUTING.md) · [Cite](CITATION.cff) · [License](LICENSE.md)
 
 ## Catalogue
 
@@ -16,8 +14,38 @@ For AI agents and automated readers: follow the catalogue to the problem page, t
 
 <!-- END GENERATED CATALOGUE -->
 
+**Extensions:** established / investigated. **Lean — Extensions:** fully verified / established. The original result and its Lean verification are assessed independently.
+
 <details>
-<summary>Text-only catalogue</summary>
+<summary>How to read the statuses</summary>
+
+**Resolved** — established result or complete formal verification. **Partial** — substantive progress or incomplete verification. **Open** — unresolved or an applicable formalization without checked proof components. **—** — no investigated extensions or no applicable formalization attempted.
+
+The research status refers to the original question or defined research objective. Uninvestigated extensions do not enter research counts; unfinished research does not reduce formal coverage. Lean's main status refers to the original objective, not every stronger result. No established extensions means no applicable formal coverage.
+
+</details>
+
+## Contributing
+
+Corrections, proof reviews, alternative approaches, new results and formalizations are welcome. [Open an issue](https://github.com/Its-Kimi/Kimis-Open-Problems/issues/new/choose) or [submit a pull request](https://github.com/Its-Kimi/Kimis-Open-Problems/pulls). Contributions are reviewed by the maintainer; see the [contribution guidelines](CONTRIBUTING.md).
+
+## License
+
+Original research and figures: [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Original software and Lean source: [Apache 2.0](LICENSES/Apache-2.0.txt). [Full licensing scope](LICENSE.md) · [NOTICE](NOTICE)
+
+<details>
+<summary>Citation and research credit</summary>
+
+Cite the actual authors and specific result or publication, rather than automatically attributing every result to the collection maintainer. Contributors retain authorship and receive credit for their precise roles. AI assistance is documented in each entry.
+
+[Academic citation metadata](CITATION.cff) · [Research attribution policy](CONTRIBUTING.md#research-attribution)
+
+</details>
+
+<details>
+<summary>For agents and automated readers</summary>
+
+Read the [agent index](llms.txt) ([raw text](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/llms.txt)), then follow the relevant problem's **Paper (Markdown)** link to the canonical publication text. Consult its structured status inventory, evidence and audit rather than relying on SVG extraction or PDF layout.
 
 <!-- BEGIN GENERATED TEXT CATALOGUE -->
 
@@ -28,19 +56,3 @@ For AI agents and automated readers: follow the catalogue to the problem page, t
 <!-- END GENERATED TEXT CATALOGUE -->
 
 </details>
-
-**Research status** describes the original question or defined research objective. **Extensions** counts established objectives / investigated objectives; **Lean — Extensions** counts fully verified established objectives / established objectives. Open research directions do not reduce formal coverage. Lean — Main assesses the original objective alone.
-
-Resolved — established solution. Partial — established progress or incomplete verification. Open — unresolved. An em dash (—) means no extensions investigated or no formalization attempted in the relevant Lean scope. For Lean, Open includes stated but unproved applicable goals; Partial requires checked relevant components. Extension Lean coverage is shown as — when no established extension objective exists.
-
-AI assistance is documented in each entry.
-
-## Contributing
-
-Everyone is welcome to contribute, regardless of background or experience. Corrections, proof reviews, alternative approaches, new results, computational checks and Lean formalizations are all encouraged. Open an [issue](https://github.com/Its-Kimi/Kimis-Open-Problems/issues/new/choose) or submit a [pull request](https://github.com/Its-Kimi/Kimis-Open-Problems/pulls). I personally review contributions before accepting them, and substantial contributions will be appropriately credited. See the [contribution guidelines](CONTRIBUTING.md).
-
-Research credit is assigned **per result**, not merely per repository: independent contributors retain authorship of their own results, joint work credits its actual co-authors, and formalization, verification and corrections receive appropriate role-specific credit. See the [attribution policy](CONTRIBUTING.md#research-attribution).
-
-## License
-
-Original research publications and figures are licensed under [CC BY 4.0](LICENSES/CC-BY-4.0.txt); original software and Lean formalizations under [Apache 2.0](LICENSES/Apache-2.0.txt). See [licensing scope](LICENSE.md), [NOTICE](NOTICE) and [citation metadata](CITATION.cff). Third-party rights and result-level authorship are preserved.

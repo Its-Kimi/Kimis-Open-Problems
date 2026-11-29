@@ -106,7 +106,9 @@ class BadgeTests(unittest.TestCase):
             (root/"problems").mkdir()
             def marker(name, body="old"):
                 return f"<!-- BEGIN GENERATED {name} -->\n\n{body}\n\n<!-- END GENERATED {name} -->\n"
-            (root/"README.md").write_text(marker("CATALOGUE")+marker("TEXT CATALOGUE"),encoding="utf-8")
+            def disclosure(name):
+                return "<details>\n<summary>For agents</summary>\n\n"+marker(name)+"\n</details>\n"
+            (root/"README.md").write_text(marker("CATALOGUE")+disclosure("TEXT CATALOGUE"),encoding="utf-8")
             (root/"llms.txt").write_text(marker("TEXT CATALOGUE"),encoding="utf-8")
             cases=[("alpha",[], "none"),("beta",[("resolved","resolved")]*3+[("open","none")]*2,"resolved"),
                    ("gamma",[("open","partial")],"partial")]
@@ -123,7 +125,7 @@ class BadgeTests(unittest.TestCase):
                 # Include optional markers even for the uninvestigated case.
                 (directory/"README.md").write_text("".join(marker("BADGE "+key)
                       for key in ("research","extensions","lean-main","lean-extensions"))+
-                      marker("STATUS SUMMARY"),encoding="utf-8")
+                      "## Research materials and references\n\n"+disclosure("STATUS SUMMARY"),encoding="utf-8")
                 if slug == "beta":
                     (directory/"lean").mkdir()
                     (directory/"lean/README.md").write_bytes(
@@ -147,6 +149,22 @@ class BadgeTests(unittest.TestCase):
                 path.parent.mkdir(parents=True,exist_ok=True)
                 path.write_bytes(data)
             self.assertEqual(outputs,build(root))
+            root_readme = root/"README.md"
+            saved_root = root_readme.read_bytes()
+            root_readme.write_text(root_readme.read_text().replace("<details>", "<details open>"), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "closed details"):
+                build(root)
+            root_readme.write_bytes(saved_root)
+            root_readme.write_bytes(saved_root+b"\n## Extra section\n")
+            with self.assertRaisesRegex(ValueError, "must be the final section"):
+                build(root)
+            root_readme.write_bytes(saved_root)
+            landing = beta/"README.md"
+            saved_landing = landing.read_bytes()
+            landing.write_text(landing.read_text().replace("## Research materials and references", "## References"), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "must follow primary content"):
+                build(root)
+            landing.write_bytes(saved_landing)
             lean_path = beta/"lean/README.md"
             saved = lean_path.read_bytes()
             lean_path.write_text("# Lean notes")

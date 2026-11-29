@@ -2,7 +2,7 @@
 
 > Independent research into open problems across mathematics, physics and computer science. Curated by Kimi.
 
-For AI agents, language models, automated readers and mathematical analysis: use the **Paper (agent-friendly)** Markdown as the canonical publication text. Read the raw file rather than extracting the PDF or relying on catalogue summaries. The PDF is the human-facing typeset edition.
+For AI agents, language models, automated readers and mathematical analysis: use the **Paper (Markdown)** as the canonical publication text. Read the raw file rather than extracting the PDF or relying on catalogue summaries. The PDF is the human-facing typeset edition.
 
 Read the paper's exact statements, hypotheses and scope, then consult its audit and verifiers before describing a result as proven or formally verified. Distinguish established results, computational certificates, conditional arguments, candidate values and open verification tasks. Research status for the original objective, extensions, computational verification and formal Lean verification are independent. A resolved original question is not downgraded by unfinished extensions or partial formalization.
 
@@ -40,7 +40,7 @@ Generated from the same problem metadata as the visual catalogue. All statuses a
 
 The original question has a computer-assisted universal lower bound 0.9862616 > 0.98 and an independent unconditional Lean theorem proving 0.98; the stronger bound is not formalized end to end. Unfinished extension objectives do not count against formal coverage. The proposed exact infimum, rounding-dependent claims, and other open extensions are not established unconditionally. Read Section 6, Further results and extensions, for the current scope.
 
-- [Paper (agent-friendly)](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/IRDCS-paper.md): canonical text, exact equations, captions and data provenance. Read first.
+- [Paper (Markdown)](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/IRDCS-paper.md): canonical text, exact equations, captions and data provenance. Read first.
 - [Problem page](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/README.md): original question, main result, additional results, independently assessed extensions, and verification.
 - [Structured status inventory](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/status.json): per-objective research and Lean statuses with evidence links; the source for generated catalogue counts and badges.
 - [Verification audit](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/AUDIT.md): scope, evidence and pending checks.

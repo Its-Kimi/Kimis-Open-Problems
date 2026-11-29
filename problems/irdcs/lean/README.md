@@ -1,6 +1,8 @@
-# IRDCS — Lean 4 verification addendum
+# IRDCS — Lean 4 verification
 
-This project supplements, rather than replaces, the original IRDCS research dossier. The combined archive preserves the original Markdown and original research source archive byte for byte.
+[Problem overview](../README.md) · [Main theorem](IRDCS/Main98.lean) · [Build instructions](#build-and-inspect-on-a-network-enabled-lean-installation) · [Audit](../AUDIT.md)
+
+This project supplements, rather than replaces, the original IRDCS research dossier.
 
 <!-- BEGIN GENERATED STATUS SUMMARY -->
 

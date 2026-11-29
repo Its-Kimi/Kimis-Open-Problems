@@ -2,20 +2,9 @@
 
 Research author: [Kimi](https://x.com/KimiKnowsNothin) ([GitHub](https://github.com/Its-Kimi)). Original question: Gerry Myerson. See the [paper](IRDCS-paper.md) and its references for attribution and prior work.
 
-[Catalogue](../../README.md#catalogue) · **[Paper (PDF)](IRDCS-paper.pdf)** · [Paper (agent-friendly)](IRDCS-paper.md) · [Verification audit](AUDIT.md)
+[Catalogue](../../README.md#catalogue) · **[Paper (PDF)](IRDCS-paper.pdf)** · [Paper (Markdown)](IRDCS-paper.md) · [Verification audit](AUDIT.md)
 
 [Main result](#main-result) · [Extensions](#extensions) · [Verification](#verification-and-reproduction) · [Research materials](#research-materials-and-references)
-
-<details>
-<summary>Text-only status overview</summary>
-
-<!-- BEGIN GENERATED STATUS SUMMARY -->
-
-**Research:** Resolved · **Extensions:** Partial · 2/7 · **Lean — Main:** Resolved · **Lean — Extensions:** Partial · 1/2
-
-<!-- END GENERATED STATUS SUMMARY -->
-
-</details>
 
 ## Original problem
 
@@ -37,7 +26,7 @@ Source: [Gerry Myerson's MathOverflow question](https://mathoverflow.net/a/49901
 
 $$h\geq\frac{1232827}{1250000}=0.9862616>0.98.$$
 
-The paper proves this by a progression inequality, shift averaging, exact quadrature and finite certificates. The computer-assisted proof uses exact rational and integer arithmetic; it does not depend on the proposed rounding theorem or exact-infimum candidate.
+The computer-assisted proof uses exact rational and integer arithmetic, independently of the proposed rounding theorem or exact-infimum candidate. The original $0.98$ bound also has an [unconditional Lean proof](#main-result-verification); the stronger $0.9862616$ bound is not yet formalized end to end.
 
 [Read the proof (§§1–4)](IRDCS-paper.pdf) · [Canonical proof text](IRDCS-paper.md#1-problem-and-main-theorem) · [Exact verifier](verify_standalone.py)
 
@@ -56,13 +45,20 @@ The paper proves this by a progression inequality, shift averaging, exact quadra
 
 The original question is resolved independently of these additional directions. Write $H_{\inf}$ and $H_{\sup}$ for the global infimum and supremum of finite hefts.
 
-[Structured status inventory](status.json). The separately scoped [additional established results](#additional-established-results) and the unfinished objectives below constitute the counted extension objectives. The finite witness and universal supremum upper bound are established claims in their own right; the exact optima are separate, stronger questions.
+The established bounds above are separate from the exact optima. The exact infimum and supremum, large-minimum-modulus construction, three-hit question and multidimensional generalization remain unfinished.
+
+<details>
+<summary>Extension objectives and supporting evidence</summary>
+
+The separately scoped [additional established results](#additional-established-results) and the unfinished objectives below constitute the counted extension objectives. See the [structured inventory](status.json).
 
 - **Exact infimum (asymptotic and global) — Partial.** The exact-infimum investigation proposes $H_*\approx0.98626919248130224684$. Several exact certificates were replayed, but the positive-density residual, exact strengthened hinge replay and analytic dependencies remain outstanding. The dossier derives transcendence of the candidate from its algebraic definition; nonattainment of the actual infimum depends on establishing equality with that candidate. [Exact-infimum proof and obligations](research/IRDCS_complete_proofs.md#exact-global-infimum--proposed-all-length-proof) · [Audit](AUDIT.md#outstanding-checks).
 - **Arbitrarily large minimum modulus — Conditional.** V11 would yield covers with $m_{\min}\geq cn$ for a fixed $c>0$ and all sufficiently large even $n$. The repair and absorption argument still needs verification. [Extension III](research/IRDCS_complete_proofs.md#iii-arbitrarily-large-minimum-modulus) · [Rounding proof](research/IRDCS_complete_proofs.md#v11-asymptotic-rounding-spectral-repair-and-absorption).
 - **Exact supremum and continuum maximum — Partial.** Exact computational certificates bound the continuum maximum strictly between $1.0815245285$ and $1.08222081$. The proposed transfer of the lower bound to finite systems depends on objective-preserving rounding; exact optimality and attainment remain open. [Supremum research](research/IRDCS_complete_proofs.md#supremum--current-bounds-and-proposed-proof) · [Certificate archive](research/archives/irdcs_supremum_v1.zip).
 - **At least three hits per class — Open.** A nontrivial three-hit cover has not been established here. The dossier records an external search reporting exclusion of primitive lengths through 107, without independently certified proof traces for its larger runs. [Open question](OPEN.md#three-hit-irdcs) · [Search evidence](research/IRDCS_complete_proofs.md#external-evidence-and-reduction) · [Exact finite model](research/IRDCS_complete_proofs.md#exact-finite-feasibility-model).
 - **Multidimensional generalization — Open.** Candidate formulations are recorded, but no theorem or numerical certificate is claimed. [Extension VII](research/IRDCS_complete_proofs.md#vii-multidimensional-generalization).
+
+</details>
 
 ## Verification and reproduction
 
@@ -106,6 +102,9 @@ The full pinned Lean and mathlib 4.19 project passed the [29 November 2026 kerne
 
 The length-146 witness is fully verified; the universal supremum upper bound is not yet verified end to end in Lean. Unfinished research objectives are reported below for transparency, but do not enter the formal coverage denominator.
 
+<details>
+<summary>Individual extension verification and proof obligations</summary>
+
 | Result or extension | Lean status and evidence |
 | --- | --- |
 | Length-146 witness (established) | **Resolved.** Validity and exact rational heft passed kernel checks. [Witness.lean](lean/IRDCS/Witness.lean) |
@@ -116,6 +115,8 @@ The length-146 witness is fully verified; the universal supremum upper bound is 
 | At least three hits per class | **Open (goal only).** `ThreeHitQuestion` is a proposition, not a proof of existence or impossibility. [Goal](lean/IRDCS/Goals.lean) |
 | Multidimensional generalization | — No formalization attempted. [Research formulation](research/IRDCS_complete_proofs.md#vii-multidimensional-generalization) |
 
+</details>
+
 The full Lake build passed, but extension proofs remain incomplete. In particular, `V22_conditional` does not discharge its four hypotheses, and `MainTheoremGoal` refers to the exact-infimum investigation, not the original 0.98 question. See [outstanding proof obligations](AUDIT.md#outstanding-checks) and the [historical Lean audit](lean/AUDIT_STATUS.md#remaining-lean-obligations).
 
 ## Research materials and references
@@ -125,6 +126,19 @@ The full Lake build passed, but extension proofs remain incomplete. In particula
 - [Source manifest](research/IRDCS_source_manifest.json) · [Certificate archives](research/archives/) · [Archival release](https://github.com/Its-Kimi/Kimis-Open-Problems/releases/tag/irdcs-v0.1.0).
 - [Original MathOverflow discussion](https://mathoverflow.net/a/499017) · [Foundational paper (2009)](https://doi.org/10.1016/j.disc.2009.02.002).
 
-For agents: [raw canonical Markdown](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/IRDCS-paper.md) contains the proof, exact notation and verification scope; use the audit and verifiers rather than inferring status from a badge.
-
 Research by [Kimi](https://x.com/KimiKnowsNothin). AI assistance is documented in the paper. Original research and figures: [CC BY 4.0](../../LICENSES/CC-BY-4.0.txt); original code and Lean formalization: [Apache 2.0](../../LICENSES/Apache-2.0.txt). See [licensing scope](../../LICENSE.md).
+
+<details>
+<summary>For agents and automated readers</summary>
+
+[Raw canonical paper](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/IRDCS-paper.md) · [Structured status inventory](status.json) · [Agent index](../../llms.txt) · [Audit](AUDIT.md)
+
+Use the canonical Markdown for the proof, exact notation and verification scope, and consult the audit and verifiers rather than inferring status from badges.
+
+<!-- BEGIN GENERATED STATUS SUMMARY -->
+
+**Research:** Resolved · **Extensions:** Partial · 2/7 · **Lean — Main:** Resolved · **Lean — Extensions:** Partial · 1/2
+
+<!-- END GENERATED STATUS SUMMARY -->
+
+</details>

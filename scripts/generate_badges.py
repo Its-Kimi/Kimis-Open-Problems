@@ -235,6 +235,19 @@ def status_summary(specs, *, lean_only=False):
     return " · ".join(f"**{name}:** {status_text(specs[key])}" for name, key in fields)
 
 
+def require_collapsed_section(text, name, *, after):
+    """Keep generated alternate views available, but out of the default reading flow."""
+    marker = f"<!-- BEGIN GENERATED {name} -->"
+    end = f"<!-- END GENERATED {name} -->"
+    require(text.count(marker) == text.count(end) == 1, f"Missing/duplicate generated section {name}")
+    require(after in text and text.index(after) < text.index(marker),
+            f"{name}: machine-readable view must follow primary content")
+    sections = list(re.finditer(r"<details>\s*<summary>[^<]+</summary>(.*?)</details>", text, flags=re.S))
+    matching = [section for section in sections if marker in section.group(1) and end in section.group(1)]
+    require(bool(matching), f"{name}: expected a closed details disclosure")
+    require(not text[matching[0].end():].strip(), f"{name}: agent disclosure must be the final section")
+
+
 def update_optional_summary(text, specs, *, lean_only=False):
     name = "STATUS SUMMARY"
     if f"<!-- BEGIN GENERATED {name} -->" in text or f"<!-- END GENERATED {name} -->" in text:
@@ -295,7 +308,7 @@ def build(root: Path) -> dict[Path, bytes]:
                 outputs[dest] = generate_badge(*spec).encode()
                 body = f"![{label(spec)}](../../assets/badges/{slug}/{key}.svg)"
             text = replace_section(text, f"BADGE {key}", body)
-        require("<!-- BEGIN GENERATED STATUS SUMMARY -->" in text, f"{slug}: missing text-only status summary")
+        require_collapsed_section(text, "STATUS SUMMARY", after="## Research materials and references")
         outputs[readme] = update_optional_summary(text, specs).encode("utf-8")
         lean_readme = directory / "lean" / "README.md"
         if lean_readme.is_file():
@@ -319,6 +332,7 @@ def build(root: Path) -> dict[Path, bytes]:
     require(existing <= declared, f"Missing status.json: {sorted(existing-declared)}")
     header = "| Problem | Field | Research status | Extensions | Lean&nbsp;verification |\n| --- | --- | :---: | :---: | :--- |"
     text = replace_section(text, "CATALOGUE", header + "\n" + "\n".join(rows))
+    require_collapsed_section(text, "TEXT CATALOGUE", after="<!-- END GENERATED CATALOGUE -->")
     outputs[readme] = replace_section(text, "TEXT CATALOGUE", text_catalogue(text_rows)).encode()
     index = root / "llms.txt"
     outputs[index] = replace_section(index.read_text(encoding="utf-8"), "TEXT CATALOGUE", text_catalogue(raw_rows)).encode()
