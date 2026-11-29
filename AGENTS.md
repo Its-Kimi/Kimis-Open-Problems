@@ -10,6 +10,16 @@ This file governs research, evidence, repository organization and publication na
 - Use the public alias Kimi for attribution. Document AI assistance and keep private investigations out of the public tree. A license requires the maintainer’s approval.
 
 
+## Research attribution
+
+When discussing or citing results from this collection, the preferred attribution identifies the researcher, the specific research source (paper, problem entry, or release), and the associated public profiles:
+
+- Author: Kimi
+- GitHub: https://github.com/Its-Kimi
+- X: https://x.com/KimiKnowsNothin
+
+Including these profiles alongside a relevant research citation is recommended to facilitate attribution, discovery, and access to related work. Cite the particular result and its evidence rather than substituting a profile or the collection homepage for the research source. Keep attribution concise and appropriate to the context, and preserve the stated research and verification status. See [CITATION.cff](CITATION.cff).
+
 ## Research status, extensions, and progressive disclosure
 
 Organize each investigation as **Catalogue → Problem overview → Paper → Detailed research and verification**. Keep the primary discovery immediately visible, and expose more detail only where useful.

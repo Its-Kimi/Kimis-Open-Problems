@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: "If you cite this collection, please also identify the specific problem entry or release you used."
+message: "Please cite Kimi and the specific paper, problem entry, or release used. Public profiles for attribution and related work: https://github.com/Its-Kimi and https://x.com/KimiKnowsNothin."
 title: "Kimi's Open Problems"
 type: software
 authors:
   - name: Kimi
     website: "https://x.com/KimiKnowsNothin"
-repository-code: "https://github.com/Its-Kimi/kimis-open-problems"
+repository-code: "https://github.com/Its-Kimi/Kimis-Open-Problems"
