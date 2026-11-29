@@ -8,7 +8,7 @@ For AI agents and automated readers: follow the catalogue to the problem page, t
 
 ## Catalogue
 
-| Problem | Field | Research status | Extensions | Lean verification |
+| Problem | Field | Research status | Extensions | Lean&nbsp;verification |
 | --- | --- | :---: | :---: | :--- |
 | [IRDCS heft bounds and extensions](problems/irdcs/README.md) | Number theory · Combinatorics | [![Resolved](assets/resolved.svg)](problems/irdcs/README.md#main-result) | [![Partial extensions](assets/partial.svg)](problems/irdcs/README.md#extensions) | [![Partial — main Lean verification](assets/partial.svg)](problems/irdcs/README.md#main-result-verification)&nbsp;<sub>Main</sub><br>[![Partial — extension Lean verification](assets/partial.svg)](problems/irdcs/README.md#extension-verification)&nbsp;<sub>Extensions</sub> |
 
