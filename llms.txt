@@ -20,9 +20,21 @@ Publication timeline: research completion, manuscript dating, GitHub uploads/rel
 - [Repository guidelines](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/AGENTS.md): research scope, evidence standards, status and publication navigation.
 - [Publication design guide](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/DESIGN.md): typography, visual identity, scientific figures and deterministic PDF/SVG builds.
 
+## Text-only catalogue
+
+Generated from the same problem metadata as the visual catalogue. All statuses and counts are ordinary text; no image extraction or rendering is required.
+
+<!-- BEGIN GENERATED TEXT CATALOGUE -->
+
+| Problem | Field | Research status | Extensions | Lean — Main | Lean — Extensions |
+| --- | --- | --- | --- | --- | --- |
+| [IRDCS heft bounds](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/README.md) | Number theory · Combinatorics | Resolved | Partial · 2/7 | Resolved | Partial · 1/2 |
+
+<!-- END GENERATED TEXT CATALOGUE -->
+
 ## IRDCS — incongruent restricted disjoint covering systems
 
-Status: original question **Resolved** (computer-assisted universal lower bound 0.9862616 > 0.98); extensions **Partial (2/7 established objectives)**; Lean verification: main **Resolved** (unconditional 0.98 theorem; stronger 0.9862616 bound not formalized end to end), extensions **Partial (1/2 established objectives verified)**. The five unfinished extension objectives do not count against formal coverage. The proposed exact infimum, rounding-dependent claims, and other open extensions are not established unconditionally. Read Section 6, Further results and extensions, for the current scope.
+The original question has a computer-assisted universal lower bound 0.9862616 > 0.98 and an independent unconditional Lean theorem proving 0.98; the stronger bound is not formalized end to end. Unfinished extension objectives do not count against formal coverage. The proposed exact infimum, rounding-dependent claims, and other open extensions are not established unconditionally. Read Section 6, Further results and extensions, for the current scope.
 
 - [Paper (agent-friendly)](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/IRDCS-paper.md): canonical text, exact equations, captions and data provenance. Read first.
 - [Problem page](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/README.md): original question, main result, additional results, independently assessed extensions, and verification.

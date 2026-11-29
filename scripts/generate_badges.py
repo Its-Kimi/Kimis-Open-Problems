@@ -4,19 +4,48 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import sys
 from pathlib import Path
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[1]
-# Preserve the original custom badge palettes and typography.
+# OKLCH (L, C, h) is the authoritative palette. Derive a matching sRGB
+# fallback in the generator so modern and legacy SVG viewers agree.
 PALETTES = {
-    "resolved": ("#dafbe1", "#82d89a", "#116329", "#153a28", "#326844", "#7ee787"),
-    "partial": ("#fff8c5", "#e3b341", "#633c01", "#3b2e13", "#79602a", "#f2cc60"),
-    "open": ("#ddf4ff", "#80baff", "#0550ae", "#152f4d", "#2b5c8b", "#79c0ff"),
-    "none": ("#f6f8fa", "#d0d7de", "#57606a", "#21262d", "#484f58", "#8b949e"),
+    'resolved': ((0.9491, 0.0244, 147.2882), (0.4762, 0.1137, 146.5148), (0.2559, 0.0314, 142.8471), (0.7462, 0.1556, 145.0652)),
+    'partial': ((0.964, 0.0219, 58.7872), (0.4948, 0.1416, 40.8917), (0.2568, 0.0341, 46.1121), (0.7403, 0.1573, 45.5755)),
+    'open': ((0.9494, 0.0241, 259.824), (0.4834, 0.132, 255.708), (0.2676, 0.0457, 259.1527), (0.7705, 0.1185, 255.9038)),
+    'none': ((0.9545, 0.0046, 258.3249), (0.4701, 0.0286, 254.1125), (0.2723, 0.0079, 264.4348), (0.7804, 0.0205, 260.1667)),
 }
+
+
+def srgb_hex(color):
+    lightness, chroma, hue = color
+    a = chroma * math.cos(math.radians(hue))
+    b = chroma * math.sin(math.radians(hue))
+    l = (lightness + .3963377774*a + .2158037573*b)**3
+    m = (lightness - .1055613458*a - .0638541728*b)**3
+    s = (lightness - .0894841775*a - 1.2914855480*b)**3
+    channels = (
+        4.0767416621*l - 3.3077115913*m + .2309699292*s,
+        -1.2684380046*l + 2.6097574011*m - .3413193965*s,
+        -.0041960863*l - .7034186147*m + 1.7076147010*s,
+    )
+    if any(v < -.001 or v > 1.001 for v in channels):
+        raise ValueError(f"Badge palette is outside the sRGB gamut: {color}")
+    def encode(v):
+        v = max(0, min(1, v))
+        return round(255*(12.92*v if v <= .0031308 else 1.055*v**(1/2.4)-.055))
+    return "#" + "".join(f"{encode(v):02x}" for v in channels)
+
+
+def color_css(prop, color):
+    l, c, h = color
+    return f"{prop}:{srgb_hex(color)};{prop}:oklch({l:g} {c:g} {h:g});"
+
+
 STATUS_WIDTH = {"resolved": 70, "partial": 58, "open": 55, "none": 32}
 SCOPE_WIDTH = {"Main": 45, "Extensions": 78}
 SCOPES = {"": 0, **SCOPE_WIDTH}
@@ -48,23 +77,23 @@ def generate_badge(scope: str, status: str, completed: int | None = None,
         parts.append((label, 16 + 8 * len(label), "count"))
     width = sum(w for _, w, _ in parts)
     title = " · ".join(t for t, _, _ in parts)
-    bg, border, fg, db, ds, df = PALETTES[status]
+    bg, fg, db, df = PALETTES[status]
     svg = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="20" '
         f'viewBox="0 0 {width} 20" role="img" aria-label="{escape(title)}">',
         f'<title>{escape(title)}</title>',
-        f'<style>.pill{{fill:{bg};stroke:{border}}}.type,.scope,.count{{fill:{fg}}}'
-        f'.rule{{stroke:{border}}}.scope{{font-weight:500}}.count{{font-variant-numeric:tabular-nums}}'
-        f'@media(prefers-color-scheme:dark){{.pill{{fill:{db};stroke:{ds}}}'
-        f'.type,.scope,.count{{fill:{df}}}.rule{{stroke:{ds}}}}}</style>',
-        f'<rect class="pill" x=".5" y=".5" width="{width-1}" height="19" rx="9.5"/>',
+        f'<style>.pill{{{color_css("fill", bg)}}}.type,.scope,.count{{{color_css("fill", fg)}}}'
+        f'.rule{{{color_css("stroke", fg)}}}.scope{{font-weight:500}}.count{{font-variant-numeric:tabular-nums}}'
+        f'@media(prefers-color-scheme:dark){{.pill{{{color_css("fill", db)}}}'
+        f'.type,.scope,.count{{{color_css("fill", df)}}}.rule{{{color_css("stroke", df)}}}}}</style>',
+        f'<rect class="pill" x="0" y="0" width="{width}" height="20" rx="10" fill="{srgb_hex(bg)}"/>',
     ]
     x = 0
     for label, w, kind in parts:
         if x:
-            svg.append(f'<path class="rule" d="M{x} 4V16" stroke-width="1" fill="none"/>')
+            svg.append(f'<path class="rule" d="M{x} 5V15" stroke="{srgb_hex(fg)}" stroke-opacity=".22" stroke-width="1" fill="none"/>')
         svg.append(f'<text class="{kind}" x="{x+w/2:g}" y="13.6" text-anchor="middle" '
-                   f'font-family="system-ui,sans-serif" font-size="11" font-weight="600">'
+                   f'font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="{srgb_hex(fg)}">'
                    f'{escape(label)}</text>')
         x += w
     return "".join(svg) + "</svg>\n"
@@ -165,9 +194,30 @@ def catalogue_row(slug, data, specs):
     return f'| [{data["title"]}]({base}) | {data["field"]} | {cell("research")} | {cell("extensions")} | {lean} |'
 
 
+def text_catalogue_row(slug, data, specs, *, raw=False):
+    base = f"problems/{slug}/README.md"
+    if raw:
+        base = "https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/" + base
+    def cell(key):
+        _, status, done, total = specs[key]
+        text = "—" if status == "none" else status.capitalize()
+        if total is not None:
+            text += f" · {done}/{total}"
+        return text
+    return (f'| [{data["title"]}]({base}) | {data["field"]} | {cell("research")} | '
+            f'{cell("extensions")} | {cell("lean-main")} | {cell("lean-extensions")} |')
+
+
+def text_catalogue(rows):
+    return ("| Problem | Field | Research status | Extensions | Lean — Main | Lean — Extensions |\n"
+            "| --- | --- | --- | --- | --- | --- |\n" + "\n".join(rows))
+
+
 def build(root: Path) -> dict[Path, bytes]:
     outputs = {}
     rows = []
+    text_rows = []
+    raw_rows = []
     for metadata in sorted((root / "problems").glob("*/status.json")):
         directory = metadata.parent
         slug = directory.name
@@ -177,6 +227,8 @@ def build(root: Path) -> dict[Path, bytes]:
             require(isinstance(data[key], str) and data[key].strip() and not any(c in data[key] for c in "|\n\r[]"), f"{slug}: invalid {key}")
         specs = derive(directory, data)
         rows.append(catalogue_row(slug, data, specs))
+        text_rows.append(text_catalogue_row(slug, data, specs))
+        raw_rows.append(text_catalogue_row(slug, data, specs, raw=True))
         readme = directory / "README.md"
         text = readme.read_text(encoding="utf-8")
         for key, spec in specs.items():
@@ -199,7 +251,10 @@ def build(root: Path) -> dict[Path, bytes]:
     declared = {p.parent.name for p in (root / "problems").glob("*/status.json")}
     require(existing <= declared, f"Missing status.json: {sorted(existing-declared)}")
     header = "| Problem | Field | Research status | Extensions | Lean&nbsp;verification |\n| --- | --- | :---: | :---: | :--- |"
-    outputs[readme] = replace_section(text, "CATALOGUE", header + "\n" + "\n".join(rows)).encode()
+    text = replace_section(text, "CATALOGUE", header + "\n" + "\n".join(rows))
+    outputs[readme] = replace_section(text, "TEXT CATALOGUE", text_catalogue(text_rows)).encode()
+    index = root / "llms.txt"
+    outputs[index] = replace_section(index.read_text(encoding="utf-8"), "TEXT CATALOGUE", text_catalogue(raw_rows)).encode()
     return outputs
 
 

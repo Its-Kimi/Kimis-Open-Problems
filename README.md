@@ -4,7 +4,7 @@ Independent research into open problems across mathematics, physics and computer
 
 [Catalogue](#catalogue) · [History](HISTORY.md) · [Cite](CITATION.cff) · [Contribute](CONTRIBUTING.md)
 
-For AI agents and automated readers: follow the catalogue to the problem page, then read **Paper (agent-friendly)** as the canonical publication text. See the [agent reading index](llms.txt) for raw sources and verification materials.
+For AI agents and automated readers: follow the catalogue to the problem page, then read **Paper (agent-friendly)** as the canonical publication text. See the [agent reading index and text-only catalogue](llms.txt) ([raw text](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/llms.txt)) for statuses, raw sources and verification materials.
 
 ## Catalogue
 
@@ -12,9 +12,22 @@ For AI agents and automated readers: follow the catalogue to the problem page, t
 
 | Problem | Field | Research status | Extensions | Lean&nbsp;verification |
 | --- | --- | :---: | :---: | :--- |
-| [IRDCS heft bounds and extensions](problems/irdcs/README.md) | Number theory · Combinatorics | [![Resolved](assets/badges/irdcs/research.svg)](problems/irdcs/README.md#main-result) | [![Partial · 2/7](assets/badges/irdcs/extensions.svg)](problems/irdcs/README.md#extensions) | [![Main · Resolved](assets/badges/irdcs/lean-main.svg)](problems/irdcs/README.md#main-result-verification)<br>[![Extensions · Partial · 1/2](assets/badges/irdcs/lean-extensions.svg)](problems/irdcs/README.md#extension-verification) |
+| [IRDCS heft bounds](problems/irdcs/README.md) | Number theory · Combinatorics | [![Resolved](assets/badges/irdcs/research.svg)](problems/irdcs/README.md#main-result) | [![Partial · 2/7](assets/badges/irdcs/extensions.svg)](problems/irdcs/README.md#extensions) | [![Main · Resolved](assets/badges/irdcs/lean-main.svg)](problems/irdcs/README.md#main-result-verification)<br>[![Extensions · Partial · 1/2](assets/badges/irdcs/lean-extensions.svg)](problems/irdcs/README.md#extension-verification) |
 
 <!-- END GENERATED CATALOGUE -->
+
+<details>
+<summary>Text-only catalogue</summary>
+
+<!-- BEGIN GENERATED TEXT CATALOGUE -->
+
+| Problem | Field | Research status | Extensions | Lean — Main | Lean — Extensions |
+| --- | --- | --- | --- | --- | --- |
+| [IRDCS heft bounds](problems/irdcs/README.md) | Number theory · Combinatorics | Resolved | Partial · 2/7 | Resolved | Partial · 1/2 |
+
+<!-- END GENERATED TEXT CATALOGUE -->
+
+</details>
 
 **Research status** describes the original question or defined research objective. **Extensions** counts established objectives / investigated objectives; **Lean — Extensions** counts fully verified established objectives / established objectives. Open research directions do not reduce formal coverage. Lean — Main assesses the original objective alone.
 

@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Exercise the badge renderer and the separate coverage denominators."""
+import re
 import tempfile
 import unittest
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from generate_badges import derive, generate_badge
+from generate_badges import derive, generate_badge, PALETTES, srgb_hex, text_catalogue_row, build
 
 class BadgeTests(unittest.TestCase):
     def claim(self, status):
@@ -67,6 +68,36 @@ class BadgeTests(unittest.TestCase):
                 self.assertFalse(doc.findall(".//s:script", ns))
                 self.assertFalse(doc.findall(".//s:image", ns))
                 self.assertEqual(len(doc.findall(".//s:text", ns)), 3 if scope else 2)
+
+    def test_color_fallback_and_contrast(self):
+        def luminance(h):
+            channels = [int(h[i:i+2],16)/255 for i in (1,3,5)]
+            linear = [v/12.92 if v<=.04045 else ((v+.055)/1.055)**2.4 for v in channels]
+            return sum(x*y for x,y in zip(linear,(.2126,.7152,.0722)))
+        for status, colors in PALETTES.items():
+            bg,fg,db,df = map(srgb_hex, colors)
+            for a,b in ((bg,fg),(db,df)):
+                values = sorted((luminance(a),luminance(b)))
+                self.assertGreaterEqual((values[1]+.05)/(values[0]+.05),4.5)
+            svg=generate_badge("Main",status)
+            for value in (bg,fg,db,df):
+                self.assertIn(value,svg)
+                self.assertRegex(svg,r"#[0-9a-f]{6};(?:fill|stroke):oklch")
+            fallback=re.sub(r"(?:fill|stroke):oklch\([^)]*\);","",svg)
+            doc=ET.fromstring(fallback)
+            rect=doc.find("{http://www.w3.org/2000/svg}rect")
+            self.assertEqual(rect.attrib["fill"],bg)
+            self.assertNotIn("stroke",rect.attrib)
+            self.assertNotIn(".pill{stroke:",fallback)
+            self.assertNotIn("oklch(",fallback)
+
+    def test_text_rows_have_all_statuses(self):
+        specs=self.derive_states([("resolved","resolved")]*3+[("open","none")]*2)
+        row=text_catalogue_row("example",{"title":"Example","field":"Mathematics"},specs)
+        self.assertIn("| Resolved | Partial · 3/5 | Resolved | Resolved · 3/3 |",row)
+        self.assertNotIn("![",row)
+        self.assertNotIn("<br>",row)
+        self.assertIn("raw.githubusercontent.com",text_catalogue_row("example",{"title":"Example","field":"Mathematics"},specs,raw=True))
 
 if __name__ == "__main__":
     unittest.main()

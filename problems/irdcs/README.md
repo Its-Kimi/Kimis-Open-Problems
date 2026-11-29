@@ -1,4 +1,4 @@
-# IRDCS heft bounds and extensions
+# IRDCS heft bounds
 
 Research author: [Kimi](https://x.com/KimiKnowsNothin) ([GitHub](https://github.com/Its-Kimi)). Original question: Gerry Myerson. See the [paper](IRDCS-paper.md) and its references for attribution and prior work.
 
