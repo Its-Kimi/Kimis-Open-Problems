@@ -129,6 +129,9 @@ Use two distinct denominators. In the Extensions column, show the number of esta
 
 ### Deterministic status badge generation
 
+Run the shared regression suite and offline repository reference checker before committing. CI runs lightweight consistency checks on every change; problem-specific Lean and exact arithmetic audits run on relevant source or toolchain changes or manual dispatch. The Lean audit must confirm the expected declarations and their permitted axioms. Internal link checks do not establish mathematical correctness or external availability.
+
+
 Maintain one `status.json` per problem with its title, field, main research/Lean statuses and evidence, and a distinct ID, title, research status, Lean status and evidence links for each extension objective. Treat this metadata as the source for catalogue and badge generation; it is an evidence inventory, not a substitute for proof review. Derive both extension denominators from the listed objectives, not manually entered totals.
 
 Run the shared [badge generator](scripts/generate_badges.py) after every status or objective change:

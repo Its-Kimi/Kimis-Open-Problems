@@ -6,7 +6,7 @@ This project supplements, rather than replaces, the original IRDCS research doss
 
 ## Original question
 
-The theorem `IRDCS.Main98.original_question_proved : IRDCS.OriginalQuestionGoal` proves the universal bound
+The theorem `IRDCS.Main98.original_question_proved : IRDCS.OriginalQuestionGoal` proves the universal bound for nontrivial two-hit IRDCS
 
 $$
 h\geq 0.98.
@@ -16,22 +16,24 @@ Its proof is independent of the exact-infimum candidate. [Main98.lean](IRDCS/Mai
 
 ## Proof graph
 
+All modules in the current project compiled in the recorded full build. The status column describes what their declarations establish, not whether a proposed theorem follows.
+
 | Module | Contents | Status |
 |---|---|---|
-| `IRDCS/Basic.lean` | Full residue-class partition definition, rational heft, infimum/supremum logic, large-minimum-modulus corollary | Local compilation reported in the later audit |
-| `IRDCS/Dual.lean` | Finite weak duality, both directions | Local compilation reported in the later audit |
-| `IRDCS/FiniteCertificates.lean` | Soundness of finite rational certificates | Local compilation reported in the later audit |
-| `IRDCS/ExampleCertificates.lean` | Exact archived lower/upper certificates at n=23 | Two length-23 certificates passed later kernel checks |
-| `IRDCS/Witness.lean` | Explicit 55-class length-146 witness | Explicit finite witness and exact heft passed later kernel checks |
-| `IRDCS/Stationary.lean` | All sixteen exact stationary equations, root box, log candidate, endpoint relation | Stationary equations elaborated in an audit copy; root existence/uniqueness open in Lean |
-| `IRDCS/V22Arithmetic.lean` | Envelope identities, folded-grid moments, parity, signed moment algebra and final contradictions | Local compilation reported in the later audit |
+| `IRDCS/Basic.lean` | Full residue-class partition definition, rational heft, infimum/supremum logic, large-minimum-modulus corollary | Compiled; finite-model lemmas checked |
+| `IRDCS/Dual.lean` | Finite weak duality, both directions | Compiled; weak-duality lemmas checked |
+| `IRDCS/FiniteCertificates.lean` | Soundness of finite rational certificates | Compiled; certificate soundness checked |
+| `IRDCS/ExampleCertificates.lean` | Exact archived lower/upper certificates at n=23 | Two length-23 certificates kernel-verified |
+| `IRDCS/Witness.lean` | Explicit 55-class length-146 witness | Finite witness and exact heft kernel-verified |
+| `IRDCS/Stationary.lean` | All sixteen exact stationary equations, root box, log candidate, endpoint relation | Definitions compile; root existence and uniqueness remain open in Lean |
+| `IRDCS/V22Arithmetic.lean` | Envelope identities, folded-grid moments, parity, signed moment algebra and final contradictions | Compiled; stated arithmetic identities checked |
 | `IRDCS/Continuum.lean` | Measure LP and rounding/primal specifications | Specifications, not proofs |
 | `IRDCS/Goals.lean` | Conditional exact-infimum theorem and formal goals | Conditional implication checked; extension obligations remain |
 | [MainPolynomial](IRDCS/MainPolynomial.lean) | Exact rational moments and progression geometry | Kernel-verified |
 | [MainCertificates](IRDCS/MainCertificates.lean) | Bernstein cells and universal progression bound | Kernel-verified |
 | [Main98](IRDCS/Main98.lean) | Penalty budget and unconditional original theorem | Kernel-verified |
 
-`MainTheoremGoal` is a proposition, not a proved theorem. `V22_conditional` has explicit hypotheses encoding major outstanding proofs. None are asserted as axioms. The absence of `sorry` does not mean the main goal is discharged. The project formally proves the original 0.98 problem, but not the stronger 0.9862616 bound, the global infimum, or the supremum bounds. The catalogue reports **Resolved** for the original result, **Resolved** for main Lean verification, and **Partial (1/2)** for extension Lean verification. The length-146 witness is fully checked; the established universal supremum upper bound is not. The five unfinished research objectives are excluded from formal coverage. Research completion is 2/7. These scopes are independent. See [main result verification](../README.md#main-result-verification) and [extension verification](../README.md#extension-verification) for the corresponding evidence and obligations.
+`MainTheoremGoal` is a proposition, not a proved theorem. `V22_conditional` has explicit hypotheses encoding major outstanding proofs. None are asserted as axioms. The absence of `sorry` does not discharge these exact-infimum obligations. The project formally proves the original 0.98 problem, but not the stronger 0.9862616 bound, the global infimum, or the supremum bounds. The catalogue reports **Resolved** for the original result, **Resolved** for main Lean verification, and **Partial (1/2)** for extension Lean verification. The length-146 witness is fully checked; the established universal supremum upper bound is not. The five unfinished research objectives are excluded from formal coverage. Research completion is 2/7. These scopes are independent. See [main result verification](../README.md#main-result-verification) and [extension verification](../README.md#extension-verification) for the corresponding evidence and obligations.
 
 ## Build and inspect on a network-enabled Lean installation
 
@@ -45,6 +47,6 @@ lake env lean Audit.lean
 python3 check_no_placeholders.py
 ```
 
-The active [GitHub Actions workflow](../../../.github/workflows/irdcs-lean-audit.yml) runs the full build and audit. `Audit.lean` inspects axioms of proved theorems and exposes remaining extension goal declarations. Inspect the types as well as the axiom lists: explicit hypotheses are not axioms, but still must be proved to establish the main theorem.
+The active [GitHub Actions workflow](../../../.github/workflows/irdcs-lean-audit.yml) runs the full build and audit on proof or toolchain changes or manual dispatch. The older [workflow template](lean-workflow-template.yml) is retained only as a historical reference; use the active workflow or the commands above. `Audit.lean` inspects axioms of proved theorems and exposes remaining extension goal declarations. Inspect the types as well as the axiom lists: explicit hypotheses are not axioms, but still must be proved to establish the corresponding unconditional extension theorem.
 
 `generate_stationary.py` reproduces the exact stationary equations using `audit/v22/root.json`; it requires SymPy. The independent Python audit logs in `audit/` are evidence of arithmetic checks, not Lean proof objects. The full original scripts and numerical data are in the original research source archive.

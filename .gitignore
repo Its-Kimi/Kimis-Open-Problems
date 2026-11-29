@@ -1,0 +1,14 @@
+# Local Python tooling
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Lean/Lake build and dependency caches (keep lake-manifest.json)
+.lake/
+.proof_cache/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+*.swp

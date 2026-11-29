@@ -64,7 +64,7 @@ python verify_standalone.py
 python verify_length146.py
 ~~~
 
-[Recorded verification audit](AUDIT.md) distinguishes completed checks, conditional arguments and outstanding tasks. Certificate checks do not substitute for the analytic implications on which a theorem depends.
+The [exact-arithmetic CI workflow](../../.github/workflows/irdcs-exact-audit.yml) runs the verifiers when their sources change or on manual dispatch. [Recorded verification audit](AUDIT.md) distinguishes completed checks, conditional arguments and outstanding tasks. Certificate checks do not substitute for the analytic implications on which a theorem depends.
 
 ### Lean verification
 

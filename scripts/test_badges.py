@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Exercise the badge renderer and the separate coverage denominators."""
 import re
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -98,6 +99,56 @@ class BadgeTests(unittest.TestCase):
         self.assertNotIn("![",row)
         self.assertNotIn("<br>",row)
         self.assertIn("raw.githubusercontent.com",text_catalogue_row("example",{"title":"Example","field":"Mathematics"},specs,raw=True))
+
+    def test_multiple_problem_build_and_unregistered_problem(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            (root/"problems").mkdir()
+            def marker(name, body="old"):
+                return f"<!-- BEGIN GENERATED {name} -->\n\n{body}\n\n<!-- END GENERATED {name} -->\n"
+            (root/"README.md").write_text(marker("CATALOGUE")+marker("TEXT CATALOGUE"),encoding="utf-8")
+            (root/"llms.txt").write_text(marker("TEXT CATALOGUE"),encoding="utf-8")
+            cases=[("alpha",[], "none"),("beta",[("resolved","resolved")]*3+[("open","none")]*2,"resolved"),
+                   ("gamma",[("open","partial")],"partial")]
+            for slug, states, main in cases:
+                directory=root/"problems"/slug
+                directory.mkdir()
+                (directory/"evidence.md").write_text("Evidence",encoding="utf-8")
+                data={"title":slug.title(),"field":"Mathematics","research":self.claim("resolved"),
+                      "lean_main":self.claim(main),"extensions":[
+                          {"id":f"objective-{i}","title":f"Objective {i}",
+                           "research":self.claim(rs),"lean":self.claim(ls)}
+                          for i,(rs,ls) in enumerate(states)]}
+                (directory/"status.json").write_text(json.dumps(data),encoding="utf-8")
+                # Include optional markers even for the uninvestigated case.
+                (directory/"README.md").write_text("".join(marker("BADGE "+key)
+                      for key in ("research","extensions","lean-main","lean-extensions")),encoding="utf-8")
+            outputs=build(root)
+            visual=outputs[root/"README.md"].decode()
+            index=outputs[root/"llms.txt"].decode()
+            self.assertIn("| Alpha",visual.replace("[Alpha]","Alpha"))
+            self.assertIn("| Resolved | Partial · 3/5 | Resolved | Resolved · 3/3 |",index)
+            self.assertIn("| Resolved | — | — | — |",index)
+            self.assertNotIn(root/"assets/badges/alpha/extensions.svg",outputs)
+            self.assertIn("—",outputs[root/"problems/alpha/README.md"].decode())
+            for path, data in outputs.items():
+                path.parent.mkdir(parents=True,exist_ok=True)
+                path.write_bytes(data)
+            self.assertEqual(outputs,build(root))
+            (root/"problems/delta").mkdir()
+            with self.assertRaisesRegex(ValueError,"Missing status.json"):
+                build(root)
+
+    def test_evidence_cannot_escape_problem(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            (root/"outside.md").write_text("outside")
+            directory=root/"problem"
+            directory.mkdir()
+            data={"research":{"status":"resolved","evidence":["../outside.md"]},
+                  "lean_main":self.claim("none"),"extensions":[]}
+            with self.assertRaisesRegex(ValueError,"missing evidence file"):
+                derive(directory,data)
 
 if __name__ == "__main__":
     unittest.main()

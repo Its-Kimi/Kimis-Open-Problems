@@ -19,11 +19,12 @@
 
 ## Checklist
 
-- [ ] Changes are focused and follow the repository guidelines.
+- [ ] I read both AGENTS.md and DESIGN.md, checked the current evidence, and reviewed the actual diff.
+- [ ] Changes are focused and use reusable infrastructure where appropriate.
 - [ ] Claims, limitations and sources are clearly stated.
 - [ ] Relevant checks were run, or unavailable checks are explicitly identified.
 - [ ] Relevant AI assistance and third-party material are disclosed, if applicable.
-- [ ] Paper formats and related navigation are synchronized if affected.
+- [ ] Paper formats, evidence links and generated status metadata/catalogues are synchronized if affected.
 
 ## Research attribution
 

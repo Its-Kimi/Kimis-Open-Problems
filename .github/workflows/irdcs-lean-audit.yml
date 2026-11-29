@@ -1,6 +1,24 @@
 name: IRDCS Lean audit
 
 on:
+  push:
+    paths:
+      - 'problems/irdcs/lean/**/*.lean'
+      - 'problems/irdcs/lean/lean-toolchain'
+      - 'problems/irdcs/lean/lakefile.toml'
+      - 'problems/irdcs/lean/lake-manifest.json'
+      - 'problems/irdcs/lean/check_no_placeholders.py'
+      - 'scripts/check_lean_axioms.py'
+      - '.github/workflows/irdcs-lean-audit.yml'
+  pull_request:
+    paths:
+      - 'problems/irdcs/lean/**/*.lean'
+      - 'problems/irdcs/lean/lean-toolchain'
+      - 'problems/irdcs/lean/lakefile.toml'
+      - 'problems/irdcs/lean/lake-manifest.json'
+      - 'problems/irdcs/lean/check_no_placeholders.py'
+      - 'scripts/check_lean_axioms.py'
+      - '.github/workflows/irdcs-lean-audit.yml'
   workflow_dispatch:
 
 permissions:
@@ -33,8 +51,10 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Audit.lean | tee lean-audit.log
+      - name: Enforce expected main theorem axiom reports
+        run: python3 ../../../scripts/check_lean_axioms.py lean-audit.log IRDCS.Main98.rational_lower98 IRDCS.Main98.original_question_proved
       - name: Check proof placeholders
-        run: python3 check_no_placeholders.py
+        run: python3 -E check_no_placeholders.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

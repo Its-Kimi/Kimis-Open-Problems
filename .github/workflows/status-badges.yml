@@ -1,25 +1,6 @@
 name: Status badge consistency
 
-on:
-  push:
-    paths:
-      - 'README.md'
-      - 'llms.txt'
-      - 'problems/**'
-      - 'assets/badges/**'
-      - 'scripts/generate_badges.py'
-      - 'scripts/test_badges.py'
-      - '.github/workflows/status-badges.yml'
-  pull_request:
-    paths:
-      - 'README.md'
-      - 'llms.txt'
-      - 'problems/**'
-      - 'assets/badges/**'
-      - 'scripts/generate_badges.py'
-      - 'scripts/test_badges.py'
-      - '.github/workflows/status-badges.yml'
-  workflow_dispatch:
+on: [push, pull_request, workflow_dispatch]
 
 permissions:
   contents: read
@@ -27,10 +8,12 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - run: python scripts/test_badges.py
+      - run: python -m unittest discover -s scripts -p 'test_*.py'
       - run: python scripts/generate_badges.py --check
+      - run: python scripts/check_repository.py

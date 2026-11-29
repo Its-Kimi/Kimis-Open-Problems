@@ -11,7 +11,7 @@ Everyone is welcome to contribute. You do not need a formal academic affiliation
 
 ## How to contribute
 
-1. Read the relevant problem entry and its canonical paper, as well as [AGENTS.md](AGENTS.md) and, for publication changes, [DESIGN.md](DESIGN.md).
+1. Read the relevant problem entry and its canonical paper, as well as [AGENTS.md](AGENTS.md) and [DESIGN.md](DESIGN.md) in full before making changes.
 2. Open an [issue](https://github.com/Its-Kimi/Kimis-Open-Problems/issues/new/choose) to discuss substantial changes or report a potential gap. Direct pull requests are welcome for well-scoped changes.
 3. Fork the repository, create a branch, and make focused changes in the relevant problem directory.
 4. Open a pull request targeting `main`. Explain the claim, evidence, limitations and verification steps using the supplied template.
@@ -23,7 +23,7 @@ State exact hypotheses, distinguish proofs from conjectures and numerical eviden
 
 ## Review and credit
 
-Kimi personally reviews contributions and makes final acceptance decisions. Submission does not imply endorsement or mathematical verification. Changes may be accepted, revised or declined based on correctness, evidence and relevance. Substantial contributions will be credited by agreement, with appropriate acknowledgment or authorship reflecting actual intellectual contributions. Identify your preferred public attribution in the PR if desired. Respect third-party rights; do not submit material you lack permission to share. No new license or copyright transfer is implied by these guidelines.
+Kimi personally reviews contributions and makes final acceptance decisions. Submission does not imply endorsement or mathematical verification. Changes may be accepted, revised or declined based on correctness, evidence and relevance. Substantial contributions will be credited by agreement, with appropriate acknowledgment or authorship reflecting actual intellectual contributions. Identify your preferred public attribution in the PR if desired. Respect third-party rights; do not submit material you lack permission to share. No new license or copyright transfer is implied by these guidelines. This collection currently has no repository-wide license; public access alone does not grant blanket permission to redistribute, modify or reuse the material beyond applicable law and GitHub’s terms. Individual third-party materials may have their own terms.
 
 ## Research attribution
 

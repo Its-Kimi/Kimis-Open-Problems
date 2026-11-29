@@ -108,7 +108,10 @@ def evidence_ok(directory: Path, ref: str) -> bool:
     if ref.startswith("https://"):
         return True  # remote availability is a separate evidence check
     filename = ref.split("#", 1)[0]
-    return bool(filename) and (directory / filename).is_file()
+    if not filename or Path(filename).is_absolute():
+        return False
+    target = (directory / filename).resolve()
+    return target.is_relative_to(directory.resolve()) and target.is_file()
 
 
 def read_claim(directory: Path, claim: dict, *, lean: bool) -> str:
@@ -215,6 +218,11 @@ def text_catalogue(rows):
 
 def build(root: Path) -> dict[Path, bytes]:
     outputs = {}
+    # Every current problem directory needs an explicit metadata inventory.
+    # Detect brand-new unregistered entries, not only missing old catalogue rows.
+    problem_dirs = sorted(p for p in (root / "problems").iterdir() if p.is_dir() and not p.name.startswith("."))
+    require(all((p / "status.json").is_file() for p in problem_dirs),
+            f"Missing status.json: {[p.name for p in problem_dirs if not (p / 'status.json').is_file()]}")
     rows = []
     text_rows = []
     raw_rows = []
@@ -235,6 +243,10 @@ def build(root: Path) -> dict[Path, bytes]:
             dest = root / "assets" / "badges" / slug / f"{key}.svg"
             # No meaningless 0/0 or unused extension assets for a main-only problem.
             if key in {"extensions", "lean-extensions"} and not data["extensions"]:
+                # A formerly scoped entry may retain optional marker blocks.
+                # Clear these instead of leaving references to deleted badges.
+                if f"<!-- BEGIN GENERATED BADGE {key} -->" in text or f"<!-- END GENERATED BADGE {key} -->" in text:
+                    text = replace_section(text, f"BADGE {key}", "—")
                 continue
             if spec == ("", "none", None, None):
                 body = "—"
