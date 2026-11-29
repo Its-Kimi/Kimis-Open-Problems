@@ -112,9 +112,9 @@ $$
 
 Every finite length satisfies $H_n>H_*$. In particular the infimum is not attained. It is transcendental, since $bdfh/(aceg)$ is a positive algebraic number distinct from 1. Its value begins
 
-```
-0.98626919248130224684213058411849244247914821529935213573
-```
+$$
+0.98626919248130224684213058411849244247914821529935213573\ldots
+$$
 
 This proves the exact optimum in the infimum sense, not existence of a finite optimizer. The original question asking for heft below 0.98 has a negative answer.
 
@@ -122,38 +122,110 @@ This proves the exact optimum in the infimum sense, not existence of a finite op
 
 For completeness the stationary system defining the constant is reproduced here. Set $X=(a,b,c,d,e,f,g,h,u,v)$ and
 
-```
-r = d-c+h-g; l = r+b-v; i = l+2*(f-e);
-j = i+v-u; o = j+2*(u-a)+2*(h-g); z = 1-b+v.
-E1 = 2*(b-a)+3*(d-c)+4*(f-e)+5*(h-g)-1
-E2 = 2*v-r-z
-E3 = (i*i-l*l)/2-(f*f-e*e)
-E4 = (o*o-j*j)/2-(u*u-a*a)-2*(h*h-g*g)
-E5 = (z*z-o*o)/2-((3*v*v-3*u*u)/2-(j+u)*(v-u))-2*(d*d-c*c)-3*(f*f-e*e)-4*(h*h-g*g)
-E6 = (z**3-o**3-i**3+l**3-2*r**3)/3-(8*(d**3-c**3)+16*(f**3-e**3)+32*(h**3-g**3))/3-((3*v-j-u)**3-(2*u-j)**3)/9
-```
+$$
+r=d-c+h-g,\qquad l=r+b-v
+$$
+
+$$
+i=l+2(f-e),\qquad j=i+v-u
+$$
+
+$$
+o=j+2(u-a)+2(h-g),\qquad z=1-b+v
+$$
+
+$$
+E_1=2(b-a)+3(d-c)+4(f-e)+5(h-g)-1
+$$
+
+$$
+E_2=2v-r-z
+$$
+
+$$
+E_3=\frac{i^2-l^2}{2}-(f^2-e^2)
+$$
+
+$$
+E_4=\frac{o^2-j^2}{2}-(u^2-a^2)-2(h^2-g^2)
+$$
+
+$$
+\begin{aligned}
+E_5={}&\frac{z^2-o^2}{2}-\frac{3v^2-3u^2}{2}+(j+u)(v-u)\\
+&-2(d^2-c^2)-3(f^2-e^2)-4(h^2-g^2)
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+E_6={}&\frac{z^3-o^3-i^3+l^3-2r^3}{3}\\
+&-\frac{8(d^3-c^3)+16(f^3-e^3)+32(h^3-g^3)}{3}\\
+&-\frac{(3v-j-u)^3-(2u-j)^3}{9}
+\end{aligned}
+$$
 
 Let $F=\log(b/a)+\log(d/c)+\log(f/e)+\log(h/g)$. Solve $E=0$ and $\nabla F=J_E^\mathsf{T}\mu$, with six multipliers $\mu$. Clearing the eight reciprocal denominators gives polynomial equations. Use the unique root in the closed box of radius $10^{-60}$ about the rational coordinates in `root.json`. V19's `certify_root_tight.py` verifies existence and uniqueness in this box. The root is algebraic. The proof of the dual-value identity and the exact dual inequalities is in V20's `exact_dual_value.py` and V19's supporting higher-rank certificates. We use $K=-\mu_5>0$, $W=\mu_4$, $U=\mu_3$, $T=\mu_2$, $R=j+u$, $V=W-4KR$, and $S=(\mu_0-Wz+Kz^2)/(1-z)$.
 
 The even weight $w$ has seven pieces on the folded interval $[0,1]$, with knots $\kappa=(0,r,l,i,j,o,z,1)$. Write $w_j(t)=A_j+B_jt+C_jt^2$ for the polynomial on the $j$-th piece, $j=0,\ldots,6$, and extend each polynomial beyond its piece when needed. The coefficients are
 
-```
+$$
 B=(0,-S,-T,-V,-U,-W,-S)
-C=(-2*K,0,-K,-3*K,0,K,0)
-A[5]=mu[0]; A[6]=S
-```
+$$
+
+$$
+C=(-2K,0,-K,-3K,0,K,0)
+$$
+
+$$
+A_5=\mu_0,\qquad A_6=S
+$$
 
 with the other $A_j$ determined by continuity. The active quadratic envelopes, in constant-linear-quadratic coefficient order, are
 
-```
-2 low  [a,u]: (2*A[4],2*B[4],0)
-2 mid  [u,v]: (A[3]+A[5]+(B[3]-B[5])*R+(C[3]+C[5])*R**2,
-               -B[3]+3*B[5]-(2*C[3]+6*C[5])*R,C[3]+9*C[5])
-2 high [v,b]: (A[1]+A[6],2*B[1],0)
-3 [c,d]: (A[0]+2*A[5],4*B[5],8*C[5])
-4 [e,f]: (2*A[2]+2*A[5],2*B[2]+6*B[5],2*C[2]+18*C[5])
-5 [g,h]: (A[0]+2*A[4]+2*A[5],4*B[4]+8*B[5],8*C[4]+32*C[5]).
-```
+**Rank 2, low band** $[a,u]$:
+
+$$
+(2A_4,\,2B_4,\,0)
+$$
+
+**Rank 2, middle band** $[u,v]$ — constant, linear and quadratic coefficients, respectively:
+
+$$
+A_3+A_5+(B_3-B_5)R+(C_3+C_5)R^2
+$$
+
+$$
+-B_3+3B_5-(2C_3+6C_5)R
+$$
+
+$$
+C_3+9C_5
+$$
+
+**Rank 2, high band** $[v,b]$:
+
+$$
+(A_1+A_6,\,2B_1,\,0)
+$$
+
+**Rank 3** $[c,d]$:
+
+$$
+(A_0+2A_5,\,4B_5,\,8C_5)
+$$
+
+**Rank 4** $[e,f]$:
+
+$$
+(2A_2+2A_5,\,2B_2+6B_5,\,2C_2+18C_5)
+$$
+
+**Rank 5** $[g,h]$:
+
+$$
+(A_0+2A_4+2A_5,\,4B_4+8B_5,\,8C_4+32C_5)
+$$
 
 Write $Q$ for the appropriate active polynomial (and its adjacent continuation just outside an outer band endpoint), and $p(D)=Q(D)-1/D$ within a band, zero elsewhere. The prior proof establishes $p\ge0$, continuity at switches and endpoints, and the inequality $\sum w(t)\le1/D+p(D)$ for every full progression of normalized modulus $D$. It establishes $I-\int p=H_*$, where $I=\int_0^1 w$, independently of primal feasibility or rounding. We also inherit the following finite rigidity theorem of V19 and the exact finite exclusion of V20:
 
@@ -1343,37 +1415,62 @@ The universal lower bound is 0.98626919. The asymptotic lower bound is 0.9862691
 
 Write the four saturated modulus bands as [a,b], [c,d], [e,f], [g,h], for ranks 2,3,4,5 respectively. Rank is the number of interval points in a full congruence. Split the rank-2 band at u and v. Define the folded point coordinate t=|2x-1| and six internal zone boundaries
 
-```
-r = d-c+h-g
-l = r+b-v
-i = l+2(f-e)
-j = i+v-u
-o = j+2(u-a)+2(h-g)
-z = 1-b+v.
-```
+$$
+r=d-c+h-g,\qquad l=r+b-v
+$$
+
+$$
+i=l+2(f-e),\qquad j=i+v-u
+$$
+
+$$
+o=j+2(u-a)+2(h-g),\qquad z=1-b+v
+$$
 
 Let X=(a,b,c,d,e,f,g,h,u,v). The six necessary constraints E(X)=0 of the proposed seven-zone model are
 
-```
-E1 = 2(b-a)+3(d-c)+4(f-e)+5(h-g)-1
-E2 = 2v-r-z
-E3 = (i^2-l^2)/2-(f^2-e^2)
-E4 = (o^2-j^2)/2-(u^2-a^2)-2(h^2-g^2)
-E5 = (z^2-o^2)/2-((3v^2-3u^2)/2-(j+u)(v-u))
-     -2(d^2-c^2)-3(f^2-e^2)-4(h^2-g^2)
-E6 = (z^3-o^3-i^3+l^3-2r^3)/3
-     -(8(d^3-c^3)+16(f^3-e^3)+32(h^3-g^3))/3
-     -((3v-j-u)^3-(2u-j)^3)/9.
-```
+$$
+E_1=2(b-a)+3(d-c)+4(f-e)+5(h-g)-1
+$$
+
+$$
+E_2=2v-r-z
+$$
+
+$$
+E_3=\frac{i^2-l^2}{2}-(f^2-e^2)
+$$
+
+$$
+E_4=\frac{o^2-j^2}{2}-(u^2-a^2)-2(h^2-g^2)
+$$
+
+$$
+\begin{aligned}
+E_5={}&\frac{z^2-o^2}{2}-\frac{3v^2-3u^2}{2}+(j+u)(v-u)\\
+&-2(d^2-c^2)-3(f^2-e^2)-4(h^2-g^2)
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+E_6={}&\frac{z^3-o^3-i^3+l^3-2r^3}{3}\\
+&-\frac{8(d^3-c^3)+16(f^3-e^3)+32(h^3-g^3)}{3}\\
+&-\frac{(3v-j-u)^3-(2u-j)^3}{9}
+\end{aligned}
+$$
 
 Set F(X)=log(b/a)+log(d/c)+log(f/e)+log(h/g). The stationary system consists of E=0 and grad F=J_E^T lambda. Clear denominators in each of the first eight gradient equations by multiplying by the corresponding positive endpoint. This is a system of 16 polynomials over the rationals in X and six multipliers. `root.json` specifies the rational center of a box of radius 10^-40 in every coordinate. `certify_root.py` proves there is a unique root in this box. The proof uses a rational approximation M of the inverse Jacobian at the center X0 (including multipliers). It verifies ||I-M J_G||_infinity < 2.264e-34 throughout the box and ||M G(X0)||_infinity < 3.04e-70. Hence Z -> Z-MG(Z) maps the closed box strictly into itself and is a contraction. M is nonsingular since M J_G(X0) is within norm 1 of the identity. Its fixed point is exactly a root. All inequalities are evaluated with Fraction intervals; numerical inverse computation only proposes M. The isolated root has algebraic coordinates (a singleton semialgebraic set defined over Q consists of real algebraic numbers).
 
 Define H_* to be F at this isolated root. Exact logarithm intervals computed by the atanh series give
 
-```
-0.98626919248130224684213058411849 < H_* <
-0.98626919248130224684213058411850.
-```
+$$
+0.98626919248130224684213058411849<H_*
+$$
+
+$$
+H_*<0.98626919248130224684213058411850
+$$
 
 It is a transcendental number: exp(H_*) is positive algebraic and different from 1. If this candidate is proved to be the global infimum, finite attainment will be impossible because finite heft is rational. No such optimality theorem is claimed here.
 
@@ -1398,9 +1495,9 @@ Here the notation L_*mu means the pushforward of mu by L; ± means sum over both
 
 For fixed rank k, partition the (d,s) region by all knot-crossing lines s=±t_j-(2i-k+1)d and its boundary lines. Along each vertical slice of a cell the sum is quadratic in s, so its maximum is at an endpoint or the stationary point (when the quadratic coefficient is negative). Their values are quadratic polynomials in d. Each is compared exactly to the chosen envelope, or to 1/d off the active bands after multiplication by d. Cubic signs are checked with rational Bernstein bounds and subdivision. All 10,201 candidate pieces pass. Integration of the rational quadratics and the rational lower logarithm series proves
 
-```
-I - integral p0 - 2eps > 0.98626919248130.
-```
+$$
+I-\int p_0-2\varepsilon>0.98626919248130
+$$
 
 For any integer cover, scale points by t_x=-1+2(x-1+u_shift)/n and integrate the shift from 0 to 1. Distinct moduli give h >= I -(1/n) sum_{m=1}^{n-1}p(m/n). A continuous endpoint-corrected version of p0 has derivative variation at most 35.483632; the trapezoidal rule error is at most TV/(8n^2). The correction is bounded by 2eps. This proves h>=0.98626919 for n>=42281, as checked by exact rational arithmetic. The same dual inequalities imply the continuum lower bound directly.
 
@@ -1558,29 +1655,60 @@ The asymptotic constant is transcendental (the logarithm of a positive algebraic
 
 Use the six internal folded-coordinate zone boundaries
 
-```
-r = d-c+h-g; l = r+b-v; i = l+2*(f-e);
-j = i+v-u; o = j+2*(u-a)+2*(h-g); z = 1-b+v.
-```
+$$
+r=d-c+h-g,\qquad l=r+b-v
+$$
+
+$$
+i=l+2(f-e),\qquad j=i+v-u
+$$
+
+$$
+o=j+2(u-a)+2(h-g),\qquad z=1-b+v
+$$
 
 The six polynomial constraints are
 
-```
-E1 = 2*(b-a)+3*(d-c)+4*(f-e)+5*(h-g)-1
-E2 = 2*v-r-z
-E3 = (i*i-l*l)/2-(f*f-e*e)
-E4 = (o*o-j*j)/2-(u*u-a*a)-2*(h*h-g*g)
-E5 = (z*z-o*o)/2-((3*v*v-3*u*u)/2-(j+u)*(v-u))-2*(d*d-c*c)-3*(f*f-e*e)-4*(h*h-g*g)
-E6 = (z**3-o**3-i**3+l**3-2*r**3)/3-(8*(d**3-c**3)+16*(f**3-e**3)+32*(h**3-g**3))/3-((3*v-j-u)**3-(2*u-j)**3)/9
-```
+$$
+E_1=2(b-a)+3(d-c)+4(f-e)+5(h-g)-1
+$$
+
+$$
+E_2=2v-r-z
+$$
+
+$$
+E_3=\frac{i^2-l^2}{2}-(f^2-e^2)
+$$
+
+$$
+E_4=\frac{o^2-j^2}{2}-(u^2-a^2)-2(h^2-g^2)
+$$
+
+$$
+\begin{aligned}
+E_5={}&\frac{z^2-o^2}{2}-\frac{3v^2-3u^2}{2}+(j+u)(v-u)\\
+&-2(d^2-c^2)-3(f^2-e^2)-4(h^2-g^2)
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+E_6={}&\frac{z^3-o^3-i^3+l^3-2r^3}{3}\\
+&-\frac{8(d^3-c^3)+16(f^3-e^3)+32(h^3-g^3)}{3}\\
+&-\frac{(3v-j-u)^3-(2u-j)^3}{9}
+\end{aligned}
+$$
 
 Set $F(X)=\log(b/a)+\log(d/c)+\log(f/e)+\log(h/g)$. Solve $E=0$ and $\nabla F=J_E^\mathsf{T}\mu$ for $X$ and $\mu=(\mu_0,\ldots,\mu_5)$. Multiplying the first eight stationarity equations by their corresponding endpoints clears the denominators. `root.json` specifies the rational center of the isolating box. `certify_root_tight.py` verifies a contraction on the radius-$10^{-60}$ box, giving a unique root with algebraic coordinates. Its executed exact logarithm bounds are
 
-```
-0.98626919248130224684213058411849244247914821529935213573019289976834
-< H* <
-0.98626919248130224684213058411849244247914821529935213573024760624854
-```
+$$
+0.98626919248130224684213058411849244247914821529935213573019289976834<H_*
+$$
+
+$$
+H_*<0.98626919248130224684213058411849244247914821529935213573024760624854
+$$
 
 The bounds printed in the root log are decimal renderings; the verifier uses exact rational log series enclosures. The looser outward 50-decimal bounds used in the finite scan are independently checked in `verify_profiles.py`.
 
@@ -1594,23 +1722,63 @@ $$
 
 Define a continuous even weight $w$ on $[-1,1]$ using the folded coordinate $t\in[0,1]$. Its seven pieces are $A_i+B_it+C_it^2$ on the intervals with knots $(0,r,l,i,j,o,z,1)$, with
 
-```
-B = (0,-S,-T,-V,-U,-W,-S)
-C = (-2*K,0,-K,-3*K,0,K,0)
-A[5] = mu[0]; A[6] = S.
-```
+$$
+B=(0,-S,-T,-V,-U,-W,-S)
+$$
+
+$$
+C=(-2K,0,-K,-3K,0,K,0)
+$$
+
+$$
+A_5=\mu_0,\qquad A_6=S
+$$
 
 Obtain the other $A_i$ recursively by continuity, moving backwards from piece 5. The formula for $S$ guarantees continuity at $z$ and $w(1)=0$. Write $R=j+u$. The rank-specific quadratic envelopes $Q_k(D)$ on their designated pieces are as follows (the displayed coefficients are constant, linear, quadratic):
 
-```
-2, [a,u]: (2*A[4],2*B[4],0)
-2, [u,v]: (A[3]+A[5]+(B[3]-B[5])*R+(C[3]+C[5])*R**2,
-            -B[3]+3*B[5]-(2*C[3]+6*C[5])*R,C[3]+9*C[5])
-2, [v,b]: (A[1]+A[6],2*B[1],0)
-3, [c,d]: (A[0]+2*A[5],4*B[5],8*C[5])
-4, [e,f]: (2*A[2]+2*A[5],2*B[2]+6*B[5],2*C[2]+18*C[5])
-5, [g,h]: (A[0]+2*A[4]+2*A[5],4*B[4]+8*B[5],8*C[4]+32*C[5]).
-```
+**Rank 2, low band** $[a,u]$:
+
+$$
+(2A_4,\,2B_4,\,0)
+$$
+
+**Rank 2, middle band** $[u,v]$ — constant, linear and quadratic coefficients, respectively:
+
+$$
+A_3+A_5+(B_3-B_5)R+(C_3+C_5)R^2
+$$
+
+$$
+-B_3+3B_5-(2C_3+6C_5)R
+$$
+
+$$
+C_3+9C_5
+$$
+
+**Rank 2, high band** $[v,b]$:
+
+$$
+(A_1+A_6,\,2B_1,\,0)
+$$
+
+**Rank 3** $[c,d]$:
+
+$$
+(A_0+2A_5,\,4B_5,\,8C_5)
+$$
+
+**Rank 4** $[e,f]$:
+
+$$
+(2A_2+2A_5,\,2B_2+6B_5,\,2C_2+18C_5)
+$$
+
+**Rank 5** $[g,h]$:
+
+$$
+(A_0+2A_4+2A_5,\,4B_4+8B_5,\,8C_4+32C_5)
+$$
 
 The penalty $p(D)$ equals $Q_k(D)-1/D$ in the four bands and zero elsewhere. The exact endpoint and switch identities make this penalty continuous. `exact_dual.py` proves those identities symbolically: first substitute the three linear equalities $E_1=E_2=E_3/(f-e)=0$, then reduce modulo the Groebner basis of $E_4,E_5,E_6$. The stationarity identities $G_u=G_v=X\cdot G=0$, with $G=J_E^\mathsf T\mu$, eliminate three multipliers; nonsingularity of the elimination matrix is checked by rational interval arithmetic. The identity $X\cdot G=0$ follows from the scale invariance of $F$. Each endpoint envelope equals the signed component of $G$ at that endpoint and hence exactly equals its reciprocal. The switches agree exactly. No rounded equality is used.
 
@@ -2005,19 +2173,25 @@ Research note, 27 November 2026. This is a new certificate and structural result
 
 Write H* for the infimum over finite IRDCS, C for the optimal continuum measure value, and H_n for the finite minimum (infinity when infeasible). The new exact certificates give
 
-```
-0.98626858 <= H* <= C <= 0.986269472693013
-```
+$$
+0.98626858\le H_*\le C\le0.986269472693013
+$$
 
 The upper comparison uses the inherited rounding theorem. The exact repaired continuum upper value is 0.986269472693012260611610833754704702108939086... . The exact universal lower bound is 49313429/50000000. No IRDCS of length at most 1000 has heft at most 986269472693013/10^15. This finite exclusion is unconditional. In particular any finite global minimizer must have length greater than 1000, assuming the rounding theorem.
 
 The principal new structural result is that every optimal continuum solution is close, in total variation of its rank-specific modulus marginals, to a simple four-band profile. For k=2,3,4,5 respectively use the intervals B_k=[.3954,.6134], [.2889,.3934], [.2464,.2836], [.1990,.2189]; other bands are empty. All endpoints are exact terminating rationals. Their total length is .3796. Write nu_k for the modulus marginal of the rank-k progression measure. Then
 
-```
-sum_k ||nu_k - 1_{B_k} dd||_TV < .005821
-sum_k nu_k(B_k) > .3755627
-sum_k nu_k([0,1] \ B_k) < .0039156
-```
+$$
+\sum_k\|\nu_k-\mathbf{1}_{B_k}\,\mathrm{d}d\|_{\mathrm{TV}}<0.005821
+$$
+
+$$
+\sum_k\nu_k(B_k)>0.3755627
+$$
+
+$$
+\sum_k\nu_k([0,1]\setminus B_k)<0.0039156
+$$
 
 Here the total variation norm is the integral of the absolute density (no factor 1/2). At least 98.96% of the positive-normalized-modulus mass of any continuum optimizer lies in its correct rank band. At least 98.93% of the four reference bands are filled by the corresponding rank. The uniform background c is less than .00011772 and the mass of rank >=6 classes is less than .00178. These are concentration bounds, not exact statements of the support of an optimizer.
 
@@ -2079,9 +2253,9 @@ Research note. The exact global infimum is not yet known. This note verifies two
 
 For an IRDCS of any length,
 
-```
-h >= 98626867 / 100000000.
-```
+$$
+h\ge\frac{98626867}{100000000}
+$$
 
 The corrected continuum dual has value 0.9862686729035559... . The previous V15 asymptotic upper certificate (conditional on the rounding theorem) remains 0.986269472693013. Hence the current interval is [0.98626867, 0.986269472693013], of width 0.000000802693013. This improves the previous lower endpoint by 9e-8 (a roughly 10.1% reduction of the remaining gap), not a new optimum.
 
@@ -2089,17 +2263,23 @@ The corrected continuum dual has value 0.9862686729035559... . The previous V15 
 
 Use the V15 symmetric point weight w(t), t in [-1,1], and define phi_r(t)=max(|t|-r,0). For a rank-k progression t_i=s+(2i-k+1)d, put A_k=floor(k/2), B_k=floor(k^2/4). Pair the first and last, second and penultimate, and so forth. By the triangle inequality and nonnegativity of phi,
 
-```
-sum_i phi_r(t_i) >= max(0, 2 B_k d - 2 A_k r).
-```
+$$
+\sum_i\phi_r(t_i)\ge\max(0,2B_kd-2A_kr)
+$$
 
 Indeed each symmetric pair with index i contributes at least |t_{k-1-i}-t_i|-2r, and summing the distances gives 2 B_k d. Therefore for alpha in R, lambda>=0,
 
-```
-w_new(t) = w(t) + alpha - lambda phi_r(t)
-M_new,k(d) <= M_k(d) + k alpha - lambda max(0,2 B_k d-2 A_k r),
-I_new = I + alpha - lambda (1-r)^2/2.
-```
+$$
+w_{\mathrm{new}}(t)=w(t)+\alpha-\lambda\phi_r(t)
+$$
+
+$$
+M_{\mathrm{new},k}(d)\le M_k(d)+k\alpha-\lambda\max(0,2B_kd-2A_kr)
+$$
+
+$$
+I_{\mathrm{new}}=I+\alpha-\frac{\lambda(1-r)^2}{2}
+$$
 
 Here I denotes the integral of the point weight in normalized [0,1] coordinates, or equivalently half its integral on [-1,1]. This is a two-parameter correction that directly couples the dual weight to the positional theorem; numerical tuning used the displayed envelope majorant. The selected exact parameters are alpha=31733/10^8, lambda=73299/10^8, r=319/2560. Round the new knot values upwards to the original denominator 10^10, then **recompute the actual envelope** (not the approximate tuning bound). The new point weight may be signed near the endpoints, which causes no issue because the finite covers are exact partitions. All arithmetic proof checks use rational or bounded exact integer operations.
 
@@ -2109,9 +2289,9 @@ The node verifier `irdcs_v14/nodes_shift.py` recomputes all rank-2 through rank-
 
 Let the minimal rank-specific envelope be M_k(d)=max_s sum_i w(s+(2i-k+1)d), where 0<=s<=min(1-(k-1)d,(k+1)d-1), 1/(k+1)<=d<=1/(k-1). Symmetry allows s>=0. A maximum in s occurs at a domain boundary or a knot of a summand. On each arrangement cell in d, every candidate s is affine, and each candidate weight sum is affine. All coefficients are rational. M_k is the upper hull of these affine functions. In particular any isolated zero of M_k(d)-1/d on an affine hull piece A+B d is a root of
 
-```
-B d^2 + A d - 1 = 0.
-```
+$$
+Bd^2+Ad-1=0
+$$
 
 `exact_bands.py` proves the complete positive support for k=2,3,4,5 by using exact arrangement-node maxima. On cells far from zero, a Lipschitz bound 2 k^2 max|w'|+(k+1)^2 or the reciprocal chord error certifies the sign. On all remaining cells the code recomputes the full list of feasible affine candidates at both endpoints. A common maximizing line gives the exact hull directly; otherwise the exact rational upper hull is computed and every piece's quadratic sign is checked. The crossing roots are bisected 80 times with exact rational sign tests. The high-rank verifiers exclude all k>=6. This is a complete sign certificate for each of the two *computed potentials*, not a claim that either potential is optimal.
 
@@ -2139,23 +2319,23 @@ For the exact minimal penalty p(d)=max(0,max_k M_k(d)-1/d), equality of a feasib
 
 Suppose a continuum cover has no uniform background, uses only ranks 2..5, and has rank-k modulus marginal 1_[a_k,b_k] dd. Define A_k=floor(k/2), B_k=floor(k^2/4), Q=sum A_k(b_k-a_k). Integration of the point-marginal equality gives
 
-```
-sum k (b_k-a_k)=1.
-```
+$$
+\sum_k k(b_k-a_k)=1
+$$
 
 The lower paired endpoints of all progressions form a submeasure of Lebesgue measure of mass Q, and so do the upper endpoints. Their first moments differ by at most Q(1-Q): the minimum first moment of such a submeasure is Q^2/2 (fill [0,Q]) and the maximum is Q-Q^2/2 (fill [1-Q,1]). The difference of their moments is exactly the sum of symmetric pair distances,
 
-```
-M = (1/2) sum B_k(b_k^2-a_k^2) <= Q(1-Q).
-```
+$$
+M=\frac12\sum_k B_k(b_k^2-a_k^2)\le Q(1-Q)
+$$
 
 Equality holds precisely when all lower endpoints fill [0,Q], all upper endpoints fill [1-Q,1], and the middle points of odd ranks fill [Q,1-Q], up to null sets. In particular the V16 saturated dual profile has defect Q(1-Q)-M = -0.0000026634243396678954..., another exact obstruction. The V15 defect was +0.0003816777270194739... .
 
 If a saturated four-band cover exists, its cost depends **only on its endpoints**:
 
-```
-C = sum log(b_k/a_k) = log(product b_k/a_k).
-```
+$$
+C=\sum_k\log\frac{b_k}{a_k}=\log\left(\prod_k\frac{b_k}{a_k}\right)
+$$
 
 A true exact solution of the four-band hypothesis must satisfy the mass equation, the positional inequality (equality if zero defect is established), complete realizability of the point projections, and a matching feasible dual. Endpoint roots alone are insufficient. If those endpoints are algebraic and the global infimum is shown equal to this nonzero logarithm, the Lindemann theorem implies the infimum is transcendental, and hence is not attained by any finite IRDCS (every finite heft is rational). This is conditional, not a proof of nonattainment for the unknown optimum.
 
@@ -2174,10 +2354,17 @@ Their point mass is 2*210+3*100+4*35+5*20=960. Their pair mass is Q=(210+100+2*3
 
 The independent standard-library verifier `verify_four_bands.py` uses rational difference arrays, tests each rank-specific modulus marginal (not only their sum), all 960 point cells, and the zero-defect identity. It gives the exact cost
 
-```
-C_4 = log(159148016/59345037)
-0.986466192442380950468254181425 <= C_4 <= 0.986466192442380950468254181426.
-```
+$$
+C_4=\log\frac{159148016}{59345037}
+$$
+
+$$
+0.986466192442380950468254181425\le C_4
+$$
+
+$$
+C_4\le0.986466192442380950468254181426
+$$
 
 The logarithm comparison uses the rational series log(b/a)=2 sum_{j>=0} t^(2j+1)/(2j+1), t=(b-a)/(b+a), with a geometric remainder bound. The cost is higher than the best V15 upper certificate; this is a structural existence result, not a numerical upper-bound improvement.
 
@@ -2223,37 +2410,62 @@ The universal lower bound is 0.98626919. The asymptotic lower bound is 0.9862691
 
 Write the four saturated modulus bands as [a,b], [c,d], [e,f], [g,h], for ranks 2,3,4,5 respectively. Rank is the number of interval points in a full congruence. Split the rank-2 band at u and v. Define the folded point coordinate t=|2x-1| and six internal zone boundaries
 
-```
-r = d-c+h-g
-l = r+b-v
-i = l+2(f-e)
-j = i+v-u
-o = j+2(u-a)+2(h-g)
-z = 1-b+v.
-```
+$$
+r=d-c+h-g,\qquad l=r+b-v
+$$
+
+$$
+i=l+2(f-e),\qquad j=i+v-u
+$$
+
+$$
+o=j+2(u-a)+2(h-g),\qquad z=1-b+v
+$$
 
 Let X=(a,b,c,d,e,f,g,h,u,v). The six necessary constraints E(X)=0 of the proposed seven-zone model are
 
-```
-E1 = 2(b-a)+3(d-c)+4(f-e)+5(h-g)-1
-E2 = 2v-r-z
-E3 = (i^2-l^2)/2-(f^2-e^2)
-E4 = (o^2-j^2)/2-(u^2-a^2)-2(h^2-g^2)
-E5 = (z^2-o^2)/2-((3v^2-3u^2)/2-(j+u)(v-u))
-     -2(d^2-c^2)-3(f^2-e^2)-4(h^2-g^2)
-E6 = (z^3-o^3-i^3+l^3-2r^3)/3
-     -(8(d^3-c^3)+16(f^3-e^3)+32(h^3-g^3))/3
-     -((3v-j-u)^3-(2u-j)^3)/9.
-```
+$$
+E_1=2(b-a)+3(d-c)+4(f-e)+5(h-g)-1
+$$
+
+$$
+E_2=2v-r-z
+$$
+
+$$
+E_3=\frac{i^2-l^2}{2}-(f^2-e^2)
+$$
+
+$$
+E_4=\frac{o^2-j^2}{2}-(u^2-a^2)-2(h^2-g^2)
+$$
+
+$$
+\begin{aligned}
+E_5={}&\frac{z^2-o^2}{2}-\frac{3v^2-3u^2}{2}+(j+u)(v-u)\\
+&-2(d^2-c^2)-3(f^2-e^2)-4(h^2-g^2)
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+E_6={}&\frac{z^3-o^3-i^3+l^3-2r^3}{3}\\
+&-\frac{8(d^3-c^3)+16(f^3-e^3)+32(h^3-g^3)}{3}\\
+&-\frac{(3v-j-u)^3-(2u-j)^3}{9}
+\end{aligned}
+$$
 
 Set F(X)=log(b/a)+log(d/c)+log(f/e)+log(h/g). The stationary system consists of E=0 and grad F=J_E^T lambda. Clear denominators in each of the first eight gradient equations by multiplying by the corresponding positive endpoint. This is a system of 16 polynomials over the rationals in X and six multipliers. `root.json` specifies the rational center of a box of radius 10^-40 in every coordinate. `certify_root.py` proves there is a unique root in this box. The proof uses a rational approximation M of the inverse Jacobian at the center X0 (including multipliers). It verifies ||I-M J_G||_infinity < 2.264e-34 throughout the box and ||M G(X0)||_infinity < 3.04e-70. Hence Z -> Z-MG(Z) maps the closed box strictly into itself and is a contraction. M is nonsingular since M J_G(X0) is within norm 1 of the identity. Its fixed point is exactly a root. All inequalities are evaluated with Fraction intervals; numerical inverse computation only proposes M. The isolated root has algebraic coordinates (a singleton semialgebraic set defined over Q consists of real algebraic numbers).
 
 Define H_* to be F at this isolated root. Exact logarithm intervals computed by the atanh series give
 
-```
-0.98626919248130224684213058411849 < H_* <
-0.98626919248130224684213058411850.
-```
+$$
+0.98626919248130224684213058411849<H_*
+$$
+
+$$
+H_*<0.98626919248130224684213058411850
+$$
 
 It is a transcendental number: exp(H_*) is positive algebraic and different from 1. If this candidate is proved to be the global infimum, finite attainment will be impossible because finite heft is rational. No such optimality theorem is claimed here.
 
@@ -2278,9 +2490,9 @@ Here the notation L_*mu means the pushforward of mu by L; ± means sum over both
 
 For fixed rank k, partition the (d,s) region by all knot-crossing lines s=±t_j-(2i-k+1)d and its boundary lines. Along each vertical slice of a cell the sum is quadratic in s, so its maximum is at an endpoint or the stationary point (when the quadratic coefficient is negative). Their values are quadratic polynomials in d. Each is compared exactly to the chosen envelope, or to 1/d off the active bands after multiplication by d. Cubic signs are checked with rational Bernstein bounds and subdivision. All 10,201 candidate pieces pass. Integration of the rational quadratics and the rational lower logarithm series proves
 
-```
-I - integral p0 - 2eps > 0.98626919248130.
-```
+$$
+I-\int p_0-2\varepsilon>0.98626919248130
+$$
 
 For any integer cover, scale points by t_x=-1+2(x-1+u_shift)/n and integrate the shift from 0 to 1. Distinct moduli give h >= I -(1/n) sum_{m=1}^{n-1}p(m/n). A continuous endpoint-corrected version of p0 has derivative variation at most 35.483632; the trapezoidal rule error is at most TV/(8n^2). The correction is bounded by 2eps. This proves h>=0.98626919 for n>=42281, as checked by exact rational arithmetic. The same dual inequalities imply the continuum lower bound directly.
 
@@ -2325,11 +2537,17 @@ With the inherited upper bound, $H_{\inf}\le H_*$, and both ends of this interva
 
 V20 proves that any cover below $H_*$ of length $n\ge4001$ has four contiguous integer modulus bands, ranks 2 through 5, and zero positional defect. Put $q=(2L_2-1,2U_2+1,\ldots,2L_5-1,2U_5+1)$, so all eight entries are odd. Define
 
-```
+$$
 K=(-2,2,-3,3,-4,4,-5,5)
+$$
+
+$$
 A=(-1,1,-1,1,-2,2,-2,2)
+$$
+
+$$
 B=(-1,1,-2,2,-4,4,-6,6)
-```
+$$
 
 Writing $Q(x)=A\cdot x$, $P(x)=\tfrac12\sum_iB_i x_i^2-Q(x)(1-Q(x))$, and $F(x)=\log(x_2/x_1)+\cdots+\log(x_8/x_7)$ with one-based indices, the inherited necessary conditions are
 

@@ -2,6 +2,12 @@
 
 The visual identity and deterministic typesetting standard for all papers, scientific figures and publication assets. For research scope, verification, status labels, repository structure and navigation, follow [AGENTS.md](AGENTS.md). Design must never change the meaning or evidence status of a result.
 
+## Mandatory two-pass design review
+
+Before creating or modifying any visual or publication material, read both DESIGN.md and AGENTS.md. Inspect the current rendered reference, source and dependencies. Double-check the proposed change against all applicable design and evidence rules before editing; explicitly look for omissions, scope errors, mathematical notation problems and downstream effects.
+
+After editing, perform a second independent review of the diff and actual rendered result, not only a source inspection. Check equations, narrow layouts, link targets, typography and preservation of the underlying research. Fix detected problems before committing. If a renderer or required check is unavailable, state that limitation rather than claiming visual verification.
+
 ## Catalogue status presentation
 
 Keep the existing custom SVG status labels and their intrinsic sizes. For investigated extensions, stack the Main and Extensions Lean statuses inside the existing left-aligned Lean cell. Place each clickable badge first, then a small scope label using GitHub-compatible `<sub>` text; use a single HTML line break between entries. Align the badges to the same leading edge. Use a nonbreaking space in the Lean&nbsp;verification column heading (Markdown source: `Lean&nbsp;verification`) to reserve sufficient inline width for the longer scope label. At narrow widths, let the GitHub table scroll horizontally rather than wrapping a scope label onto a third line. Inspect actual rendered layout, including narrow widths, after catalogue edits. Avoid nested tables, added columns, new badge artwork, and decorative formatting. When extensions have not been investigated, display only the main badge with no scope label. Follow [AGENTS.md](AGENTS.md#lean-verification-scopes) for status meaning and link targets.
@@ -11,6 +17,7 @@ Keep the existing custom SVG status labels and their intrinsic sizes. For invest
 Apply to all reader-facing Markdown, including research dossiers and supplementary manuscripts.
 
 - Use standalone display blocks with opening and closing double-dollar delimiters on their own lines and blank lines around each block. Use dollar-delimited inline mathematics outside literal code.
+- Do not use fenced code blocks or monospaced text boxes for reader-facing equations, vectors, polynomial coefficient lists, symbolic definitions, or mathematical inequalities. Convert them to readable LaTeX displays (with subscripts, powers, fractions and standard symbols). Use separate compact displays or short labeled groups for long coefficient tuples; use a multiline math environment only when necessary. Keep executable code, commands, exact serialized data and verification logs literal and unchanged.
 - Do not use LaTeX tags in GitHub-facing displays: preserve equation numbers in adjacent prose (e.g. **Equation (6).**) or a simple mathematical number. Avoid renderer-dependent alignment tables when separate compact displays are sufficient. Split long multi-equation displays at meaningful mathematical boundaries; never change the formulas or the referenced equation numbers.
 - Check the actual rendered math, particularly numbered displays, long formulas, narrow widths, and light/dark mode. Verify the raw math remains correct and machine-readable. Preserve fenced source code, archived data and original archive bytes.
 - PDF typesetting may retain native right-aligned equation tags; the canonical Markdown and PDF must remain mathematically consistent. Do not copy PDF-only layout into a GitHub display.

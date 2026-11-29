@@ -10,6 +10,12 @@ This file governs research, evidence, repository organization and publication na
 - Use the public alias Kimi for Kimi's own research and maintainer role; preserve each contributor's preferred attribution. Document AI assistance and keep private investigations out of the public tree. A license requires the maintainer’s approval.
 
 
+## Mandatory double-check before and after changes
+
+Before starting any change, read both AGENTS.md and DESIGN.md, inspect the current files and relevant source evidence, and check the intended scope, dependencies, and preservation requirements twice. The second pass must actively challenge the first pass: check for missed references, mathematical assumptions, rendering issues, and unintended changes. Do not rely on memory or an earlier snapshot.
+
+Before committing, repeat the review against the actual diff: verify mathematical content, links, citations, status and attribution, and run the relevant checks. For reader-facing mathematics, use the LaTeX conventions in DESIGN.md; never put mathematical derivations, equations, coefficient definitions or inequalities in code fences merely to make them stand out. Fences are for literal code, commands, machine data and logs only. Inspect rendered output as well as raw source. If a required check cannot be completed, disclose it and do not claim that it passed.
+
 ## Research attribution
 
 Follow the [per-result attribution policy](CONTRIBUTING.md#research-attribution). Kimi curates the collection; credit the actual author(s), formalizers and other contributors of each result according to their roles. Record substantial accepted contributions in the relevant problem entry, with source or PR links and optional public profiles. Do not automatically attribute external results to Kimi.
