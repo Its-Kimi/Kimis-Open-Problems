@@ -1,0 +1,35 @@
+name: IRDCS Lean audit
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+        working-directory: problems/irdcs/lean
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: problems/irdcs/lean
+          build: true
+          lint: false
+      - name: Audit declarations and assumptions
+        run: |
+          set -o pipefail
+          lake env lean Audit.lean | tee lean-audit.log
+      - name: Check proof placeholders
+        run: python3 check_no_placeholders.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lean-audit-log
+          path: problems/irdcs/lean/lean-audit.log
+          if-no-files-found: warn
