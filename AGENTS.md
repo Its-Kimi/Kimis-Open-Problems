@@ -41,6 +41,10 @@ The date a result is obtained, the manuscript date, the date it is uploaded or r
 
 When describing the chronology of a result, distinguish these events and use the relevant dated evidence (manuscript, commit, release or public announcement). Do not assume that a GitHub upload or X post establishes the date of discovery, or infer research priority solely from a difference between publication dates. If the underlying research date is not documented, state that it is unknown.
 
+## Naming research investigations
+
+Use descriptive public names based on the mathematical problem or objective, never an internal iteration number alone (such as V22). Prefer titles such as “Exact global infimum of IRDCS heft” and “Supremum of IRDCS heft.” Keep version identifiers, archive filenames, formal source identifiers, commit hashes, and historical manuscript labels as provenance where they are needed for reproduction. When changing a public heading, preserve old citation anchors and update current links. Do not imply that a proposed result is established merely by renaming it.
+
 ## Research status, extensions, and progressive disclosure
 
 Organize each investigation as **Catalogue → Problem overview → Paper → Detailed research and verification**. Keep the primary discovery immediately visible, and expose more detail only where useful.

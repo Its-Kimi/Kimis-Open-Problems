@@ -29,7 +29,7 @@ The paper proves this by a progression inequality, shift averaging, exact quadra
 ## Additional established results
 
 - **Explicit upper bound for the infimum.** A verified cover of length 146 with 55 classes has heft approximately $0.986516183796459$. Its exact rational value gives an upper bound for the global infimum. [Witness and exact heft](verify_length146.py) · [Lean witness](lean/IRDCS/Witness.lean).
-- **Universal upper bound for the supremum.** The computer-assisted bound $H_{\sup}\leq1.0823$ was reproduced in the recorded audit. This bound does not require the proposed rounding theorem. [Supremum proof and certificates](research/IRDCS_complete_proofs.md#supremum-v1-full-current-manuscript) · [Audit](AUDIT.md#reproduced-checks).
+- **Universal upper bound for the supremum.** The computer-assisted bound $H_{\sup}\leq1.0823$ was reproduced in the recorded audit. This bound does not require the proposed rounding theorem. [Supremum proof and certificates](research/IRDCS_complete_proofs.md#supremum--current-bounds-and-proposed-proof) · [Audit](AUDIT.md#reproduced-checks).
 
 ## Extensions
 
@@ -37,9 +37,9 @@ The paper proves this by a progression inequality, shift averaging, exact quadra
 
 The original question is resolved independently of these additional directions. Write $H_{\inf}$ and $H_{\sup}$ for the global infimum and supremum of finite hefts.
 
-- **Exact infimum (asymptotic and global) — Partial.** V22 proposes $H_*\approx0.98626919248130224684$. Several exact certificates were replayed, but the positive-density residual, exact strengthened hinge replay and analytic dependencies remain outstanding. The dossier derives transcendence of the candidate from its algebraic definition; nonattainment of the actual infimum depends on establishing equality with that candidate. [V22 proof and obligations](research/IRDCS_complete_proofs.md#v22-complete-proposed-all-length-proof) · [Audit](AUDIT.md#outstanding-checks).
+- **Exact infimum (asymptotic and global) — Partial.** The exact-infimum investigation proposes $H_*\approx0.98626919248130224684$. Several exact certificates were replayed, but the positive-density residual, exact strengthened hinge replay and analytic dependencies remain outstanding. The dossier derives transcendence of the candidate from its algebraic definition; nonattainment of the actual infimum depends on establishing equality with that candidate. [Exact-infimum proof and obligations](research/IRDCS_complete_proofs.md#exact-global-infimum--proposed-all-length-proof) · [Audit](AUDIT.md#outstanding-checks).
 - **Arbitrarily large minimum modulus — Conditional.** V11 would yield covers with $m_{\min}\geq cn$ for a fixed $c>0$ and all sufficiently large even $n$. The repair and absorption argument still needs verification. [Extension III](research/IRDCS_complete_proofs.md#iii-arbitrarily-large-minimum-modulus) · [Rounding proof](research/IRDCS_complete_proofs.md#v11-asymptotic-rounding-spectral-repair-and-absorption).
-- **Exact supremum and continuum maximum — Partial.** Exact computational certificates bound the continuum maximum strictly between $1.0815245285$ and $1.08222081$. The proposed transfer of the lower bound to finite systems depends on objective-preserving rounding; exact optimality and attainment remain open. [Supremum V1](research/IRDCS_complete_proofs.md#supremum-v1-full-current-manuscript) · [Certificate archive](research/archives/irdcs_supremum_v1.zip).
+- **Exact supremum and continuum maximum — Partial.** Exact computational certificates bound the continuum maximum strictly between $1.0815245285$ and $1.08222081$. The proposed transfer of the lower bound to finite systems depends on objective-preserving rounding; exact optimality and attainment remain open. [Supremum research](research/IRDCS_complete_proofs.md#supremum--current-bounds-and-proposed-proof) · [Certificate archive](research/archives/irdcs_supremum_v1.zip).
 - **At least three hits per class — Open.** A nontrivial three-hit cover has not been established here. The dossier records an external search reporting exclusion of primitive lengths through 107, without independently certified proof traces for its larger runs. [Open question](OPEN.md#three-hit-irdcs) · [Search evidence](research/IRDCS_complete_proofs.md#external-evidence-and-reduction) · [Exact finite model](research/IRDCS_complete_proofs.md#exact-finite-feasibility-model).
 - **Multidimensional generalization — Open.** Candidate formulations are recorded, but no theorem or numerical certificate is claimed. [Extension VII](research/IRDCS_complete_proofs.md#vii-multidimensional-generalization).
 
@@ -80,17 +80,17 @@ The additional results and extensions are assessed independently of the original
 | Result or extension | Lean status and evidence |
 | --- | --- |
 | Length-146 witness | **Verified finite claim.** Validity and exact rational heft passed recorded kernel checks. [Witness.lean](lean/IRDCS/Witness.lean) |
-| Exact asymptotic and global infima; transcendence and nonattainment | **Partial.** Arithmetic and final conditional implication checked; root isolation, primal feasibility, geometry, finite exclusions, approximation and nonrationality remain proof obligations. [Arithmetic](lean/IRDCS/V22Arithmetic.lean) · [Root definitions](lean/IRDCS/Stationary.lean) · [V22 goals](lean/IRDCS/Goals.lean) |
+| Exact asymptotic and global infima; transcendence and nonattainment | **Partial.** Arithmetic and final conditional implication checked; root isolation, primal feasibility, geometry, finite exclusions, approximation and nonrationality remain proof obligations. [Arithmetic](lean/IRDCS/V22Arithmetic.lean) · [Root definitions](lean/IRDCS/Stationary.lean) · [Exact-infimum goals](lean/IRDCS/Goals.lean) |
 | Arbitrarily large minimum modulus | **Partial.** A conditional scaling implication is present in the locally compiled finite-model module; its existence hypothesis and rounding argument are unproved. [Scaling lemma](lean/IRDCS/Basic.lean) · [Rounding specification](lean/IRDCS/Continuum.lean) |
 | Supremum and continuum maximum | **Partial.** Upper certificate at length 23 checked; continuum and global bounds are not formally proved. [Finite upper certificate](lean/IRDCS/ExampleCertificates.lean) · [Continuum specification](lean/IRDCS/Continuum.lean) · [Supremum goals](lean/IRDCS/Goals.lean) |
 | At least three hits per class | **Open (goal only).** `ThreeHitQuestion` is a proposition, not a proof of existence or impossibility. [Goal](lean/IRDCS/Goals.lean) |
 | Multidimensional generalization | — No formalization attempted. [Research formulation](research/IRDCS_complete_proofs.md#vii-multidimensional-generalization) |
 
-A full Lake build is unverified. In particular, `V22_conditional` does not discharge its four hypotheses, and `MainTheoremGoal` refers to V22, not the original 0.98 question. See [outstanding proof obligations](AUDIT.md#outstanding-checks) and the [historical Lean audit](lean/AUDIT_STATUS.md#remaining-lean-obligations).
+A full Lake build is unverified. In particular, `V22_conditional` does not discharge its four hypotheses, and `MainTheoremGoal` refers to the exact-infimum investigation, not the original 0.98 question. See [outstanding proof obligations](AUDIT.md#outstanding-checks) and the [historical Lean audit](lean/AUDIT_STATUS.md#remaining-lean-obligations).
 
 ## Research materials and references
 
-- [Proof dossier](research/IRDCS_complete_proofs.md) — V22, supremum, extensions, inherited arguments and reproduction instructions.
+- [Proof dossier](research/IRDCS_complete_proofs.md) — exact infimum, supremum, extensions, inherited arguments and reproduction instructions.
 - [Complete research dossier](research/IRDCS_complete_research.md) — experiments, intermediate results and historical investigations.
 - [Source manifest](research/IRDCS_source_manifest.json) · [Certificate archives](research/archives/) · [Archival release](https://github.com/Its-Kimi/Kimis-Open-Problems/releases/tag/irdcs-v0.1.0).
 - [Original MathOverflow discussion](https://mathoverflow.net/a/499017) · [Foundational paper (2009)](https://doi.org/10.1016/j.disc.2009.02.002).

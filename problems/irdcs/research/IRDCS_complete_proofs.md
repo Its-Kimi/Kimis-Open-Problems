@@ -9,40 +9,50 @@
 | III: Arbitrarily large minimum modulus | For every $M$ there is an IRDCS with $m_{\min}>M$; in fact $m_{\min}\ge cn$ along sufficiently large even lengths | Corollary of the proposed V11 rounding theorem; depends on its correctness |
 | V.a: Original question, heft below 0.98 | No such IRDCS, according to the certified lower-bound argument | Computer-assisted finite/universal lower bound; no rounding dependency |
 | V.a: Exact asymptotic infimum | $H_*=\log(bdfh/(aceg))$ | V18 positive feasibility + V19/V20 exact dual + V11/V13 rounding; audit pending |
-| V.a: Exact global infimum | $H_*$, with strict inequality for every finite cover | V22 proposed all-length proof; inherited upper-bound arguments must also hold |
+| V.a: Exact global infimum | $H_*$, with strict inequality for every finite cover | Proposed all-length exact-infimum proof; inherited upper-bound arguments must also hold |
 | V.a: Attainment and arithmetic nature | $H_*$ is transcendental; no finite cover has heft equal to $H_*$ | Transcendence follows from the isolated algebraic root; global nonattainment follows if equality is established |
 | V.b: Exact supremum | $1.0815245285<\sup h\le1.0823$ | Upper bound independent of rounding; lower bound for integer covers uses proposed bidirectional rounding |
 | V.b: Asymptotic supremum | $1.0815245285<C_{\max}<1.08222081$ in the continuum model | Exact rational primal and dual certificates; identification with $\lim M_n$ depends on rounding |
 | VI: Minimum three hits | Existence of a nontrivial IRDCS with every class having at least three hits is unresolved | External computational record reports no primitive example of length $\le107$; not independently certified at the larger lengths |
 | VII: Multidimensional extension | No theorem established | Deferred; precise formulation must be chosen first |
 
-**Important distinction:** the word “proved” inside an archived manuscript means a proof is presented in that manuscript. It does not mean that all inferences have been verified independently or accepted by a referee. In particular, a successful rational arithmetic checker cannot validate the rounding or absorption argument on its own. The archive's historical manuscripts retain their original intermediate bounds and status statements. Use the table above and the latest V22 / Supremum V1 manuscripts for the current state; do not treat superseded bounds as contradictory current claims.
+**Important distinction:** the word “proved” inside an archived manuscript means a proof is presented in that manuscript. It does not mean that all inferences have been verified independently or accepted by a referee. In particular, a successful rational arithmetic checker cannot validate the rounding or absorption argument on its own. The archive's historical manuscripts retain their original intermediate bounds and status statements. Use the table above and the latest exact-infimum and supremum manuscripts for the current state; do not treat superseded bounds as contradictory current claims.
 
 ### 0.1. Formal problem and conventions
 
 For an integer $n\ge2$, a full residue class restricted to the interval $[0,n-1]$ is
 
-$$R_{a,m}=\{a+jm: j\ge0,\ a+jm<n\},\qquad 0\le a<m<n.$$
+$$
+R_{a,m}=\{a+jm: j\ge0,\ a+jm<n\},\qquad 0\le a<m<n.
+$$
 
 A (nontrivial) incongruent restricted disjoint covering system (IRDCS) is a selection of such rows forming an exact partition of the interval, with distinct moduli and at least two points per row. Translation by one gives the equivalent convention $[1,n]$. Exclude the single modulus-1 row when asking a nontrivial existence question. Allowing it where relevant does not change the extrema in this dossier because its heft is exactly 1. For the original question with nontrivial covers, define
 
-$$h(\mathcal R)=\sum_{R\in\mathcal R}\frac1{m_R},\quad H_n=\min h,\quad M_n=\max h,\quad H_{\inf}=\inf_n H_n,\quad H_{\sup}=\sup_n M_n.$$
+$$
+h(\mathcal R)=\sum_{R\in\mathcal R}\frac1{m_R},\quad H_n=\min h,\quad M_n=\max h,\quad H_{\inf}=\inf_n H_n,\quad H_{\sup}=\sup_n M_n.
+$$
 
 Use $H_n=+\infty$ when there is no admissible cover and omit absent lengths from the maximum. Exact cover means the **entire** congruence class inside the interval is selected, not an arbitrary arithmetic subsequence. Every finite heft is rational.
 
 The common continuum domain for rank $k$ is
 
-$$P_k=\{(a,d):0\le a\le d,\ a+(k-1)d\le1\le a+kd\},\qquad k\ge2,$$
+$$
+P_k=\{(a,d):0\le a\le d,\ a+(k-1)d\le1\le a+kd\},\qquad k\ge2,
+$$
 
 where rank means the number of hits. The measure LP uses nonnegative $\mu_k$, point maps $L_j(a,d)=a+jd$ and modulus map $D(a,d)=d$, Lebesgue measure $\lambda$, and uniform background mass $c\ge0$:
 
-$$c\lambda+\sum_{k\ge2}\sum_{j=0}^{k-1}(L_j)_*\mu_k=\lambda,\qquad \sum_{k\ge2}D_*\mu_k\le\lambda.$$
+$$
+c\lambda+\sum_{k\ge2}\sum_{j=0}^{k-1}(L_j)_*\mu_k=\lambda,\qquad \sum_{k\ge2}D_*\mu_k\le\lambda.
+$$
 
 Optimize $c+\sum_{k\ge2}\int 1/d\,d\mu_k$ by minimizing for V.a and maximizing for V.b. This is not automatically equivalent to the integer problem. The proposed rounding theorem and the compactness theorem are the bridge, and exceptional finite lengths must be handled separately from the asymptotic optimum.
 
 ### 0.2. Exact proposed infimum
 
-$$H_* = \log\!\left(\frac{bdfh}{aceg}\right)=0.98626919248130224684213058411849244247914821529935213573\ldots.$$
+$$
+H_* = \log\!\left(\frac{bdfh}{aceg}\right)=0.98626919248130224684213058411849244247914821529935213573\ldots.
+$$
 
 The ten endpoints and six multipliers are uniquely isolated by polynomial constraints in V17–V20; the rational root center appears in the source-code appendix. The eight outer band endpoints approximately are:
 
@@ -67,22 +77,24 @@ The next proof target is not another digit of the infimum. It is to find an exac
 2. V13 §2–4: order of parameters in smoothing, bad-set deletion, repair and absorption; compactness at vanishing normalized modulus; proof for odd as well as even lengths.
 3. V18: exact adjoint kernel, positive spectral gap, transfer of the approximate density and right-inverse correction preserving positivity on the algebraic geometry.
 4. V19–V20: exact algebraic identities, universal dual including high ranks, endpoint and hinge inequalities, quadrature error constants, and completeness of the exact finite exclusion.
-5. V22 §2–6: classification-to-assignment step, fixed labels under translation, all slack decompositions, zone sorting with ties, the two parity identities, and midpoint/quadrature inequalities. These are mathematical implications outside the numeric checker.
+5. Exact-infimum proof §§2–6: classification-to-assignment step, fixed labels under translation, all slack decompositions, zone sorting with ties, the two parity identities, and midpoint/quadrature inequalities. These are mathematical implications outside the numeric checker.
 6. Supremum V1 §4: objective preservation with slots, as well as all inherited rounding assumptions. Check the continuum dual and lower witness independently using the supplied scripts and data.
 
 ### 0.5. How to use this dossier
 
-- Parts I–III below are the latest mathematical statements (including the full V22 and supremum manuscripts and extension handoff).
+- Parts I–III below are the latest mathematical statements (including the full exact-infimum and supremum manuscripts and extension handoff).
 - Part IV gives the complete inherited proof texts in dependency order, preserving the original arguments.
 - Part V contains historical intermediate manuscripts for provenance and alternative approaches. Bounds and open questions there may be superseded.
 - The complete edition appends all unique archived Python/C++/header code, execution logs, small exact constants and reproduction READMEs. Identical files are de-duplicated by SHA-256, with archive locations retained.
 - Large rational certificate tables, binary arrays, and the original files needed to execute the verifiers are in the companion ZIP, together with a SHA-256 manifest. The Markdown is the complete mathematical dossier, not a replacement for the machine-data archive. The companion package preserves the original ZIPs, so original relative paths and README commands remain valid. No machine-readable data are silently replaced by rounded values.
 
 
-# Part I — Latest exact infimum proof (V22)
+# Part I — Exact global infimum of IRDCS heft
 
 
-## V22: complete proposed all-length proof
+<a name="v22-complete-proposed-all-length-proof"></a>
+
+## Exact global infimum — proposed all-length proof
 
 *Original source: V22 archive, `note.md`. Full archived text follows; historical statements are preserved.*
 
@@ -94,7 +106,9 @@ V22, 27 November 2026. Computer-assisted mathematical proof. This note closes th
 
 Let $H_n$ be the minimum of $\sum_R1/m_R$ over partitions of $[1,n]$ into full congruence classes of distinct moduli, each with at least two points; set $H_n=+\infty$ when no such partition exists. Then
 
-$$\boxed{\inf_{n\ge1}H_n=\lim_{n\to\infty}H_n=H_* =\log\frac{bdfh}{aceg}}.$$
+$$
+\boxed{\inf_{n\ge1}H_n=\lim_{n\to\infty}H_n=H_* =\log\frac{bdfh}{aceg}}.
+$$
 
 Every finite length satisfies $H_n>H_*$. In particular the infimum is not attained. It is transcendental, since $bdfh/(aceg)$ is a positive algebraic number distinct from 1. Its value begins
 
@@ -154,11 +168,17 @@ We now prove $h\ge H_*$ for all $n\ge N_0=10^{20}$ by an argument independent of
 
 Assume for contradiction that $n\ge N_0$ and $h<H_*$. Map integer $x$ to $t_x(\theta)=(-n+2(x-1+\theta))/n$, $0<\theta<1$. A class of modulus $m$ has normalized spacing $2D$, $D=m/n$. Write an overbar for the average over $\theta$. The nonnegative slack is
 
-$$L=\sum_{\text{selected }R}(1/D+p(D)-\overline{\sum_{x\in R}w(t_x)})+\sum_{m\text{ unused}}p(m/n).$$
+$$
+L=\sum_{\text{selected }R}(1/D+p(D)-\overline{\sum_{x\in R}w(t_x)})+\sum_{m\text{ unused}}p(m/n).
+$$
 
 Then $n(h-H_*)=L-n((1/n)\sum_m p(m/n)-\int p)$. The exact Bernoulli quadrature formula of V19 and its verified bounds on total upward derivative jumps and ordinary second derivative variation give
 
-$$ nL < 9.308123/24+626/(72n)<0.3879. \tag{1}$$
+**Equation (1).**
+
+$$
+nL < 9.308123/24+626/(72n)<0.3879.
+$$
 
 For the classification we use $\eta=10^{-6}$. At $\theta=1/2$, the folded coordinates in a class of rank $k$ have the following form, with $s\ge0$ the absolute signed normalized midpoint and $D=m/n$. Positional rigidity ensures that all paired lower and upper points are on opposite sides of the interval center. Listed beside each folded coordinate is its *assigned zone* (a polynomial index, not necessarily its literal piece at this finite $n$):
 
@@ -183,17 +203,29 @@ In the true selected band, the active gap averaged in $\theta$ is at most $L$. J
 
 For a class with assigned labels from the table, direct polynomial expansion shows that the sum of extended polynomials $w_{\ell(x)}(|t_x(\theta)|)$ equals its branch polynomial $Q_{\rm ass}(D)$, except for rank-two middle classes, where it equals
 
-$$ Q_{\rm ass}(D)-2K(t_{\rm in}(\theta)-(R-D))^2. \tag{2}$$
+**Equation (2).**
+
+$$
+Q_{\rm ass}(D)-2K(t_{\rm in}(\theta)-(R-D))^2.
+$$
 
 For example, the middle sum is $w_3(t)+w_5(2D-t)$, a concave quadratic in $t$ with curvature coefficient $-2K$ and stationary point $R-D$. In ranks three through five the coefficients of $s$ and $s^2$ cancel using the displayed $B,C$ vectors. Rank-two low and high branches are linear with identical slopes within their paired labels. These identities apply throughout the shift average by the fixed-label observation in the classification lemma.
 
 Each weight knot has a downward derivative jump. On the full $4\eta$ neighborhood of knot $\kappa_q$, the derivative of the left extended polynomial minus the right extended polynomial exceeds, respectively,
 
-$$ (c_1,c_2,c_3,c_4,c_5,c_6)=(.6742,.0773,.0687,.1942,.1942,.2464). \tag{3}$$
+**Equation (3).**
+
+$$
+(c_1,c_2,c_3,c_4,c_5,c_6)=(.6742,.0773,.0687,.1942,.1942,.2464).
+$$
 
 All six exact bounds follow from `verify_zones.py`. Thus an assigned extended polynomial is at least the true weight throughout the relevant neighborhood. At either rank-two switch, the right envelope minus the left is zero there, and has derivative exceeding $.3884$ at $u$ and $.8644$ at $v$ on the $4\eta$ neighborhood. The outer penalty continuation is nonpositive on the outside of its band (the inward endpoint derivative of $Q-1/D$ exceeds $1/2$ in magnitude). The corresponding switch and endpoint identities are inherited from V19's exact symbolic certificate. Hence the active envelope dominates any eligible assigned envelope, with a penalty at least the indicated derivative lower bound times the distance to the switch if the wrong branch is assigned. All these terms are nonnegative. From (2) we obtain
 
-$$L\ge\text{branch-choice penalties}+\sum_x\overline{w_{\ell(x)}(|t_x|)-w(|t_x|)}+\frac{2K}{n^2}\sum_{\rm middle}\delta_x^2, \tag{4}$$
+**Equation (4).**
+
+$$
+L\ge\text{branch-choice penalties}+\sum_x\overline{w_{\ell(x)}(|t_x|)-w(|t_x|)}+\frac{2K}{n^2}\sum_{\rm middle}\delta_x^2,
+$$
 
 where the raw midpoint coordinate is $T_x=|2x-n-1|$ and $\delta_x=T_x-(nR-m)$ for the inner point of each middle rank-two class. Jensen's inequality gives the midpoint square bound since the inner sign does not change and its coordinate is affine in $\theta$.
 
@@ -203,40 +235,63 @@ If a lower rank-two modulus is assigned the middle branch while a larger one is 
 
 Use the raw folded coordinates $T_x=|2x-n-1|$, all integers of the same parity. For $1\le q\le6$ let $S_q$ be the points whose assigned label is less than $q$, let $b_q=|S_q|$, and let $P_q$ be a set of $b_q$ points with smallest folded coordinates (arbitrary tie choices). Set $b_0=0,b_7=n$. Define
 
-$$d_q=\sum_{x\in S_q}T_x-\sum_{x\in P_q}T_x\in2\mathbb Z_{\ge0}.$$
+$$
+d_q=\sum_{x\in S_q}T_x-\sum_{x\in P_q}T_x\in2\mathbb Z_{\ge0}.
+$$
 
 The classification lemma and the ordered folded grid imply $|b_q/n-\kappa_q|<2\eta$: every point of $S_q$ is below $n(\kappa_q+\eta)$ and every point not in it is above $n(\kappa_q-\eta)$, with the possible endpoint rounding error at most two points. In the sorted assignment (choose the prefixes nested), each assigned polynomial remains within $3\eta$ of its intended zone throughout the shift average, so it is at least $w$. Positional rigidity gives $d_1=0$ because zone zero contains exactly all central unpaired points.
 
 Subtract the sum of sorted extended polynomials from the sum of actual extended polynomials. Telescoping in the label index expresses the difference as
 
-$$\sum_{q=1}^6\left(\sum_{x\in S_q}\overline{(w_{q-1}-w_q)(|t_x|)}-\sum_{x\in P_q}\overline{(w_{q-1}-w_q)(|t_x|)}\right).$$
+$$
+\sum_{q=1}^6\left(\sum_{x\in S_q}\overline{(w_{q-1}-w_q)(|t_x|)}-\sum_{x\in P_q}\overline{(w_{q-1}-w_q)(|t_x|)}\right).
+$$
 
 Pair the points in $S_q\setminus P_q$ with the points in $P_q\setminus S_q$. The former have larger or equal folded coordinates, and both are within $4\eta$ of the corresponding knot. Indeed the classification bounds the former above and the latter below, while their relation to the smallest-coordinate cutoff gives the other bounds. No point here crosses the origin during averaging. For a quadratic the averaged value equals the midpoint value plus its quadratic coefficient divided by $3n^2$; this added constant cancels for equal-sized sets. Using (3) and (4) gives
 
-$$nL\ge\sum_{q=1}^6c_qd_q. \tag{5}$$
+**Equation (5).**
+
+$$
+nL\ge\sum_{q=1}^6c_qd_q.
+$$
 
 By (1), $d_4=d_5=d_6=0$ and $d_2,d_3\in\{0,2,4\}$. This is the first discrete improvement over the earlier continuum and lattice arguments.
 
 Write $C_*=N_3+N_5$ for the number of unpaired middle points (not the weight coefficient $C_j$). The labels give
 
-$$\begin{aligned}
-b_1&=C_*,&b_2&=C_*+N_h,&b_3&=b_2+2N_4,\\
-b_4&=b_3+N_m,&b_5&=b_4+2(N_l+N_5),&b_6&=n-N_h.
-\end{aligned}$$
+$$
+b_1=C_*,b_2=C_*+N_h,b_3=b_2+2N_4,
+$$
+
+$$
+b_4=b_3+N_m,b_5=b_4+2(N_l+N_5),b_6=n-N_h.
+$$
 
 The number $C_*$ is congruent to $n$ modulo 2. Define $\chi(B)=1$ when $B\not\equiv n\pmod2$ and 0 otherwise, and $\epsilon=n\bmod2$. The first two moments of the $B$ smallest folded coordinates are
 
-$$P_1(B)=\tfrac12B^2+\tfrac12(\chi(B)-\epsilon),\qquad P_2(B)=\tfrac13B^3+(\chi(B)-1/3)B. \tag{6}$$
+**Equation (6).**
+
+$$
+P_1(B)=\tfrac12B^2+\tfrac12(\chi(B)-\epsilon)
+$$
+
+$$
+P_2(B)=\tfrac13B^3+(\chi(B)-1/3)B.
+$$
 
 These follow by summing the even or odd integer grids with multiplicity two, including the single zero when $n$ is odd; they are also checked directly for $n\le100$ by the second verifier.
 
 Every high rank-two pair has folded sum $2m$. Let $L_h$ be its smallest modulus (largest is $U_2$). Since $d_1=d_6=0$, (6) gives
 
-$$N_h(L_h+U_2)=P_1(b_2)-P_1(b_1)+P_1(n)-P_1(b_6)+d_2=N_h(n+C_*)+d_2.$$
+$$
+N_h(L_h+U_2)=P_1(b_2)-P_1(b_1)+P_1(n)-P_1(b_6)+d_2=N_h(n+C_*)+d_2.
+$$
 
 Since $N_h>4$, the integer difference forces $d_2=0$ and $L_h+U_2=n+C_*$. In particular $N_h=U_2-L_h+1$ is odd. Hence $\chi(b_2)=\chi(b_3)=\chi(b_6)=1$. Rank-four inner pairs also have folded sum $2m$, so
 
-$$N_4(L_4+U_4)=P_1(b_3)-P_1(b_2)+d_3=2N_4(b_2+N_4)+d_3.$$
+$$
+N_4(L_4+U_4)=P_1(b_3)-P_1(b_2)+d_3=2N_4(b_2+N_4)+d_3.
+$$
 
 Because $N_4>4$, we obtain $d_3=0$. All six defects are now zero. This means the assignment is exactly sorted: zones consist of consecutive folded positions, with possible ties at their boundaries only. In particular a boundary $B$ with $\chi(B)=1$ splits a symmetric pair of signed coordinates $\pm B$ between its adjacent zones; a boundary with $\chi(B)=0$ splits no pair. The central block is symmetric. The proof now separates the two parities of $N_m$.
 
@@ -248,19 +303,27 @@ Every nonsplit symmetric pair contributes zero to a signed first moment. Thus th
 
 For each middle rank-two class let $T$ be its raw folded inner coordinate, $\varepsilon$ its sign, and $m$ its modulus. Put $R'=b_3/n+v'$ and $\delta'=T-(nR'-m)$. The signed outer coordinate is $-\varepsilon(2m-T)$, so summing over these classes gives the exact identity
 
-$$-\sigma(b_6+b_2-b_3)=3\sigma b_3-2nR'\sigma-2\sum\varepsilon\delta'.$$
+$$
+-\sigma(b_6+b_2-b_3)=3\sigma b_3-2nR'\sigma-2\sum\varepsilon\delta'.
+$$
 
 Consequently
 
-$$2\sum\varepsilon\delta'=\sigma(b_6+b_2-2nv')=\sigma N_h.$$
+$$
+2\sum\varepsilon\delta'=\sigma(b_6+b_2-2nv')=\sigma N_h.
+$$
 
 The last equality uses $b_6+b_2=n+C_*=L_h+U_2$ and $2nv'=2L_h-1$. Recall $R=i+v=j+u$. The actual deviation $\delta=T-(nR-m)$ is $\delta'+n(R'-R)$, and $\sum\varepsilon=\sigma$. The established boundary bounds give $|R'-R|<4\eta$ and $N_h/n>b-v-4\eta$, $N_m/n<v-u+4\eta$. Hence
 
-$$\frac1n\left|\sum\varepsilon\delta\right|\ge\frac{b-v}{2}-10\eta.$$
+$$
+\frac1n\left|\sum\varepsilon\delta\right|\ge\frac{b-v}{2}-10\eta.
+$$
 
 By Cauchy–Schwarz and (4),
 
-$$nL\ge\frac{2K}{n}\sum\delta^2\ge\frac{2K((b-v)/2-10\eta)^2}{v-u+10\eta}>0.4514.$$
+$$
+nL\ge\frac{2K}{n}\sum\delta^2\ge\frac{2K((b-v)/2-10\eta)^2}{v-u+10\eta}>0.4514.
+$$
 
 The last inequality is certified by exact rational interval arithmetic, with the printed lower estimate $0.45145092879061494$. This contradicts (1). Thus no counterexample has odd $N_m$.
 
@@ -268,29 +331,41 @@ The last inequality is certified by exact rational interval arithmetic, with the
 
 Suppose instead $N_m$ is even. The exact zone sorting then has split-boundary vector
 
-$$\bigl(\chi(b_1),\ldots,\chi(b_6)\bigr)=(0,1,1,1,1,1).$$
+$$
+\bigl(\chi(b_1),\ldots,\chi(b_6)\bigr)=(0,1,1,1,1,1).
+$$
 
 For each assigned branch extend its envelope polynomial, and write $p_{\rm ass}(D)=Q_{\rm ass}(D)-1/D$. The point-polynomial identity (2), now at the midpoint without averaging, gives
 
-$$nh=\sum_x w_{\ell(x)}(T_x/n)-\sum_{\rm selected\ m}p_{\rm ass}(m/n)+\frac{2K}{n^2}\sum_{\rm middle}\delta^2. \tag{7}$$
+**Equation (7).**
+
+$$
+nh=\sum_x w_{\ell(x)}(T_x/n)-\sum_{\rm selected\ m}p_{\rm ass}(m/n)+\frac{2K}{n^2}\sum_{\rm middle}\delta^2.
+$$
 
 Let $W'=\sum_{q=0}^6\int_{b_q/n}^{b_{q+1}/n}w_q(t)\,dt$. Let $P'$ be the sum of the integrals of $p_{\rm ass}$ over each of the six contiguous modulus subbands, using the normalized half-cell endpoints $(L-1/2)/n,(U+1/2)/n$. Because each shifted point boundary is within $2\eta$ of its true knot, and the extended polynomial on either side dominates the other on its continuation across the knot, $W'\ge I$. Similarly $P'\le\int p$: on the original band an assigned continuation near a shifted switch is dominated by the active envelope; near an outer endpoint, a continuation outside its true band is nonpositive, and any omitted part of the true band has nonnegative penalty. The four enlarged outer bands do not overlap. These comparisons use the exact derivative and continuity checks of Section 3, not numerical proximity alone.
 
 Define the point and modulus quadrature corrections by
 
-$$E_w=n\left(\sum_x w_{\ell(x)}(T_x/n)-nW'\right),\qquad E_p=n\left(\sum_{\rm selected\ m}p_{\rm ass}(m/n)-nP'\right).$$
+$$
+E_w=n\left(\sum_x w_{\ell(x)}(T_x/n)-nW'\right),\qquad E_p=n\left(\sum_{\rm selected\ m}p_{\rm ass}(m/n)-nP'\right).
+$$
 
 Since $I-\int p=H_*$, (7) implies $n^2(h-H_*)\ge E_w-E_p$.
 
 The exact prefix moments (6) give, by summing the polynomial terms separately in each zone,
 
-$$E_w=\sum_{q=1}^6\left[\frac12(B_{q-1}-B_q)\chi(b_q)+(C_{q-1}-C_q)(\chi(b_q)-1/3)\frac{b_q}{n}\right].$$
+$$
+E_w=\sum_{q=1}^6\left[\frac12(B_{q-1}-B_q)\chi(b_q)+(C_{q-1}-C_q)(\chi(b_q)-1/3)\frac{b_q}{n}\right].
+$$
 
 The endpoint terms vanish because $B_0=0$, $C_6=0$, $\chi(n)=0$, and $b_0=0$. Each $b_q/n$ lies within $2\eta$ of the true knot $\kappa_q$. Substitution of the even-middle split vector and these rational intervals yields the strict bound $E_w>0.4192$ (certified lower estimate $0.419208444158692$).
 
 For the modulus sum, use the composite midpoint rule separately on each subband. All normalized modulus cells lie above $0.19$, so $|p_{\rm ass}'''(D)|=6/D^4<5000$. For a cell of width $1/n$ centered at $D$, Taylor expansion through the second derivative bounds its integral by $p_{\rm ass}(D)/n+p_{\rm ass}''(D)/(24n^3)$ with error at most $5000/(192n^4)$. Replacing the sum of midpoint second derivatives by its integral incurs at most $5000/(2n)$ in the normalized Riemann sum. There are at most $n$ modulus cells. In the scaled correction this yields the conservative bound
 
-$$E_p\le -\frac1{24}\sum_{\rm subbands}[p_{\rm ass}'(U')-p_{\rm ass}'(L')]+\frac{5000}{n},$$
+$$
+E_p\le -\frac1{24}\sum_{\rm subbands}[p_{\rm ass}'(U')-p_{\rm ass}'(L')]+\frac{5000}{n},
+$$
 
 where $L',U'$ denote the normalized half-cell endpoints of the subband. All six subband endpoints are within $2\eta$ of the corresponding algebraic endpoints or switches. Since $p_{\rm ass}'=Q_{\rm ass}'+1/D^2$, the upper bound is evaluated by elementary rational interval arithmetic. The result is $E_p<0.3880$ (certified upper estimate $0.3879519167492649$).
 
@@ -319,10 +394,12 @@ Both were executed successfully. The first uses exact vertical decomposition of 
 
 Historical reference: G. Myerson, J. Poon, J. Simpson, *Incongruent restricted disjoint covering systems*, Discrete Mathematics 309 (2009), 4428–4434, DOI 10.1016/j.disc.2009.02.002. The original lower-heft question was restated by Gerry Myerson in [MathOverflow answer 499017](https://mathoverflow.net/a/499017). The rounding theorem uses J. Kahn, *A linear programming perspective on the Frankl–Rödl–Pippenger theorem*, Random Structures & Algorithms 8 (1996), 149–157. Historical novelty of this exact optimum has not been independently established, and the complete proof still merits independent review by specialists. No claim of formal verification or publication acceptance is made.
 
-# Part II — Latest supremum proof and bounds (Supremum V1)
+# Part II — Supremum of IRDCS heft
 
 
-## Supremum V1: full current manuscript
+<a name="supremum-v1-full-current-manuscript"></a>
+
+## Supremum — current bounds and proposed proof
 
 *Original source: Supremum V1 archive, `note_max.md`. Full archived text follows; historical statements are preserved.*
 
@@ -332,12 +409,16 @@ Historical reference: G. Myerson, J. Poon, J. Simpson, *Incongruent restricted d
 
 Let $M_n$ denote the maximum heft of an IRDCS on $[1,n]$ and $H^{\rm sup}=\sup_n M_n$, with nonexistent lengths omitted. A single modulus-1 class may be permitted without affecting the bounds. We obtain the unconditional, computer-assisted universal upper bound
 
-$$H^{\rm sup}\le 10823/10000=1.0823.$$
+$$
+H^{\rm sup}\le 10823/10000=1.0823.
+$$
 
 A feasible measure with exact point and modulus marginals has cost strictly greater than 1.0815245285. The continuum optimum is strictly less than 1.08222081. The proposed objective-preserving extension of V11/V13 rounding in Section 4 implies
 
-$$1.0815245285<\lim_{n\to\infty}M_n<1.08222081,\qquad
-1.0815245285<H^{\rm sup}\le1.0823.$$
+$$
+1.0815245285<\lim_{n\to\infty}M_n<1.08222081,\qquad
+1.0815245285<H^{\rm sup}\le1.0823.
+$$
 
 The lower bound for integer systems and the limit statement depend on the previously proposed repair and absorption proofs. Those proofs have not received independent specialist review. The upper bound does not use either rounding or the previous V22 infimum proof. No exact supremum or assertion of attainment is made. We have not constructed an explicit integer cover at the new lower bound. Sara Logsdon's published example of length 123 gives the unconditional lower bound 1568262870808046655281038603/1456206771882744500227408800 = 1.076950678357596..., which can be independently checked by reconstructing the compact representation from the MathOverflow answer.
 
@@ -345,11 +426,15 @@ The lower bound for integer systems and the limit statement depend on the previo
 
 In normalized coordinates a rank-$k$ full progression belongs to the closed domain
 
-$$P_k=\{(a,d):0\le a\le d,\ a+(k-1)d\le1\le a+kd\},\quad k\ge2.$$
+$$
+P_k=\{(a,d):0\le a\le d,\ a+(k-1)d\le1\le a+kd\},\quad k\ge2.
+$$
 
 Let $w$ be the nonnegative, symmetric, continuous piecewise-linear function with nodes $i/G$, $G=480$, and exact rational values $w_i/10^9$ from `upper480.json`. Extend it constantly outside the interval when necessary. Let $p\ge0$ be the piecewise-linear function defined by the exact nodes and values in that file, extended by zero to the leftmost interval. Both endpoint values of $p$ are zero. The dual inequality to be proved is
 
-$$\sum_{j=0}^{k-1}w(a+jd)+p(d)\ge1/d.$$
+$$
+\sum_{j=0}^{k-1}w(a+jd)+p(d)\ge1/d.
+$$
 
 For $k\le K=21$, fix $d$. The smallest point sum occurs at one of the endpoints of the allowed interval for $a$, or where $a+jd$ crosses a knot $i/G$. Thus the candidate affine lines for $a$ are $0,d,1-kd,1-(k-1)d$, and $i/G-jd$ for each point index and knot. The ordering of these lines, their membership in the allowed domain, and the piece of $w$ used in each point sum are fixed between their intersection values of $d$. Every intersection is either a domain endpoint or of the form $z/(G b)$ for integer $z$ and $1\le b\le k+1$. The certificate includes all such cuts in each rank domain, and all rank-domain endpoints. On a consecutive pair of cuts every eligible candidate point sum is affine in $d$. Since $1/d$ is convex, a linear $p$ that dominates $1/d$ minus that sum at both endpoints dominates throughout the interval. Nonnegativity of $p$ is also verified at the nodes. This proves the claimed inequality on the entire polygon for each of the small ranks, not merely sampled interior points.
 
@@ -357,25 +442,35 @@ The verifier independently generates the cut list and enumerates every boundary 
 
 For $k\ge K+1$, $d\le1/K$. Write $I=\int_0^1 w$, $L=\max|w'|$ and $V=\operatorname{TV}(w')$ for the constantly extended weight. The union of the consecutive length-$d$ midpoint cells centered at the progression's points contains $[0,1]$ except possibly for endpoint strips of length at most $d/2$ each. The integral of the extended nonnegative $w$ over these cells is therefore at least $I-d(w(0)+Ld/2)$. The exact midpoint integration error on a cell of width $d$ for a continuous piecewise-linear function is bounded by $d^2/8$ times the variation of its derivative on that cell, as follows by integrating the hinge function $(x-t)_+$ at a derivative jump $t$. Summing gives
 
-$$d\sum_j w(a+jd)\ge I-d(w(0)+Ld/2)-d^2 V/8.$$
+$$
+d\sum_j w(a+jd)\ge I-d(w(0)+Ld/2)-d^2 V/8.
+$$
 
 The rational check at $d=1/K$ proves the right side is at least 1 for every smaller $d$. This proves the inequality for every remaining rank. Moreover $I>1$, so uniform background mass in the continuum formulation costs no more than its point contribution to the dual. Integrating over the feasible measure program gives the universal continuum bound
 
-$$C\le U:=I+\int_0^1 p(d)\,dd<1.08222081.$$
+$$
+C\le U:=I+\int_0^1 p(d)\,dd<1.08222081.
+$$
 
 #### 2. Turning the continuum dual into an all-length upper bound
 
 For a finite interval of length $n$, use normalized points $(x+\theta)/n$ for $x=0,\ldots,n-1$ and $0<\theta<1$. Every full congruence with modulus $m$ and at least two hits belongs to the corresponding closed domain above with $d=m/n$. Average the dual inequality over $\theta$, sum it over the selected classes, and use exact coverage, distinct moduli, and $p\ge0$. This gives
 
-$$h\le I+\frac1n\sum_{m=1}^{n-1}p(m/n).$$
+$$
+h\le I+\frac1n\sum_{m=1}^{n-1}p(m/n).
+$$
 
 If $J_i$ is the signed derivative jump of $p$ at its interior knot $d_i$, the exact trapezoid error of a hinge is $J_i\{nd_i\}(1-\{nd_i\})/(2n^2)$. Linearity gives
 
-$$h\le U+\frac{1}{2n^2}\sum_i J_i\{nd_i\}(1-\{nd_i\})\le U+\frac{\sum_i(J_i)_+}{8n^2}.$$
+$$
+h\le U+\frac{1}{2n^2}\sum_i J_i\{nd_i\}(1-\{nd_i\})\le U+\frac{\sum_i(J_i)_+}{8n^2}.
+$$
 
 The final expression is at most 1.0823 for $n\ge4070$, checked exactly. For every $1\le n<4070$, the verifier evaluates an outward rational upper bound on the signed sum, replacing each $J_i$ by its upward rounding at scale $10^6$ and rounding each contribution upwards as well. If the result is greater than 1.0823, an independent discrete dual certificate is used. There are exactly 755 such lengths. Each certificate consists of $n$ integer point weights $v_x$ in units of $10^{-9}$. The modulus penalty is reconstructed, rather than trusted from the numerical optimization:
 
-$$P_m=\max(0,n/m-\min_{0\le a<\min(m,n-m)}\sum_{x\equiv a\bmod m}v_x/10^9).$$
+$$
+P_m=\max(0,n/m-\min_{0\le a<\min(m,n-m)}\sum_{x\equiv a\bmod m}v_x/10^9).
+$$
 
 The sum $(\sum_xv_x/10^9+\sum_mP_m)/n$ is then a rigorous upper bound on every admissible cover at that length. All the sums, minima, and final comparisons use exact rational or integer arithmetic in `verify_upper_tight.py`. No feasible integer cover is needed to certify an upper bound. The code checks that the exception list exactly agrees with the recomputed list, so no length is missed.
 
@@ -396,7 +491,9 @@ The file `exact_maxprice960.json` contains 712 positive rational weights on segm
 
 Their exact cost can be expressed using logarithms. A rational lower bound is obtained by integrating the degree-five alternating geometric truncation of $1/(M+v)$ on $0\le v\le m-M$. For each orbit this gives
 
-$$z\sum_{j=0}^5\frac{(-1)^j(m-M)^j}{(j+1)M^{j+1}}$$
+$$
+z\sum_{j=0}^5\frac{(-1)^j(m-M)^j}{(j+1)M^{j+1}}
+$$
 
 which is a pointwise lower bound after integration since the remainder of an odd geometric truncation is nonnegative. `verify_lower.py` reconstructs and checks this exact rational sum. The cost exceeds 1.0815245285, strictly. The exact rational certificate was reconstructed from a floating-point column-generation solution, but no correctness assumption about that solution is used in verification. The optimization searched ranks 2 through 15; the final solution uses ranks 2 through 10.
 
@@ -406,7 +503,9 @@ V11 Theorem 1 states a one-sided upper bound for cost, not a corresponding lower
 
 After the V13 repair, let $y_R$ be the fractional weights of surviving congruence classes. Point degrees are exactly 1 on the surviving points, modulus capacities are at most 1, weights are $O(1/n)$, and all normalized moduli are at least $c>0$. Partition $[c,1]$ into a fixed finite set of bins of width at most $\tau$. Let $S_i=\sum_{R\in i}y_R$ be the fractional number of classes in bin $i$. Instead of the V11 slot count $\lceil S_i+\gamma n\rceil$, introduce
 
-$$b_i=\max(\lceil S_i\rceil,\lceil\sqrt n\rceil)$$
+$$
+b_i=\max(\lceil S_i\rceil,\lceil\sqrt n\rceil)
+$$
 
 slot vertices for bin $i$. As in V11, replicate each row with each of its bin slots and weight each replicated edge by $y_R/b_i$. Slots have weighted degree $S_i/b_i\le1$. All other degrees are unchanged. Weighted codegrees involving one slot are $O(n^{-1/2})$, and all the remaining codegrees are as in V11. Edge rank stays bounded.
 
@@ -414,7 +513,9 @@ Distinguish both the surviving points and the slots of bins with $S_i\ge n^{2/3}
 
 Within each bin the normalized reciprocal $1/d$ varies by at most $\tau/c^2$. The total class count and total fractional class count are at most $n/2$, so
 
-$$\left|\sum_{R\text{ matched}}\frac1{m_R}-\sum_R\frac{y_R}{m_R}\right|\le \frac{\tau}{c^2}+o(1).$$
+$$
+\left|\sum_{R\text{ matched}}\frac1{m_R}-\sum_R\frac{y_R}{m_R}\right|\le \frac{\tau}{c^2}+o(1).
+$$
 
 The V13 repair already bounds the sum of absolute heft changes; its deleted row weights also have negligible total cost when deletion parameters tend to zero and the support is bounded away from zero. The reservoir cost is small and the final absorption changes heft by a small amount in absolute value, since all its moduli are $\Omega(n)$. Keeping the original order of choices of smoothing, mixing, repair and reservoir parameters, and then choosing $\tau$ sufficiently small, makes the total absolute cost error arbitrarily small. For the finite-rank exact measure of Section 3 this is precisely what is needed to deduce the integer supremum lower bound.
 
@@ -473,11 +574,15 @@ The reduction to minimum modulus at least 4 in a minimum-length counterexample i
 
 For a specified $n,k$, let the candidate rows be
 
-$$\mathcal A_{n,k}=\left\{(a,m): 1\le m\le\left\lfloor\frac{n-1}{k-1}\right\rfloor,\ 0\le a<\min(m,n-(k-1)m)\right\}.$$
+$$
+\mathcal A_{n,k}=\left\{(a,m): 1\le m\le\left\lfloor\frac{n-1}{k-1}\right\rfloor,\ 0\le a<\min(m,n-(k-1)m)\right\}.
+$$
 
 Introduce binary variables $x_{a,m}$. Feasibility is
 
-$$\sum_{(a,m)\in\mathcal A_{n,k}:\,t\equiv a\pmod m}x_{a,m}=1\quad(0\le t<n),\qquad\sum_a x_{a,m}\le1\quad(\text{each }m),\qquad \sum_{a,m}x_{a,m}\ge2.$$
+$$
+\sum_{(a,m)\in\mathcal A_{n,k}:\,t\equiv a\pmod m}x_{a,m}=1\quad(0\le t<n),\qquad\sum_a x_{a,m}\le1\quad(\text{each }m),\qquad \sum_{a,m}x_{a,m}\ge2.
+$$
 
 For $k=2$ it also gives a finite exact optimization model for heft, with objective $\sum x_{a,m}/m$. For SAT/ILP one may remove modulus 1 and, for the minimal three-hit existence search only, remove moduli 2 and 3 by the reduction above. Positive witnesses must be independently checked by reconstructing the full residue classes, counting hits, enforcing distinct moduli and checking coverage. A timeout is UNKNOWN, not UNSAT. A finite UNSAT certificate does not answer the unbounded question.
 
@@ -515,7 +620,9 @@ Computational research note, 27 November 2026. Not independently peer reviewed.
 
 Let $H_n$ denote the minimum heft of an IRDCS on $[1,n]$ (and $+\infty$ when none exists). The previously verified lower bound is $H_n\geq 1232827/1250000=0.9862616$ for every $n$. We prove here that
 
-$$\limsup_{n\to\infty,\ n\text{ even}} H_n\le U=0.9862738091287383777925427820853821187892145136040375909\ldots.$$
+$$
+\limsup_{n\to\infty,\ n\text{ even}} H_n\le U=0.9862738091287383777925427820853821187892145136040375909\ldots.
+$$
 
 Here $U$ is the exact rational number in `exact480.json` (field `upper_taylor6`), not the displayed rounded decimal. In particular every sufficiently large even length admits a genuine IRDCS of heft strictly below $0.98627381$. The proof is an existence theorem: it does not supply an explicit integer length at which the new upper bound is attained. The best previously exhibited finite certificate at length 146 is therefore not a global minimizer. The global infimum is not yet determined; the remaining interval has width less than $0.000012210$.
 
@@ -525,16 +632,25 @@ The new ingredient is an asymptotic rounding theorem using a bounded-rank hyperg
 
 Use the interval $[0,1]$ in the continuous model and $\{0,\ldots,n-1\}$ for the discrete model (translate by one to recover the original convention). For an integer $k\ge2$ let
 
-$$D_k=\{(a,d):0<d<1,\ 0\le a<d,\ a+(k-1)d<1\le a+kd\}.$$
+$$
+D_k=\{(a,d):0<d<1,\ 0\le a<d,\ a+(k-1)d<1\le a+kd\}.
+$$
 
 Boundaries have zero planar measure. A nonnegative density $f_k(a,d)$ on $D_k$ represents progressions $a,a+d,\ldots,a+(k-1)d$. Define point coverage density and modulus density by
 
-$$q(t)=\sum_k\sum_{j=0}^{k-1}\int_0^1 f_k(t-jd,d)\,dd,$$
-$$p(d)=\sum_k\int_0^d f_k(a,d)\,da,$$
+$$
+q(t)=\sum_k\sum_{j=0}^{k-1}\int_0^1 f_k(t-jd,d)\,dd,
+$$
+
+$$
+p(d)=\sum_k\int_0^d f_k(a,d)\,da,
+$$
 
 where each density is extended by zero off its domain. The fractional heft is
 
-$$C(f)=\sum_k\int_{D_k}\frac{f_k(a,d)}d\,da\,dd=\int_0^1\frac{p(d)}d\,dd.$$
+$$
+C(f)=\sum_k\int_{D_k}\frac{f_k(a,d)}d\,da\,dd=\int_0^1\frac{p(d)}d\,dd.
+$$
 
 **Theorem 1 (asymptotic rounding).** Suppose $f_k$ are finite sums of nonnegative multiples of indicators of nondegenerate polygons contained in the closure of $D_k$, for finitely many $k$, and their supports have $d\ge a_0>0$. Suppose $q=1$ almost everywhere and $p\le1$ almost everywhere. Then for every $\delta>0$ and all sufficiently large even $n$ there is an IRDCS of heft at most $C(f)+\delta$. All its congruences may be chosen to have moduli at least $c n$ for a fixed $c>0$ (depending on $a_0$). Consequently the displayed limsup is at most $C(f)$.
 
@@ -546,11 +662,15 @@ Write $f=\sum_k f_k$. Choose its values on polygon edges to be zero for each ind
 
 For $m<n$ and $0\le a<m$, give the discrete class $R_{a,m}=\{a,a+m,\ldots\}\cap\{0,\ldots,n-1\}$ the weight
 
-$$y_{a,m}=\frac1n\int_0^1 f((a+u)/n,m/n)\,du.$$
+$$
+y_{a,m}=\frac1n\int_0^1 f((a+u)/n,m/n)\,du.
+$$
 
 If a point of the integrand belongs to $D_k$, the number of discrete hits is exactly $k$: $a+u+jm<n$ iff $a+jm<n$ for integer $a,j,m,n$ and $0<u<1$. Thus positive weights occur only on admissible classes with $m\ge a_0n$. In particular they have bounded size and weight $O(1/n)$. Summing over residues for a fixed $m$ gives $p(m/n)\le1$ exactly, by change of variable. For each integer $x$, the class containing $x$ for modulus $m$ has residue $a=x\bmod m$. Put $t=(x+u)/n$. Its integrand is $\sum_{k,j} f_k(t-jm/n,m/n)$, since $0\le a+u<m$. For almost every $u$, this is a finite piecewise-constant function of $m/n$ with uniformly bounded number of pieces and heights (there are boundedly many $j$). Its Riemann sum differs from its integral, $q(t)=1$, by $O(1/n)$ uniformly in $x$ and nonexceptional $u$. A line coinciding with a polygon edge or a projected vertex causes at most finitely many exceptional values of $t$, which do not affect the integral over $u$. Hence
 
-$$\sum_{R\ni x}y_R=1+O(1/n)\quad\text{uniformly in }x.$$
+$$
+\sum_{R\ni x}y_R=1+O(1/n)\quad\text{uniformly in }x.
+$$
 
 The fractional heft tends to $C(f)$: it is $n^{-1}\sum_{m=1}^{n-1}p(m/n)/(m/n)$, a Riemann sum of a bounded piecewise-continuous function.
 
@@ -558,27 +678,37 @@ The fractional heft tends to $C(f)$: it is $n^{-1}\sum_{m=1}^{n-1}p(m/n)/(m/n)$,
 
 Let $M_n=\{m:n/3<m<n/2\}$, $s_n=|M_n|\sim n/6$. For a residue class $R$ let $v_R$ be its point-incidence vector. For these moduli all classes have either two or three points. Define the real symmetric matrix
 
-$$G_n=\frac1{s_n}\sum_{m\in M_n}\sum_{a=0}^{m-1}v_{R_{a,m}}v_{R_{a,m}}^{\mathsf T}.$$
+$$
+G_n=\frac1{s_n}\sum_{m\in M_n}\sum_{a=0}^{m-1}v_{R_{a,m}}v_{R_{a,m}}^{\mathsf T}.
+$$
 
 It has diagonal entries 1, and for $x\ne y$ its entry is
 
-$$\frac1{s_n}\bigl({\bf1}_{|x-y|\in M_n}+{\bf1}_{|x-y|\text{ even},\ |x-y|/2\in M_n}\bigr).$$
+$$
+\frac1{s_n}\bigl({\bf1}_{|x-y|\in M_n}+{\bf1}_{|x-y|\text{ even},\ |x-y|/2\in M_n}\bigr).
+$$
 
 **Lemma 2.** There is an absolute $c_0>0$ with $G_n\succeq c_0 I$ for all sufficiently large even $n$. If $U$ is obtained by deleting at most $\rho n$ points and we forbid at most $\rho n$ moduli, write $G'_U$ for the same sum (with denominator $s_n$) over rows of the band not meeting any deleted point or forbidden modulus, restricted to $U$. For all sufficiently small fixed $\rho$, $G'_U$ is invertible and $\|(G'_U)^{-1}\|_{\infty\to\infty}=O(1)$ uniformly in $n,U$ and the forbidden moduli.
 
 *Proof of spectral gap.* The parity-dependent part of the matrix must be retained. Embed an even-$n$ vector $u$ as two step functions $u_r(t)$, $r\in\{0,1\}$, on cells $[2i/n,2(i+1)/n)$, with value $u_{2i+r}$. Use the Hilbert space of two copies of $L^2[0,1]$, with measure $dt/2$ on each copy. Thus the squared norm equals $n^{-1}\sum_x u_x^2$. The off-diagonal matrix defines an integral operator $K_n$ on this space whose kernel is $n(G_n)_{xy}$ for the corresponding cells $x\ne y$, and zero for $x=y$. It agrees with $G_n-I$ on the embedded subspace. By dominated convergence the kernels converge in $L^2$ to the bounded kernel
 
-$$K_{rt}(x,y)=6\bigl({\bf1}_{1/3<|x-y|<1/2}+{\bf1}_{r=t}{\bf1}_{2/3<|x-y|<1}\bigr).$$
+$$
+K_{rt}(x,y)=6\bigl({\bf1}_{1/3<|x-y|<1/2}+{\bf1}_{r=t}{\bf1}_{2/3<|x-y|<1}\bigr).
+$$
 
 Indeed $n/s_n\to6$, cell representatives differ from their coordinates by $O(1/n)$, and even differences correspond exactly to the same parity. Kernel convergence implies operator norm convergence by the Hilbert-Schmidt inequality. The limit $K$ is compact and self-adjoint. Put $G=I+K$. Direct expansion, changing variables for the pair of positions two steps apart, gives its quadratic form
 
-$$\langle f,Gf\rangle=\frac64\sum_{r,s=0}^1\int_{1/3}^{1/2}\int_0^d\left(\sum_{j\ge0:\ a+jd<1} f_{r+js\pmod2}(a+jd)\right)^2\,da\,dd.$$
+$$
+\langle f,Gf\rangle=\frac64\sum_{r,s=0}^1\int_{1/3}^{1/2}\int_0^d\left(\sum_{j\ge0:\ a+jd<1} f_{r+js\pmod2}(a+jd)\right)^2\,da\,dd.
+$$
 
 For completeness, the diagonal terms give $\frac12\sum_r\int f_r^2$; adjacent points have independent parities after summing over $r,s$; points two steps apart have the same parity and the change of variable $y=x+2d$ has Jacobian 2. These are precisely the diagonal and two parts of the kernel above. Thus $G$ is positive semidefinite.
 
 If its quadratic form vanishes, every pair/triple sum in the integral is zero almost everywhere, for each choice of parities. The two-point classes imply $f_r(x)+f_t(y)=0$ for both parities $r,t$ and almost all pairs with
 
-$$0<x<1/2,\qquad \max(x+1/3,2x,(1+x)/2)<y<x+1/2.$$
+$$
+0<x<1/2,\qquad \max(x+1/3,2x,(1+x)/2)<y<x+1/2.
+$$
 
 These inequalities exactly guarantee $1/3<y-x<1/2$, $x<y-x$, and $x+2(y-x)>1$. For each $x\in(0,1/2)$ the displayed open interval for $y$ is nonempty, and its endpoints depend continuously on $x$. Every sufficiently small neighborhood of $x$ shares a positive-length subinterval of admissible $y$. Fubini's theorem therefore implies that both $f_r$ are a.e. constant on that neighborhood with the same constant. Overlap of neighborhoods and connectedness of $(0,1/2)$ yield a common constant $A$ on the entire lower half. Each $y\in(1/2,1)$ has an open interval of admissible $x$ (take $x$ slightly above $y-1/2$), so $f_t=-A$ a.e. on the upper half for both parities. Now the three-point classes with $1/3<d<1/2$ and $0<a<1-2d$ give a sum equal to $A$ or $-A$ (first point lower, last upper, middle one or the other), hence $A=0$. Thus $G$ has zero kernel.
 
@@ -594,7 +724,9 @@ Mix the original weights with this auxiliary cover in proportions $1-\eta,\eta$ 
 
 We can delete $O(\rho n)$ arbitrary points and forbid $O(\rho n)$ arbitrary moduli, for sufficiently small $\rho$ depending on $f,\eta$, while retaining an exact fractional cover of the surviving points using only globally admissible rows disjoint from the deleted points and forbidden moduli. Indeed, discard all conflicting rows. At a surviving point, a forbidden modulus removes at most one incident row, and another point shares at most $K-1$ rows with it, where $K$ is a uniform bound on the number of hits per supported row (a pair at distance $\ell$ can belong to a row only when $\ell=jm$ for $1\le j<K$). Thus the deficit $b_x=1-\sum_{R\ni x}y_R$ is uniformly $O(\rho+1/n)$, including any initial small overcoverage. Solve $G'_Uv=b$, where $G'_U$ is as in Lemma 2. Add
 
-$$\Delta y_R=\frac1{s_n}\sum_{x\in R}v_x$$
+$$
+\Delta y_R=\frac1{s_n}\sum_{x\in R}v_x
+$$
 
 to the remaining rows of $M_n$. This changes the coverage vector by exactly $G'_Uv=b$. Lemma 2 implies $|\Delta y_R|=O((\rho+1/n)/n)$. Choose $\rho$ sufficiently small compared with $\eta$ and take $n$ sufficiently large. Positivity on the adjusted rows is preserved by their lower bound $c_1\eta/n$, and the modulus slack is preserved because each modulus has at most $n$ rows. The added fractional heft in absolute value is $O(\rho+1/n)$ (at most $n^2$ adjustments, each with reciprocal modulus $O(1/n)$). All surviving weights are still $O(1/n)$; every point degree equals 1, and all modulus degrees are at most 1.
 
@@ -606,11 +738,15 @@ Precover each $x\in C$ by a triple $\{x-d,x,x+d\}$ with modulus $d\in[.36,.37]n$
 
 For every high-side $y\in Y_+$, reserve four points
 
-$$A_y=\{y,c,c-d,c+d\},\qquad c\in[.38,.40]n,\quad d\in[.34,.36]n.$$
+$$
+A_y=\{y,c,c-d,c+d\},\qquad c\in[.38,.40]n,\quad d\in[.34,.36]n.
+$$
 
 There is a base partition of $A_y$ by two pairs
 
-$$\{c,y\}\quad(m=y-c),\qquad \{c-d,c+d\}\quad(m=2d).$$
+$$
+\{c,y\}\quad(m=y-c),\qquad \{c-d,c+d\}\quad(m=2d).
+$$
 
 There is an alternative partition of $A_y\setminus\{y\}$ by the triple $\{c-d,c,c+d\}$ (modulus $d$). For small $\epsilon$ these are full congruence classes on the original length-$n$ interval. In the first pair $y-c>n/2$, in the second $2d>n/2$; for the triple, $c-d\ge0$, $c+d<n$, $c-2d<0$ and $c+2d\ge n$. Reflect the same gadget for $y\in Y_-$. All three internal moduli of each gadget are distinct: they lie in disjoint bands. Choose the gadgets one by one so that their points are disjoint from one another and all central triples; avoid the entire preselected $Y_\pm$ in choosing other points, and reserve **all three** internal moduli, making them distinct from every earlier internal or central modulus and avoiding $F$. This can be done greedily: first choose $c$ (its vertex and $y-c$ each exclude at most one choice per forbidden item); then choose $d$ (each forbidden point excludes at most two choices, each forbidden modulus at most two). Each choice interval has a fixed positive length times $n$, and the total forbidden sets have size $O((\epsilon+\sigma)n)$. Take $\epsilon,\sigma$ small enough. This also proves that all points of all gadgets are distinct. Reserve all central-triple points, all gadget points and all internal/central moduli, and forbid also every modulus in $F$. The removed sets are of size $O((\epsilon+\sigma)n)$, so the repair lemma of Section 1.3 applies by taking these two constants sufficiently small. The base covers cost $O(\epsilon)$ because all their moduli are $\Omega(n)$.
 
@@ -624,7 +760,9 @@ Apply the theorem to a hypergraph with vertices consisting of surviving points $
 
 The slot vertices bound the number of classes in bin $i$ by $b_i$, so their total heft is at most
 
-$$\sum_i\frac{b_i}{n l_i}\le\sum_R\frac{y_R}{m_R}+O(\tau)+O(\gamma\cdot\#\text{bins})+O(\#\text{bins}/n).$$
+$$
+\sum_i\frac{b_i}{n l_i}\le\sum_R\frac{y_R}{m_R}+O(\tau)+O(\gamma\cdot\#\text{bins})+O(\#\text{bins}/n).
+$$
 
 Here $|1/l_i-1/(m_R/n)|\le\tau/c^2$, and $\sum_R y_R\le n/2$ since each row covers at least two points and point degrees equal 1. The constants may depend on $c$. The budget slots are not part of the resulting cover and may be discarded.
 
@@ -634,19 +772,25 @@ Insert the $o(n)$ leftovers with the gadgets from Section 1.4. This covers the f
 
 Let $B=480$. For each triangle $T$ in `exact480.json`, its vertices $(A_i,M_i)$ are integers in scaled coordinates and it has positive rational weight $z_T$. The triangle in $(a,d)$ space is $T/B$ and is assigned uniform mass $z_T/B$. If the absolute determinant of its two edge vectors is $D_T>0$, its density is $2Bz_T/D_T$. The verifier checks the inequalities
 
-$$0\le A_i\le M_i,\qquad A_i+(k-1)M_i\le B\le A_i+kM_i$$
+$$
+0\le A_i\le M_i,\qquad A_i+(k-1)M_i\le B\le A_i+kM_i
+$$
 
 at all three vertices. By convexity they hold throughout the triangle and all equalities that are domain boundaries can occur only on its edges, since it is nondegenerate. Moduli have strictly positive scaled coordinates less than $B$. Each interior point therefore represents an admissible progression with precisely $k\ge2$ hits, and moduli are bounded away from zero.
 
 The projection of a uniform triangle onto a line with projected vertex coordinates $s\le t\le u$ ($s<u$) in scaled units has density
 
-$$g(x)=\begin{cases}2(x-s)/((t-s)(u-s)),&s<x<t,\\2(u-x)/((u-t)(u-s)),&t<x<u,\\0,&\text{otherwise}.\end{cases}$$
+$$
+g(x)=\begin{cases}2(x-s)/((t-s)(u-s)),&s<x<t,\\2(u-x)/((u-t)(u-s)),&t<x<u,\\0,&\text{otherwise}.\end{cases}
+$$
 
 An empty interval is omitted, so repeated extreme coordinates cause no division by zero. This follows by slicing a triangle, or by comparing similar triangles and differentiating their areas. For the $j$-th point, project with vertex coordinates $A_i+jM_i$; for the modulus, use $M_i$. The density in normalized coordinates is $z_T g(Bx)$, because the total mass is $z_T/B$. Each projection is piecewise linear with knots at integers in scaled units, so its values on the left and right limits of every unit cell suffice to verify the point and modulus constraints everywhere almost surely. Adding the contributions with exact `Fraction` arithmetic, the verifier checks every point endpoint sum equals 1 and every modulus endpoint sum is between 0 and 1. All 1,177 triangle weights are positive. Thus this is a feasible continuous cover, not merely a set of feasible modulus profiles or a discretized sampling approximation.
 
 For each triangle, its modulus coordinates take the values $m,m+1$ only. The distribution of $v=M-m$ is $2(1-v)$ if exactly one vertex is at the upper value, and $2v$ if two are. For $0\le v\le1$ the degree-six geometric expansion
 
-$$\frac1{m+v}\le\sum_{j=0}^6\frac{(-1)^j v^j}{m^{j+1}}$$
+$$
+\frac1{m+v}\le\sum_{j=0}^6\frac{(-1)^j v^j}{m^{j+1}}
+$$
 
 is an exact pointwise upper bound (the remainder after an even degree is nonpositive). The degree-five truncation is a lower bound. The moments are $2/((j+1)(j+2))$ or $2/(j+2)$, respectively. Multiplying by $z_T$ and summing yields exact rational bounds for $C(f)$; the full numerator and denominator of the upper value are stored in the JSON file. The executed independent verification reports
 
@@ -706,7 +850,9 @@ The new upper bound is an existence statement valid at all sufficiently large ev
 
 For an incongruent restricted disjoint covering system (IRDCS), each residue class covers at least two elements of [1,n], the moduli are distinct, and the interval is partitioned. Let h be the sum of reciprocal moduli and h_inf its infimum over all lengths. We establish
 
-$$1232827/1250000=0.9862616\le h_{\inf}\le 5470932983039931551/5543907878794269600=0.9868369212927454\ldots.$$
+$$
+1232827/1250000=0.9862616\le h_{\inf}\le 5470932983039931551/5543907878794269600=0.9868369212927454\ldots.
+$$
 
 The lower bound also holds for nonnegative fractional covers of coverage at least one per point and modulus capacity at most one. The upper bound is the previous length-85 cover (see `verify_cover.py`). Exhaustive integer search rules out a strictly better cover at every length at most 88. This extends the previous certified range of lengths at most 86 (and the separately excluded length 88) by filling the gap at length 87. The global optimum is not determined.
 
@@ -714,12 +860,19 @@ The lower bound also holds for nonnegative fractional covers of coverage at leas
 
 Let w be even, supported on [-1,1], with linear interpolation on the nodes j/160 on [0,1]. Let p be supported on [0,1], with linear interpolation on nodes j/5120. Their nonnegative exact integer nodal arrays W and P with denominator D=10^7 are in `newcertificate.py` and embedded in `verify_standalone.py`. We retain the previous w, but refine the penalty mesh from 1280 to 5120 intervals. Put
 
-$$I=\tfrac12\int_{-1}^1w=1587772317/1600000000,\qquad B=\int_0^1p=312115161/51200000000,$$
-$$C=3977152223820889/3977152000000000.$$
+$$
+I=\tfrac12\int_{-1}^1w=1587772317/1600000000,\qquad B=\int_0^1p=312115161/51200000000,
+$$
+
+$$
+C=3977152223820889/3977152000000000.
+$$
 
 The exact inequality for a lattice of spacing 2d meeting (-1,1) at least twice is
 
-$$d\left(\sum_{t\in s+2d\mathbb Z}w(t)-p(d)\right)\le C.$$
+$$
+d\left(\sum_{t\in s+2d\mathbb Z}w(t)-p(d)\right)\le C.
+$$
 
 For k points in [-1,1], recenter s at their midpoint and reflect to make s nonnegative. Then 1/(k+1)<=d<=1/(k-1), and 0<=s<=min(1-(k-1)d,(k+1)d-1). The points are s+(2i-k+1)d, 0<=i<k. At fixed d, the maximum occurs at one of the boundary lines or a knot-crossing line in s. On each line, split the feasible d interval at all knot crossings. The objective is quadratic on each segment and its exact maximum is obtained from endpoints and any interior stationary point. The verifier performs this rational computation for k=2,3,4,5 with the refined penalty and for k=6,...,14 with penalty zero (a stronger inequality, since p>=0). For k>=15, the midpoint-rule bound gives d sum w <= I+T_w/(8*14^2)<C, with T_w=36814/3125, the total absolute variation of the slopes. To see the bound, the midpoint error of a hinge is at most H^2/8 for cell width H=2d; only downward slope jumps can make the midpoint sum larger than the integral. The total magnitude of these jumps is T_w/2, and the factor of 1/2 in I gives the claimed T_w d^2/8. All maxima are certified exactly.
 
@@ -727,7 +880,9 @@ For k points in [-1,1], recenter s at their midpoint and reflect to make s nonne
 
 Map x in [1,n] to -1+2(x-1+u)/n for 0<u<1. Each admissible congruence gives a lattice of spacing 2m/n. Applying the progression inequality, summing over the cover and integrating u yields
 
-$$h\ge \frac{I-n^{-1}\sum_{m=1}^{n-1}p(m/n)}{C}.$$
+$$
+h\ge \frac{I-n^{-1}\sum_{m=1}^{n-1}p(m/n)}{C}.
+$$
 
 The same argument works for fractional coverage and modulus capacity, using nonnegativity of w and p. For n=1 there is no admissible progression.
 
@@ -735,11 +890,15 @@ The same argument works for fractional coverage and modulus capacity, using nonn
 
 Set L=5120 and let A_j=P[j+1]-2P[j]+P[j-1] for 1<=j<L. For r=0,...,L-1 define the integer
 
-$$E_r=\sum_{j=1}^{L-1}A_j(rj\bmod L)(L-(rj\bmod L)).$$
+$$
+E_r=\sum_{j=1}^{L-1}A_j(rj\bmod L)(L-(rj\bmod L)).
+$$
 
 Then the trapezoidal sum has exact error
 
-$$\frac1n\sum_{m=1}^{n-1}p(m/n)-B=\frac{E_{n\bmod L}}{2DLn^2}.$$
+$$
+\frac1n\sum_{m=1}^{n-1}p(m/n)-B=\frac{E_{n\bmod L}}{2DLn^2}.
+$$
 
 Proof: express p as an affine function plus hinges at its interior knots. The trapezoid error of a unit hinge at b in a mesh cell [l,u] is (b-l)(u-b)/2; it vanishes on all other cells. The slope jump at j/L is LA_j/D and the product of the distances is (nj mod L)(L-(nj mod L))/(L^2 n^2). The affine part is exact and the endpoint values p(0)=p(1)=0 make the trapezoid sum the stated sum. Add these contributions. This proves the identity, including knots on mesh boundaries.
 
@@ -779,15 +938,23 @@ Research note, 27 November 2026. Not independently peer reviewed. This note uses
 
 Let $H_n$ be the minimum heft of an IRDCS on $\{0,\ldots,n-1\}$, or $+\infty$ when no such cover exists. For $k\ge2$ write
 
-$$P_k=\{(a,d):0\le a\le d,\ a+(k-1)d\le1\le a+kd\}.$$
+$$
+P_k=\{(a,d):0\le a\le d,\ a+(k-1)d\le1\le a+kd\}.
+$$
 
 Every $P_k$ is compact: $1/(k+1)\le d\le1/(k-1)$. Write $L_j(a,d)=a+jd$ and $D(a,d)=d$, and let $\lambda$ denote Lebesgue measure on $[0,1]$. Consider the following linear program in nonnegative finite Borel measures $\mu_k$ on $P_k$ and a scalar $c\ge0$:
 
-$$\begin{aligned}
- \mathcal C=\min\quad &c+\sum_{k\ge2}\int_{P_k}d^{-1}\,d\mu_k\\
- \text{subject to}\quad &c\lambda+\sum_{k\ge2}\sum_{j=0}^{k-1}(L_j)_*\mu_k=\lambda,\\
- &\sum_{k\ge2}D_*\mu_k\le\lambda.
-\end{aligned}$$
+$$
+\mathcal C=\min\quad c+\sum_{k\ge2}\int_{P_k}d^{-1}\,d\mu_k
+$$
+
+$$
+\text{subject to}\quad c\lambda+\sum_{k\ge2}\sum_{j=0}^{k-1}(L_j)_*\mu_k=\lambda,
+$$
+
+$$
+\sum_{k\ge2}D_*\mu_k\le\lambda.
+$$
 
 The notation $L_*\mu$ is the pushforward measure; equality and domination here mean equality and domination on every Borel set. The mass $c$ represents the uniform contribution of congruences whose normalized modulus tends to zero.
 
@@ -797,7 +964,9 @@ This is an exact characterization, not an explicit evaluation of $\mathcal C$. I
 
 The new exact segment certificate gives
 
-$$0.98626664\le\inf_n H_n\le\mathcal C\le U=0.986269593343820065830854074787258164536746501019488724704633\ldots.$$
+$$
+0.98626664\le\inf_n H_n\le\mathcal C\le U=0.986269593343820065830854074787258164536746501019488724704633\ldots.
+$$
 
 Here $U$ is the exact rational `upper` field of `exact_price1920.json`; the decimal is rounded. In particular $\mathcal C<0.986269593343821$. The gap between the inherited universal lower bound and this new upper bound is less than $0.000002953343821$. The preceding V12 certificate is supplied as `prior_v12.zip` for reproducibility.
 
@@ -815,7 +984,9 @@ Next convolve the pushed-forward measures in the plane with a nonnegative smooth
 
 Discretize the resulting smooth densities by the V11 formula
 
-$$y_{a,m}=n^{-1}\int_0^1 f((a+u)/n,m/n)\,du.$$
+$$
+y_{a,m}=n^{-1}\int_0^1 f((a+u)/n,m/n)\,du.
+$$
 
 Only full congruence classes with at least two hits are used; their ranks are bounded by a fixed $K$, and their weights are $O(1/n)$. The point degrees converge uniformly to the cell averages of $q_s$, by uniform continuity and the Riemann sum argument of V11. The modulus degrees are exactly $p_s(m/n)$; cost converges to the smoothed cost. In particular the average absolute excess of the point and modulus degrees above one is arbitrarily small, and the total average point deficit before any deletion is at most $\delta$ plus an arbitrarily small error.
 
@@ -827,14 +998,18 @@ Mix these weights with the V11 uniform auxiliary fractional cover (all residues 
 
 Put $b_x=1-\sum_{R\ni x}y_R$ on $U$. Then $0\le b_x\le1$. If $\bar b=n^{-1}\sum_{x\in U}b_x$, the preceding estimates give
 
-$$\bar b\le \delta+O(\alpha)+o_s(1)+O_K(\rho)+o_n(1),$$
+$$
+\bar b\le \delta+O(\alpha)+o_s(1)+O_K(\rho)+o_n(1),
+$$
 
 where $\rho n$ bounds the number of reservoir deletions and the small bad sets (one may absorb their contribution into the $o_s(1)$ term). The constants in the following spectral repair are absolute, independent of $K$ and of the smoothing density. The reservoir parameters may be chosen sufficiently small for fixed $K$ to make $O_K(\rho)$ as small as desired. The bad sets may be made still smaller afterwards.
 
 Solve $G'_Uv=b$ in the surviving band, as in V11. By the uniform spectral gap, $\|v\|_2\le C\|b\|_2\le C\sqrt{n\bar b}$. The diagonal entries of $G'_U$ are bounded below by $1/2$, and the off-diagonal entries are $O(1/n)$. Hence coordinatewise
 
-$$v_x=(b_x-\sum_{z\ne x}(G'_U)_{xz}v_z)/(G'_U)_{xx},\qquad
- v_x^-\le C'\sqrt{\bar b},\qquad |v_x|\le C'(1+\sqrt{\bar b}).$$
+$$
+v_x=(b_x-\sum_{z\ne x}(G'_U)_{xz}v_z)/(G'_U)_{xx},\qquad
+ v_x^-\le C'\sqrt{\bar b},\qquad |v_x|\le C'(1+\sqrt{\bar b}).
+$$
 
 Here $v^-:=\max(0,-v)$ and the off-diagonal sum is bounded by $O(\|v\|_2/\sqrt n)$. The crucial fact is that a large positive localized deficit does not cause a large negative correction elsewhere. Add the row corrections $\Delta y_R=s_n^{-1}\sum_{x\in R}v_x$ in the surviving band. Exact point coverage on $U$ follows by multiplication with $G'_U$. Every negative correction is at most $O(\sqrt{\bar b}/n)$ in absolute value; positivity is preserved when $\sqrt{\bar b}$ is sufficiently small relative to $\eta$. For a fixed modulus, its surviving classes are disjoint, so the sum of absolute corrections is at most $\|v\|_1/s_n=O(\sqrt{\bar b})$. Thus modulus capacity is preserved by the auxiliary slack. The sum of absolute heft changes is $O(\sqrt{\bar b})$, since the correction band has moduli $\Omega(n)$. All row weights remain $O(1/n)$.
 
@@ -852,11 +1027,15 @@ For fixed $k$, $1/d$ is continuous and bounded on $P_k$, so the contribution to 
 
 It remains to show that the missing point marginal is exactly $c\lambda$, rather than an arbitrary measure. For any continuous test function $\phi$ on $[0,1]$, every full progression of normalized spacing $d$ satisfies
 
-$$\left|d\sum_{j=0}^{k-1}\phi(a+jd)-\int_0^1\phi(t)dt\right|\le \omega_\phi(d)+2d\|\phi\|_\infty+ d\,\omega_\phi(d),$$
+$$
+\left|d\sum_{j=0}^{k-1}\phi(a+jd)-\int_0^1\phi(t)dt\right|\le \omega_\phi(d)+2d\|\phi\|_\infty+ d\,\omega_\phi(d),
+$$
 
 where $\omega_\phi$ is a modulus of continuity. Indeed the consecutive intervals of width $d$ anchored at its points approximate the unit interval up to boundary pieces of total length at most $2d$; the integrand error in each cell is at most $\omega_\phi(d)$. Extending $\phi$ constantly outside the interval if necessary gives the displayed bound. For rank $k>K$, $d\le1/K$. Multiply the estimate by the class heft $1/m$; the left Riemann sum is then exactly its point contribution divided by $n$. Summing over ranks greater than $K$ bounds the total discrepancy by $H_n$ times a quantity tending to zero as $K\to\infty$. For fixed $K$ pass to the subsequence limit, then let $K\to\infty$. This proves
 
-$$\sum_{k\ge2}\sum_j(L_j)_*\mu_k+c\lambda=\lambda.$$
+$$
+\sum_{k\ge2}\sum_j(L_j)_*\mu_k+c\lambda=\lambda.
+$$
 
 Consequently $(c,\mu_k)$ is feasible for the measure program with cost exactly $H$. In particular the program's infimum is at most $H$.
 
@@ -864,7 +1043,9 @@ Consequently $(c,\mu_k)$ is feasible for the measure program with cost exactly $
 
 Take any feasible $(c,\mu_k)$ of finite cost $C$. Truncate to $k\le K$. The omitted point mass tends to zero as $K\to\infty$, since the total point measure has mass at most one. The omitted modulus mass and cost are nonnegative. Replace the uniform background $c\lambda$ with the following ordinary density of progressions on a band $0<u<v<\min(1/2,1/(K+1))$, chosen with $\log(v/u)>1$:
 
-$$f(a,d)=\frac{c}{d\log(v/u)}\,{\bf1}_{u<d<v,\ 0<a<d}.$$
+$$
+f(a,d)=\frac{c}{d\log(v/u)}\,{\bf1}_{u<d<v,\ 0<a<d}.
+$$
 
 Assign each $(a,d)$ to its full rank. Only finitely many ranks occur because $u>0$, all are at least two, and they may be represented as measures on their closed polygons. For fixed $d$ every point belongs to exactly one residue in $[0,d)$ almost everywhere, so this band supplies point density exactly $c$ and modulus density $c/\log(v/u)\le1$. The latter inequality follows from $c\le1$. The modulus band is disjoint from all retained rank-$\le K$ supports. Its cost is exactly $c$. Thus the truncated-plus-background measures have point and modulus marginals dominated by $\lambda$, total point deficit tending to zero, and cost at most $C$.
 
@@ -874,7 +1055,9 @@ For any $\xi>0$ first choose $K$ so the deficit is below the absolute threshold 
 
 A uniform measure of mass $z/B$ on the segment from $(A,M)/B$ to $(a,m)/B$ projects, under $L_j$, to uniform density $z/|a+jm-A-jM|$ on the interval between the two scaled projected endpoints. It projects under $D$ to uniform density $z/(m-M)$ on $[M/B,m/B]$. This requires nonzero projection slopes, which the certificate checks. For each orbit under reflection $a\mapsto1-a-(k-1)d$, the file stores total orbit weight $z$ and splits it equally between the segment and its reflection. A segment's interior may lie on a polygon boundary in the general theorem, although our candidate generator restricts to strictly interior segments except endpoints. The verifier checks exact coverage and modulus capacity on every unit grid cell; all projection densities are constant there. Its upper cost bound for $h=m-M$ is
 
-$$z\int_0^1\frac{dt}{M+ht}\le z\sum_{j=0}^6\frac{(-1)^j h^j}{(j+1)M^{j+1}},$$
+$$
+z\int_0^1\frac{dt}{M+ht}\le z\sum_{j=0}^6\frac{(-1)^j h^j}{(j+1)M^{j+1}},
+$$
 
 by the exact alternating geometric expansion with even truncation. For triangles, the corresponding V11 formula is used. Thus the rational certificate is rigorous without any dependence on the floating LP solver. The strengthened rounding theorem supplies its integer interpretation.
 
@@ -912,11 +1095,15 @@ Research note, 27 November 2026. Not independently peer reviewed. This note uses
 
 Let $H_n$ be the minimum heft of an IRDCS of length $n$, with $H_n=+\infty$ when no such system exists; let $H_* = \inf_n H_n$. The exact checks in this package prove
 
-$$0.98626852\le H_*\le H_\infty\le 0.986269482054227,$$
+$$
+0.98626852\le H_*\le H_\infty\le 0.986269482054227,
+$$
 
 where $H_\infty=\lim_{n\to\infty}H_n$ by V13. The upper endpoint is rounded upwards. The exact rational repaired upper certificate has decimal expansion
 
-$$0.986269482054226325742217825473828812881030062\ldots.$$
+$$
+0.986269482054226325742217825473828812881030062\ldots.
+$$
 
 The global gap is less than $9.621\times10^{-7}$. The asymptotic dual certificate alone gives a lower bound $0.9862685299095288\ldots$ for $H_\infty$. The universal lower bound is the rational number $24656713/25000000$.
 
@@ -926,43 +1113,61 @@ The new theoretical results are (i) strong duality for the infinite-dimensional 
 
 Use the V13 notation. Let $\lambda$ be Lebesgue measure on $[0,1]$, and
 
-$$P_k=\{(a,d):0\le a\le d,\ a+(k-1)d\le1\le a+kd\},\qquad k\ge2.$$
+$$
+P_k=\{(a,d):0\le a\le d,\ a+(k-1)d\le1\le a+kd\},\qquad k\ge2.
+$$
 
 Write $L_j(a,d)=a+jd$ and $D(a,d)=d$. The primal program is
 
-$$\mathcal C=\min\left(c+\sum_{k\ge2}\int d^{-1}\,d\mu_k\right)$$
+$$
+\mathcal C=\min\left(c+\sum_{k\ge2}\int d^{-1}\,d\mu_k\right)
+$$
 
 subject to nonnegative finite Borel measures $\mu_k$ on $P_k$, $c\ge0$, and
 
-$$c\lambda+\sum_{k\ge2}\sum_{j=0}^{k-1}(L_j)_*\mu_k=\lambda,\qquad \sum_{k\ge2}D_*\mu_k\le\lambda.$$
+$$
+c\lambda+\sum_{k\ge2}\sum_{j=0}^{k-1}(L_j)_*\mu_k=\lambda,\qquad \sum_{k\ge2}D_*\mu_k\le\lambda.
+$$
 
 All sums of measures are in the usual sense of nonnegative measures. V13 proves $\mathcal C=H_\infty$ and attainment of the primal minimum.
 
 **Theorem 1 (strong duality).** The value $\mathcal C$ equals the supremum of
 
-$$V(w,p)=\int_0^1 w(t)\,dt-\int_0^1 p(d)\,dd$$
+$$
+V(w,p)=\int_0^1 w(t)\,dt-\int_0^1 p(d)\,dd
+$$
 
 over continuous real functions $w,p$ on $[0,1]$ satisfying
 
-$$p\ge0,\qquad \int_0^1 w\le1,\qquad \sum_{j=0}^{k-1}w(a+jd)-p(d)\le1/d\quad ((a,d)\in P_k,\ k\ge2).\tag{1}$$
+**Equation (1).**
+
+$$
+p\ge0,\qquad \int_0^1 w\le1,\qquad \sum_{j=0}^{k-1}w(a+jd)-p(d)\le1/d\quad ((a,d)\in P_k,\ k\ge2).
+$$
 
 The supremum is unchanged if $w,p$ are required to be rational piecewise-linear functions. We do not assert dual attainment.
 
 *Proof.* Weak duality follows by integrating (1), adding $c\int w\le c$, using the point equality and modulus domination. To establish the reverse inequality, consider the space $\mathcal M([0,1])\times\mathcal M([0,1])\times\mathbb R$ with weak-star topologies on the spaces of finite signed Borel measures. Define the convex cone $\mathcal K$ of triples $(q,r,t)$ for which there are $c\ge0$, $\mu_k\ge0$ as above with finite cost, and
 
-$$q=c\lambda+\sum_{k,j}(L_j)_*\mu_k,\quad r\ge\sum_k D_*\mu_k,\quad t\ge c+\sum_k\int d^{-1}\,d\mu_k.$$
+$$
+q=c\lambda+\sum_{k,j}(L_j)_*\mu_k,\quad r\ge\sum_k D_*\mu_k,\quad t\ge c+\sum_k\int d^{-1}\,d\mu_k.
+$$
 
 In particular $q,r$ are nonnegative. We show that the cone is closed. Suppose $(q_i,r_i,t_i)$ converges to $(q,r,t)$. On a bounded neighborhood of such a limit, positivity and convergence against the constant function $1$ bound the masses of $q_i,r_i$ and the costs. Weak-star convergence on bounded measure sets over a compact metric space is metrizable, so sequential closure suffices on these neighborhoods (equivalently apply the following argument to a sequence from the bounded set approximating a point of its closure). For each $k$, $P_k$ is compact and its $d$ is bounded below; extract a diagonal subsequence along which $\mu_{i,k}\rightharpoonup\mu_k$ for every $k$, and along which the costs $s_i=c_i+\sum_k\int d^{-1}d\mu_{i,k}$ converge to $s\le t$. For each fixed finite set of ranks the costs and marginals converge. Write $c=s-\sum_k\int d^{-1}d\mu_k\ge0$. Every finite-rank modulus sum is dominated by $r$; passage to the increasing limit proves the desired modulus inequality.
 
 The point marginal follows from an elementary Riemann-sum bound. For continuous $\phi$, let $\omega_\phi$ be its modulus of continuity (extend it constantly off $[0,1]$). For $(a,d)\in P_k$,
 
-$$\left|d\sum_{j=0}^{k-1}\phi(a+jd)-\int_0^1\phi\right|\le 2\omega_\phi(d)+2d\|\phi\|_\infty.$$
+$$
+\left|d\sum_{j=0}^{k-1}\phi(a+jd)-\int_0^1\phi\right|\le 2\omega_\phi(d)+2d\|\phi\|_\infty.
+$$
 
 Indeed $[a,a+kd]$ approximates $[0,1]$ up to boundary pieces of total length at most $2d$; the integrals over its successive cells differ from the left-endpoint rule by at most $kd\,\omega_\phi(d)\le2\omega_\phi(d)$. For ranks greater than $K$, $d\le1/K$; multiply the estimate by the cost density $1/d$, integrate over $\mu_{i,k}$ and sum. Its total error is bounded by the uniform cost bound times a quantity tending to zero with $K$. Pass to the subsequence limit for ranks at most $K$, then let $K\to\infty$. This proves $q=c\lambda+\sum_{k,j}(L_j)_*\mu_k$ and hence closedness. More explicitly, to reduce a general weak-star closure question to sequences, any candidate limit with finite masses and finite $t$ has a neighborhood on which the positive masses and $t$ of cone elements are bounded; that subset lies in a metrizable bounded ball. A converging sequence from it suffices.
 
 For $\beta<\mathcal C$, $(\lambda,\lambda,\beta)$ is outside $\mathcal K$. The geometric Hahn–Banach separation theorem for a closed convex cone and an exterior point yields a continuous linear functional nonnegative on $\mathcal K$ and strictly negative on this point. It has the form
 
-$$L(q,r,t)=\alpha t-\int w\,dq+\int p\,dr$$
+$$
+L(q,r,t)=\alpha t-\int w\,dq+\int p\,dr
+$$
 
 with $w,p$ continuous. The cost and modulus slack directions give $\alpha\ge0$ and $p\ge0$. If $\alpha=0$, the cone point $(\lambda,\lambda,1)$ (take $c=1$, all $\mu_k=0$) would have the same negative value as the exterior point. Thus $\alpha>0$, and rescale to $\alpha=1$. Testing a unit mass at any progression parameter in $P_k$ gives the last inequality in (1); testing the uniform-background generator gives $\int w\le1$. Finally $L(\lambda,\lambda,\beta)<0$ gives $V(w,p)>\beta$. This proves strong duality.
 
@@ -974,13 +1179,19 @@ For the rational restriction, scale an arbitrary feasible pair by $1-\epsilon$, 
 
 *Proof.* Enumerate all rational piecewise-linear pairs as in Theorem 1 having strict integral bound $I=\int w<1$. Each pair can be verified over all ranks in finite time. In fact for a Lipschitz $w$ with constant $A$ and $M=\|w\|_\infty$, the cell argument above, using the left-endpoint error $A d^2/2$ per cell, gives
 
-$$d\sum_jw(a+jd)\le I+(A+2M)d.$$
+$$
+d\sum_jw(a+jd)\le I+(A+2M)d.
+$$
 
 Thus sufficiently large ranks automatically satisfy (1). For each remaining finite rank partition the rational progression polygon by the knot lines of the point weight and penalty. On each cell $\sum w-p$ is affine in $a,d$. For a fixed $d$ its maximum occurs on an endpoint in $a$; along the resulting affine edges, $d(\sum w-p)$ is quadratic in $d$. Test endpoints and an interior stationary point if present. All operations are rational. This verifies (1) exactly, including boundary values. The background integral bound and nonnegative penalty are also rational tests.
 
 For any such verified pair, integration over the offset $u\in(0,1)$ in $t_x=(x-1+u)/n$ gives for every IRDCS of length $n$
 
-$$h\ge I-\frac1n\sum_{m=1}^{n-1}p(m/n)\ge V(w,p)-\frac{A_p}{2n},\tag{2}$$
+**Equation (2).**
+
+$$
+h\ge I-\frac1n\sum_{m=1}^{n-1}p(m/n)\ge V(w,p)-\frac{A_p}{2n},
+$$
 
 where $A_p$ is a Lipschitz constant of $p$. The first step uses exact point partition and distinct moduli; signed point weights are permitted. The second follows from the right-endpoint Riemann error bound, and nonnegativity of the omitted $p(1)$. For a rational $\beta<V(w,p)$, choose an explicit integer cutoff so that the last bound is at least $\beta$ above the cutoff. Exhaustively enumerate covers for each smaller length and verify their rational hefts are at least $\beta$. This is a finite test for a global lower bound. If $\beta<H_*$, then $\beta<\mathcal C$ by V13; Theorem 1 provides a rational certificate with $V>\beta$, and all the finite tests succeed. Thus every rational strictly below $H_*$ is eventually certified by dovetailing these procedures. Independently enumerate finite IRDCS and record the rational hefts as upper bounds. By the definition of infimum every rational strictly above $H_*$ is eventually exceeded downwards by an upper bound. Dovetail both enumerations until a pair has width less than $\eta$. $\square$
 
@@ -990,7 +1201,9 @@ This is not a practical complexity bound, an explicit closed form, or a decision
 
 **Theorem 3.** Suppose a nonnegative finite measure on the admissible progression polygons, supported on finitely many ranks and away from zero modulus, has point and modulus marginal densities $q,p$ and cost $C$. Suppose
 
-$$\|q-1\|_\infty\le\delta,\qquad p\le1+\delta,\qquad 0\le\delta<1/64000.$$
+$$
+\|q-1\|_\infty\le\delta,\qquad p\le1+\delta,\qquad 0\le\delta<1/64000.
+$$
 
 Then there is a feasible measure for the V13 program with cost at most $C+67000\delta$. In particular the V13 rounding theorem gives the same upper bound on $H_\infty$. For $\delta=0$ nothing needs repairing.
 
@@ -998,25 +1211,35 @@ Then there is a feasible measure for the V13 program with cost at most $C+67000\
 
 In the band $1/3<d<1/2$ every full progression has two or three points. Define the operator on real $L^2[0,1]$
 
-$$Gf(x)=6\int_{1/3}^{1/2}\sum_{j\in\mathbb Z:\ 0\le x+jd\le1}f(x+jd)\,dd.$$
+$$
+Gf(x)=6\int_{1/3}^{1/2}\sum_{j\in\mathbb Z:\ 0\le x+jd\le1}f(x+jd)\,dd.
+$$
 
 A change of variable gives $G=I+K$, with symmetric kernel
 
-$$K(x,y)=6\mathbf1_{1/3<|x-y|<1/2}+3\mathbf1_{2/3<|x-y|<1}.$$
+$$
+K(x,y)=6\mathbf1_{1/3<|x-y|<1/2}+3\mathbf1_{2/3<|x-y|<1}.
+$$
 
 We establish $G\succeq 1/1000\,I$ by a finite exact calculation plus a norm estimate. Let $P$ be the orthogonal projection onto functions constant on each of $B=480$ equal cells. In the normalized cell-indicator basis, the compression $PGP$ is the matrix $A=I+M/(2B)$, where for $r=|i-j|$,
 
-$$M_{ij}=12\mathbf1_{B/3<r<B/2}+6\mathbf1_{2B/3<r<B}+6\mathbf1_{r\in\{B/3,B/2\}}+3\mathbf1_{r=2B/3}.$$
+$$
+M_{ij}=12\mathbf1_{B/3<r<B/2}+6\mathbf1_{2B/3<r<B}+6\mathbf1_{r\in\{B/3,B/2\}}+3\mathbf1_{r=2B/3}.
+$$
 
 The factors of one half at threshold cells follow by measuring the two triangles on either side of the distance threshold. In particular these entries are exact, not midpoint approximations. The supplied integer lower-triangular matrix $C_0$ defines a rational factor $L=C_0/10^7$. The independent standard-library verifier computes every entry of $A-I/400-LL^{\mathsf T}$ and the largest absolute row sum exactly; the latter equals
 
-$$804066647/50000000000000<1/10000.$$
+$$
+804066647/50000000000000<1/10000.
+$$
 
 For symmetric matrices the operator norm is at most the maximum absolute row sum. Consequently $A\succeq (1/400-1/10000)I=(3/1250)I$.
 
 For fixed $x$, the kernel as a function of $y$ has total jumps at most $30$ (four jumps of size six and two of size three; thresholds at distance one have no interior effect). Subtracting its cell average in $y$ has integrated absolute error at most $15/B$, because a single step in a cell contributes at most half its jump times the cell length. For fixed $y$, integrating the same difference in $x$ is bounded by the average over $z$ in the cell of $y$ of $30|y-z|$, again at most $15/B$. The latter translation estimate follows by moving each threshold by at most $|y-z|$. Schur's test therefore gives $\|K(I-P)\|_{2\to2}\le e=15/B=1/32$. For $u=Pf,v=(I-P)f$,
 
-$$\langle f,Gf\rangle\ge a\|u\|_2^2+(1-e)\|v\|_2^2-2e\|u\|_2\|v\|_2,\quad a=3/1250.$$
+$$
+\langle f,Gf\rangle\ge a\|u\|_2^2+(1-e)\|v\|_2^2-2e\|u\|_2\|v\|_2,\quad a=3/1250.
+$$
 
 Both diagonal entries of the matrix after subtracting $g=1/1000$ are positive, and $(a-g)(1-e-g)>e^2$, checked exactly by the verifier. Hence $G\succeq gI$. As a bounded self-adjoint operator it is invertible: the lower bound implies closed range, and its orthogonal complement equals the zero kernel. The inverse norm is at most $1000$.
 
@@ -1024,23 +1247,33 @@ Both diagonal entries of the matrix after subtracting $g=1/1000$ are positive, a
 
 Let $f_0(a,d)=b(d)$ on all residues $0<a<d$ for $d\in[1/10,1/2]$, where
 
-$$b(d)=\begin{cases}4&1/10<d<1/5,\\5/2&1/5<d<3/10,\\7/4&3/10<d<1/2.\end{cases}$$
+$$
+b(d)=\begin{cases}4&1/10<d<1/5,\\5/2&1/5<d<3/10,\\7/4&3/10<d<1/2.\end{cases}
+$$
 
 All these progressions have at least two points; the point marginal is identically $\int b=1$, the modulus marginal $db(d)$ is at most $7/8$, and the cost is $1$. Set $\eta=64000\delta<1$ and mix the input measure with this auxiliary density in proportions $1-\eta,\eta$. The residual point deficit $r=1-[(1-\eta)q+\eta]$ satisfies $\|r\|_\infty\le\delta$. Solve $Gv=r$; then $\|v\|_2\le1000\delta$. Since $G=I+K$ and $|K(x,y)|\le6$ almost everywhere, a representative satisfies
 
-$$\|v\|_\infty\le\delta+6\|v\|_1\le6001\delta.$$
+$$
+\|v\|_\infty\le\delta+6\|v\|_1\le6001\delta.
+$$
 
 On the band $1/3<d<1/2$, add the signed planar density
 
-$$\Delta f(a,d)=6\sum_{j:\ 0\le a+jd\le1}v(a+jd),\qquad 0<a<d,$$
+$$
+\Delta f(a,d)=6\sum_{j:\ 0\le a+jd\le1}v(a+jd),\qquad 0<a<d,
+$$
 
 with $j$ nonnegative in this representation. Its point marginal is exactly $Gv=r$. The absolute magnitude is at most $18\cdot6001\delta=108018\delta$, because each progression has at most three points. The auxiliary density on this band is $7\eta/4=112000\delta$; hence the total measure stays nonnegative, even when the input measure is singular. For any fixed $d$ in the band, the residue decomposition partitions the interval almost everywhere, so
 
-$$\int_0^d|\Delta f(a,d)|\,da\le6\int_0^1|v(x)|dx\le6000\delta.$$
+$$
+\int_0^d|\Delta f(a,d)|\,da\le6\int_0^1|v(x)|dx\le6000\delta.
+$$
 
 The mixed modulus marginal is at most $1+\delta-\eta/8=1-7999\delta$. The added modulus density cannot violate the capacity, and outside the band there is no correction. The cost increase due to mixing is at most $\eta$, since $C\ge0$, and the absolute cost of the signed correction is at most
 
-$$6000\delta\int_{1/3}^{1/2}d^{-1}dd\le3000\delta,$$
+$$
+6000\delta\int_{1/3}^{1/2}d^{-1}dd\le3000\delta,
+$$
 
 using $d^{-1}\le3$ on an interval of length $1/6$. The repaired measure has point marginal one, modulus marginal at most one, and cost at most $C+67000\delta$. This proves Theorem 3. $\square$
 
@@ -1050,7 +1283,9 @@ The new certificate is valid for measures with segment support: the added densit
 
 The file `repaired3840.json` contains 3105 positive segment-orbit weights represented by short terminating decimals, interpreted as exact rationals. A segment $(k,A,M,a,m)$ on the scaled grid $B=3840$ has mass $z/B$, split equally between itself and its reflection. The point projection density for each projected interval of integer length $l$ is $z/(2l)$; the modulus density is $z/(m-M)$ on its modulus interval. The domain, coverage, capacity, and cost checks are independent of floating-point optimization. The verifier computes every projected-cell density with exact `Fraction` arithmetic and uses the geometric-series upper bound
 
-$$z\int_0^1\frac{dt}{M+(m-M)t}\le z\sum_{j=0}^6\frac{(-1)^j(m-M)^j}{(j+1)M^{j+1}}.$$
+$$
+z\int_0^1\frac{dt}{M+(m-M)t}\le z\sum_{j=0}^6\frac{(-1)^j(m-M)^j}{(j+1)M^{j+1}}.
+$$
 
 The cost residual $\delta$ is the maximum of the point absolute error and the positive modulus excess, calculated exactly. The executed verification gave
 
@@ -1302,7 +1537,9 @@ V19 research note, 27 November 2026. Computer-assisted proof; not independently 
 
 Let $H_n$ be the minimum heft on $[1,n]$ (infinity if no IRDCS exists) and $H_{\inf}=\inf_n H_n$. Define the algebraic endpoint vector $X=(a,b,c,d,e,f,g,h,u,v)$ and the six multipliers by the stationary system of V17 (`prior_v18.zip`, `prior_candidate.md`), reproduced below. Let
 
-$$H_* = \log\frac{bdfh}{aceg}.$$
+$$
+H_* = \log\frac{bdfh}{aceg}.
+$$
 
 We establish:
 
@@ -1311,7 +1548,9 @@ We establish:
 3. For every $n\ge4001$, $H_n>H_*-2/(5n^2)$. Every finite cover of heft below $H_*$ at such a length has exactly four contiguous integer modulus bands, ranks 2 through 5, and zero positional defect.
 4. Exact finite exclusion proves $H_n>H_*$ for all $1\le n\le100,000,000$. Consequently
 
-$$H_* - 4\cdot10^{-17}< H_{\inf}\le H_*.$$
+$$
+H_* - 4\cdot10^{-17}< H_{\inf}\le H_*.
+$$
 
 The asymptotic constant is transcendental (the logarithm of a positive algebraic number different from 1), so no finite cover has heft equal to $H_*$. If $H_{\inf}<H_*$, convergence implies that the infimum is attained at a finite length exceeding 100,000,000. Otherwise $H_{\inf}=H_*$ and it is not attained. This dichotomy remains unresolved.
 
@@ -1349,7 +1588,9 @@ The bounds printed in the root log are decimal renderings; the verifier uses exa
 
 Let $K=-\mu_5$, $W=\mu_4$, $U=\mu_3$, $T=\mu_2$, $V=W-4K(j+u)$, and
 
-$$ S=\frac{\mu_0-Wz+Kz^2}{1-z}.$$
+$$
+S=\frac{\mu_0-Wz+Kz^2}{1-z}.
+$$
 
 Define a continuous even weight $w$ on $[-1,1]$ using the folded coordinate $t\in[0,1]$. Its seven pieces are $A_i+B_it+C_it^2$ on the intervals with knots $(0,r,l,i,j,o,z,1)$, with
 
@@ -1377,7 +1618,9 @@ For ranks 2–5 the verifier subdivides the full-progression domain $1/(k+1)\le 
 
 For ranks 6–40, `high_rank_gap4000.py` proves that the rational proxy weight satisfies $\sum w_{\rm proxy}(t_j)\le 1/D-10^{-4}$. It checks 8,688 pieces. `exact_dual.py` checks the proxy's knots and coefficients against algebraic intervals and proves the uniform error is less than $2.03\cdot10^{-38}$, negligible relative to the strict margin. For ranks 41 and above, the composite midpoint estimate gives $D\sum w\le I+\operatorname{TV}(w')/(4\cdot40^2)<0.994306<1$, where $I=\int_0^1 w(t)dt<1$ and the extension by zero is continuous because $w(1)=0$. Thus the following is valid for every full progression of every rank, without a tolerance:
 
-$$\sum_j w(s+(2j-k+1)D)\le 1/D+p(D).$$
+$$
+\sum_j w(s+(2j-k+1)D)\le 1/D+p(D).
+$$
 
 The same $I<1$ bounds the contribution from uniform background mass.
 
@@ -1391,19 +1634,27 @@ The strict band-gap certificate below shows each rank has strictly negative exce
 
 For a finite cover of length $n$, put $D=m/n$. Map points into $[-1,1]$ via $t_x=-1+2(x-1+\theta)/n$ for $0<\theta<1$ and average over $\theta$. Summing point weights and integrating gives $nI$. Write $W_R$ for the averaged point-weight sum on class $R$. Define the nonnegative total dual slack
 
-$$L=\sum_{R\text{ selected}}(1/D-W_R+p(D))+\sum_{m\text{ unused}}p(m/n).$$
+$$
+L=\sum_{R\text{ selected}}(1/D-W_R+p(D))+\sum_{m\text{ unused}}p(m/n).
+$$
 
 It satisfies the exact identity
 
-$$n(h-H_*)=L-n\left(\frac1n\sum_{m=1}^{n-1}p(m/n)-\int_0^1p\right).$$
+$$
+n(h-H_*)=L-n\left(\frac1n\sum_{m=1}^{n-1}p(m/n)-\int_0^1p\right).
+$$
 
 All derivative jumps $J_i$ of $p$ are positive. They occur at the ten endpoints and switches $X$. Set $B_2(t)=t^2-t+1/6$ and $B_3(t)=t^3-3t^2/2+t/2$, periodically extended. Since $p$ vanishes near 0 and 1, distributional integration by parts gives
 
-$$n^2\left(\frac1n\sum p(m/n)-\int p\right)=-\frac12\sum_i J_i B_2(\{nX_i\})-\frac12\int_0^1 B_2(\{nt\})p''_{\rm ord}(t)dt.$$
+$$
+n^2\left(\frac1n\sum p(m/n)-\int p\right)=-\frac12\sum_i J_i B_2(\{nX_i\})-\frac12\int_0^1 B_2(\{nt\})p''_{\rm ord}(t)dt.
+$$
 
 Here $p''_{\rm ord}$ denotes the ordinary second derivative on the open pieces, zero off the bands. Since $B_2(\{nt\})$ is the derivative of $B_3(\{nt\})/(3n)$ and $|B_3|\le1/12$, the last term is bounded above by $\operatorname{TV}(p''_{\rm ord})/(72n)$. `band_gap1000.py` checks $\sum J_i<9.308123$ and $\operatorname{TV}(p''_{\rm ord})<626$. Thus for $n\ge1001$ the following strict upper bound holds:
 
-$$ n^2\left(\frac1n\sum p(m/n)-\int p\right)\le B_n:= -\tfrac12\sum_i J_i B_2(\{nX_i\})+626/(72n)<2/5.$$
+$$
+n^2\left(\frac1n\sum p(m/n)-\int p\right)\le B_n:= -\tfrac12\sum_i J_i B_2(\{nX_i\})+626/(72n)<2/5.
+$$
 
 In particular every finite cover at those lengths has $h>H_*-2/(5n^2)$. A hypothetical cover of heft below $H_*$ must satisfy $nL<B_n<2/5$.
 
@@ -1413,7 +1664,9 @@ Set $\eta=1/1000$. `band_gap1000.py` proves that for ranks 2–5, outside the $\
 
 For the positional estimate, put $\phi(t)=(|t|-r)_+$ and $\lambda=3/10$. `hinge1000.py` proves, on all expanded bands, the exact strengthened inequalities
 
-$$\sum_j w(t_j)+\lambda\sum_j\phi(t_j)\le Q_k(D)+\lambda(2\lfloor k^2/4\rfloor D-2\lfloor k/2\rfloor r).$$
+$$
+\sum_j w(t_j)+\lambda\sum_j\phi(t_j)\le Q_k(D)+\lambda(2\lfloor k^2/4\rfloor D-2\lfloor k/2\rfloor r).
+$$
 
 The polynomial of the adjacent active piece is continued across each outer band endpoint. For any progression the parenthesized hinge defect is nonnegative by pairing symmetrically placed points and the triangle inequality. If a band modulus is unused at distance $\delta$ from its endpoint, its slack is at least $\delta/2$; if an outside modulus is used, its slack is at least $\delta/2$ plus the nonnegative hinge defect. The edge slope checks prove these statements throughout the $\eta$-neighborhoods. No changes further away are possible by the strict margins.
 
@@ -1421,11 +1674,15 @@ Therefore every changed modulus must be within $(4/5)/n$ of a band endpoint. At 
 
 Let $Q=\sum_R\lfloor k_R/2\rfloor$, $M=\sum_R\lfloor k_R^2/4\rfloor m_R$, and $\Delta=Q(n-Q)-M\ge0$. The signed-position inequality follows by taking the sum of the $Q$ upper paired positions minus the sum of the $Q$ lower paired positions. The averaged total hinge defect is exactly
 
-$$\frac{2\Delta}{n}+\frac{(n-2Q-nr)^2}{2n}.$$
+$$
+\frac{2\Delta}{n}+\frac{(n-2Q-nr)^2}{2n}.
+$$
 
 Indeed $\int_0^1 (t-r)_+dt=(1-r)^2/2$ and expanding the right side yields $n(1-r)^2/2-2M/n+2Qr$. Thus the budget implies
 
-$$\text{edge-change costs in units }1/n + \frac35\Delta+\frac3{20}(n-2Q-nr)^2 < B_n<\frac25.$$
+$$
+\text{edge-change costs in units }1/n + \frac35\Delta+\frac3{20}(n-2Q-nr)^2 < B_n<\frac25.
+$$
 
 Since $\Delta$ is an integer, necessarily $\Delta=0$. This is an exact rigidity theorem for all hypothetical finite improvements, not a heuristic search constraint.
 
@@ -1444,7 +1701,9 @@ lengths 10000001..100000000 positive budgets 46495993 candidates 2 ambiguous flo
 
 Only eleven profiles survived. `verify_profiles.py` checks their exact mass and positional identities and encloses their heft using rational logarithm series and the midpoint integral remainder. For a contiguous integer band $[L,U]$ with $l=L-1/2$, $r=U+1/2$,
 
-$$0<\log(r/l)-\sum_{m=L}^U1/m\le \frac{l^{-2}-r^{-2}}{24(1-1/(4L^2))}.$$
+$$
+0<\log(r/l)-\sum_{m=L}^U1/m\le \frac{l^{-2}-r^{-2}}{24(1-1/(4L^2))}.
+$$
 
 This follows from the power series for $\log((m+1/2)/(m-1/2))$ and the convex midpoint bound for $m^{-3}$. Each of the eleven profiles either has heft strictly above $H_*$, or strictly below $H_*-2/(5n^2)$ and therefore cannot be realized as a cover. These exclusions use `Fraction`, not the approximate decimal values in exploratory searches. The latter case is not a valid cover or an upper bound. No residue search is needed for these lengths.
 
@@ -1604,11 +1863,15 @@ Computational research note, 27 November 2026. Not independently peer reviewed.
 
 For every incongruent restricted disjoint covering system (IRDCS),
 
-$$h\ge 0.98626664=12328333/12500000.$$
+$$
+h\ge 0.98626664=12328333/12500000.
+$$
 
 For every sufficiently large even interval length, there exists an IRDCS with heft arbitrarily close from above to
 
-$$U=0.9862701936108926048779958339198926312112937765773293666\ldots.$$
+$$
+U=0.9862701936108926048779958339198926312112937765773293666\ldots.
+$$
 
 More precisely, $U$ is the exact rational `upper_taylor6` in `exact960_sym.json`, and the inherited asymptotic rounding theorem proves $\limsup_{n\to\infty,\ n\text{ even}} H_n\le U$. Consequently the global infimum is in $[0.98626664,U]$. Its exact value and attainment remain unresolved. The upper bound is nonconstructive for the integer problem, and the strongest explicitly exhibited finite IRDCS remains the length-146 system in the previous release.
 
@@ -1620,11 +1883,17 @@ Use the even piecewise-linear function $w$ on $[-1,1]$ whose value at $j/J$, $0\
 
 We establish for every admissible progression of spacing $2d$ with $k\ge 2$ points in $(-1,1)$,
 
-$$d\left(\sum_{j=0}^{k-1}w(s+(2j-k+1)d)-p(d)\right)\le 1.\tag{1}$$
+**Equation (1).**
+
+$$
+d\left(\sum_{j=0}^{k-1}w(s+(2j-k+1)d)-p(d)\right)\le 1.
+$$
 
 As before reflect the midpoint so $s\ge0$. Necessarily
 
-$$1/(k+1)\le d\le1/(k-1),\qquad 0\le s\le\min(1-(k-1)d,(k+1)d-1).$$
+$$
+1/(k+1)\le d\le1/(k-1),\qquad 0\le s\le\min(1-(k-1)d,(k+1)d-1).
+$$
 
 Including points on the support boundary causes no change to the weight sum, since $w(\pm1)=0$. This closed domain is sufficient for verification.
 
@@ -1632,11 +1901,15 @@ Including points on the support boundary causes no change to the weight sum, sin
 
 For each fixed $d$, the maximum over $s$ occurs at one of the affine lines
 
-$$s=0,\quad s=1-(k-1)d,\quad s=(k+1)d-1,$$
+$$
+s=0,\quad s=1-(k-1)d,\quad s=(k+1)d-1,
+$$
 
 or
 
-$$s=h/J-cd,\qquad -J\le h\le J,\quad c\in\{1-k,3-k,\ldots,k-1\},$$
+$$
+s=h/J-cd,\qquad -J\le h\le J,\quad c\in\{1-k,3-k,\ldots,k-1\},
+$$
 
 restricted to the feasible domain. This is because the objective before multiplication by $d$ is piecewise affine in $s$. Along any of these lines, the weight sum is piecewise affine in $d$. Its changes of affine formula occur where a progression point meets a knot of $w$; its domain endpoints occur where the line meets a boundary of the feasible domain. Each such event has $d$ of the form $i/(Jh)$ for an integer $i$ and $1\le h\le10$ when $2\le k\le5$. Indeed the line has intercept an integer multiple of $1/J$, and its slope is an integer of absolute value at most $k+1$. The slope difference against another boundary or knot line has absolute value at most $2k$ (the two slanted domain boundaries intersect at $d=1/k$, included as well). Lines coinciding identically introduce no extra events. The endpoints $1/(k+1)$ and $1/(k-1)$ are included.
 
@@ -1646,11 +1919,15 @@ At each mesh node $d_i=a/b$, write $s=S/(Jb)$. Each relevant candidate has integ
 
 For a consecutive mesh interval $[l,r]$ with $l>0$, the affine chord of the reciprocal satisfies
 
-$$\operatorname{chord}_{l,r}(1/d)-1/d=\frac{(d-l)(r-d)}{lrd}\le\frac{(r-l)^2}{4l^2r}=:E_{l,r}.$$
+$$
+\operatorname{chord}_{l,r}(1/d)-1/d=\frac{(d-l)(r-d)}{lrd}\le\frac{(r-l)^2}{4l^2r}=:E_{l,r}.
+$$
 
 At each mesh node use $e_i$ equal to the maximum of the adjacent $E$ values (zero on the missing side; the interval $[0,1/6]$ needs no reciprocal chord). Define
 
-$$P_i=\max(0,\lceil D(G_i-1/d_i+e_i)\rceil).$$
+$$
+P_i=\max(0,\lceil D(G_i-1/d_i+e_i)\rceil).
+$$
 
 The exact verification confirms $P_{1/6}=P_1=0$. Set $p=0$ on $[0,1/6]$. At every node, $G_i-p(d_i)\le 1/d_i-e_i$. On any interior candidate line segment, its weight sum minus $p$ is affine, so it is bounded by the interpolation of the endpoint right sides, which is at most $1/d$ by the chord inequality. Taking the maximum over lines proves (1) for $2\le k\le5$. All node calculations in `certify_dual_onesided.py` use exact integer arithmetic with bounded intermediate size; `verify_nodes.py` independently enumerates the distinct midpoint values using Python integers and Fractions.
 
@@ -1662,17 +1939,27 @@ The inherited certificate uses a weight $w_0$ with mesh $1/160$. The new mesh re
 
 Put $I=\int_0^1 w(t)dt$ and $B=\int_0^1p(d)dd$ (the symbol $B$ in this section denotes an integral, not the triangle mesh resolution). For $0<u<1$, map $x=1,\ldots,n$ to $t_x=-1+2(x-1+u)/n$. Apply (1) with $d=m/n$ to each class. Sum, use distinct moduli and nonnegative $p$, then integrate $u$ from 0 to 1. As each of the $n$ points traverses one mesh cell, this gives
 
-$$h\ge I-\frac1n\sum_{m=1}^{n-1}p(m/n).\tag{2}$$
+**Equation (2).**
+
+$$
+h\ge I-\frac1n\sum_{m=1}^{n-1}p(m/n).
+$$
 
 It also holds for nonnegative fractional covers with point coverage at least one and modulus capacity at most one, since $w,p\ge0$.
 
 Let $T_+$ be the sum of positive jumps of the slopes of $p$ at its interior knots. The trapezoidal rule error of a unit hinge is nonnegative, at most $1/(8n^2)$ in its containing cell. By decomposing $p$ into an affine function plus hinges with signed slope jumps, negative jumps only reduce the error. Hence
 
-$$h\ge I-B-T_+/(8n^2).\tag{3}$$
+**Equation (3).**
+
+$$
+h\ge I-B-T_+/(8n^2).
+$$
 
 The exact data give $I-B=0.98626664583158\ldots$, $T_+=17.242677376$. The new cutoff $N=19225$ is computed exactly by `finite.py`, so (3) establishes the target for every $n\ge N$. For smaller $n$ the verifier first uses (2), evaluating and upward-rounding the penalty at $m/n$ exactly. A floating-point binary search is only an index hint: exact cross-multiplication checks that every selected interval contains $m/n$ before interpolation. The numerator and denominator of the interpolation are integers and all intermediate values are bounded below signed 64-bit overflow. The next test checks an exact stored discrete dual certificate if available. The final test uses the cell-average weight $b_x=n\int_{(x-1)/n}^{x/n}w(2t-1)dt$ and the exact modulus penalty
 
-$$q_m=\max\left(0,\max_a\sum_{x\in S_{a,m}}b_x-n/m\right).$$
+$$
+q_m=\max\left(0,\max_a\sum_{x\in S_{a,m}}b_x-n/m\right).
+$$
 
 The same summation proof gives $h\ge (\sum b_x-\sum q_m)/n$. To avoid rational arithmetic in every residue sum, the program uses a common integer scale $2n(2J)D$ and rounds each $q_m$ upwards at this scale. If $p(m/n)=0$, (1) integrated over $u$ already implies $q_m=0$, so that modulus needs no enumeration. All remaining moduli have $m\ge n/6$ and at most six hits; their residue sums are computed by integer block sums. The verifier explicitly tests the stored discrete dual inequalities with arbitrary precision integers. The finite run reported:
 
@@ -2016,27 +2303,27 @@ The exact algebraic value H_* is a candidate, not an upper bound and not a prove
 
 ### V21: Odd-parity certificates for super-geometric finite exclusion
 
-**Status.** This note extends the exact finite exclusion of V20 from \(10^{27}\) to \(10^{250}\). It uses the previously established algebraic dual, finite rigidity theorem and small-length exclusion, all supplied in `prior_v20.zip`. The upper bound and convergence continue to depend on the inherited positive-feasibility and asymptotic rounding theorems; these have not received independent specialist review. Exact global equality is **not** claimed.
+**Status.** This note extends the exact finite exclusion of V20 from $10^{27}$ to $10^{250}$. It uses the previously established algebraic dual, finite rigidity theorem and small-length exclusion, all supplied in `prior_v20.zip`. The upper bound and convergence continue to depend on the inherited positive-feasibility and asymptotic rounding theorems; these have not received independent specialist review. Exact global equality is **not** claimed.
 
-Let \(H_n\) denote minimum heft at interval length \(n\), \(H_{\inf}=\inf_n H_n\), and
+Let $H_n$ denote minimum heft at interval length $n$, $H_{\inf}=\inf_n H_n$, and
 
-\[
+$$
 H_* = \log\frac{bdfh}{aceg},
 \qquad X=(a,b,c,d,e,f,g,h),
-\]
+$$
 
 with the endpoints defined by the exact stationary equations in V19/V20. The new result is
 
-\[
+$$
 H_n>H_* \quad (1\le n\le 10^{250}),
 \qquad H_{\inf}>H_*-4\cdot10^{-501}.
-\]
+$$
 
-With the inherited upper bound, \(H_{\inf}\le H_*\), and both ends of this interval round to the same value at 499 decimal places, recorded in `rounded_499.txt`. This conclusion is a finite-width bound, not an equality.
+With the inherited upper bound, $H_{\inf}\le H_*$, and both ends of this interval round to the same value at 499 decimal places, recorded in `rounded_499.txt`. This conclusion is a finite-width bound, not an equality.
 
 #### 1. The necessary arithmetic conditions
 
-V20 proves that any cover below \(H_*\) of length \(n\ge4001\) has four contiguous integer modulus bands, ranks 2 through 5, and zero positional defect. Put \(q=(2L_2-1,2U_2+1,\ldots,2L_5-1,2U_5+1)\), so all eight entries are odd. Define
+V20 proves that any cover below $H_*$ of length $n\ge4001$ has four contiguous integer modulus bands, ranks 2 through 5, and zero positional defect. Put $q=(2L_2-1,2U_2+1,\ldots,2L_5-1,2U_5+1)$, so all eight entries are odd. Define
 
 ```
 K=(-2,2,-3,3,-4,4,-5,5)
@@ -2044,58 +2331,58 @@ A=(-1,1,-1,1,-2,2,-2,2)
 B=(-1,1,-2,2,-4,4,-6,6)
 ```
 
-Writing \(Q(x)=A\cdot x\), \(P(x)=\tfrac12\sum_iB_i x_i^2-Q(x)(1-Q(x))\), and \(F(x)=\log(x_2/x_1)+\cdots+\log(x_8/x_7)\) with one-based indices, the inherited necessary conditions are
+Writing $Q(x)=A\cdot x$, $P(x)=\tfrac12\sum_iB_i x_i^2-Q(x)(1-Q(x))$, and $F(x)=\log(x_2/x_1)+\cdots+\log(x_8/x_7)$ with one-based indices, the inherited necessary conditions are
 
-\[
+$$
 K\cdot q=2n,\quad K\cdot X=1,\quad P(X)=0,
 \quad e=q-2nX,
-\]
+$$
 
-\[
+$$
 \|e\|_1<9.6,\quad |e_i|<2.6,\quad \|e\|_2^2<13.76,
 \quad |A\cdot e|^2<8/3,
-\]
+$$
 
-\[
+$$
 |\nabla P(X)\cdot e|<23/n,\qquad |\nabla F(X)\cdot e|<100/n.
-\]
+$$
 
-These inequalities follow from the exact dual slack budget, positional equality, and midpoint reciprocal-sum estimates proved in V19/V20. They do not require the asymptotic rounding theorem. V20 also proves \(H_n>H_*-2/(5n^2)\) for all \(n\ge4001\).
+These inequalities follow from the exact dual slack budget, positional equality, and midpoint reciprocal-sum estimates proved in V19/V20. They do not require the asymptotic rounding theorem. V20 also proves $H_n>H_*-2/(5n^2)$ for all $n\ge4001$.
 
 #### 2. A certificate that needs no lattice enumeration
 
-Fix a range \(N\le n\le U\), and let \(X_0\) be a rational enclosure center for \(X\), with coordinate error at most \(R=10^{-550}\). Set \(g_P=\nabla P(X_0)\), \(g_F=\nabla F(X_0)\), and \(e_0=q-(K\cdot q)X_0\). Define the rational linear map
+Fix a range $N\le n\le U$, and let $X_0$ be a rational enclosure center for $X$, with coordinate error at most $R=10^{-550}$. Set $g_P=\nabla P(X_0)$, $g_F=\nabla F(X_0)$, and $e_0=q-(K\cdot q)X_0$. Define the rational linear map
 
-\[
+$$
 v(q)=\left(\frac{K\cdot q}{2U},\frac{e_0}{4},\frac{N}{24}g_P\cdot e_0,
 \frac{N}{101}g_F\cdot e_0,\frac{A\cdot e_0}{2}\right).
-\]
+$$
 
-All hypothetical finite improvements in this range satisfy \(\|v(q)\|_2^2<5\). Indeed, the first coordinate is at most 1; the squared sum of the next eight is less than \(14/16\); the next two coordinates have absolute value less than 1; the final one has absolute value less than \(5/6\). The true-to-center coordinate error is at most \(2UR\); the two linear-form errors are at most \((128U+600)R\) and \((96U+300)R\), respectively, by the V20 bounds on gradients. Multiplication by \(N\le U\le10^{250}\) leaves both errors below 0.001. `verify_wide.py` checks the root transfer margins with rational arithmetic.
+All hypothetical finite improvements in this range satisfy $\|v(q)\|_2^2<5$. Indeed, the first coordinate is at most 1; the squared sum of the next eight is less than $14/16$; the next two coordinates have absolute value less than 1; the final one has absolute value less than $5/6$. The true-to-center coordinate error is at most $2UR$; the two linear-form errors are at most $(128U+600)R$ and $(96U+300)R$, respectively, by the V20 bounds on gradients. Multiplication by $N\le U\le10^{250}$ leaves both errors below 0.001. `verify_wide.py` checks the root transfer margins with rational arithmetic.
 
-Let \(M\) be the matrix whose eight rows are the images of the eight standard basis vectors under this linear map, and put \(G=MM^{\mathsf T}\), a rational \(8\times8\) Gram matrix. Thus \(q^{\mathsf T}Gq=\|v(q)\|^2\).
+Let $M$ be the matrix whose eight rows are the images of the eight standard basis vectors under this linear map, and put $G=MM^{\mathsf T}$, a rational $8\times8$ Gram matrix. Thus $q^{\mathsf T}Gq=\|v(q)\|^2$.
 
-**Odd-parity exclusion lemma.** If there is an integer vector \(\ell\in\mathbb Z^8\) such that
+**Odd-parity exclusion lemma.** If there is an integer vector $\ell\in\mathbb Z^8$ such that
 
-\[
+$$
 \sum_i\ell_i\equiv1\pmod2,\qquad G-5\ell\ell^{\mathsf T}\succ0,
-\]
+$$
 
-then the entire range \([N,U]\) contains no improvement. In fact \(\ell\cdot q\) is an odd integer, so
+then the entire range $[N,U]$ contains no improvement. In fact $\ell\cdot q$ is an odd integer, so
 
-\[
+$$
 5>q^{\mathsf T}Gq>5(\ell\cdot q)^2\ge5,
-\]
+$$
 
-which is impossible. No lattice-point enumeration, search over modulus profiles, or residue-placement search is necessary in the verifier. Equivalently, if \(G\) is positive definite, it suffices to check \(\ell^{\mathsf T}G^{-1}\ell<1/5\), by the rank-one update identity (or Cauchy--Schwarz in the \(G\)-inner product).
+which is impossible. No lattice-point enumeration, search over modulus profiles, or residue-placement search is necessary in the verifier. Equivalently, if $G$ is positive definite, it suffices to check $\ell^{\mathsf T}G^{-1}\ell<1/5$, by the rank-one update identity (or Cauchy--Schwarz in the $G$-inner product).
 
 #### 3. Executed computation
 
-`refine_root.py` proposes a 570-digit rational center. `certify_root.py` independently checks a Banach contraction on the radius-\(10^{-550}\) box, exactly evaluates the polynomial and Jacobian intervals, and checks that this box lies inside the previously isolated radius-\(10^{-60}\) box. Thus this is the same algebraic root, not a numerically nearby stationary point. The numerical inverse Jacobian is only a proposal; all acceptance inequalities are rational. The logarithm is enclosed using directed integer rounding in its atanh series and a rigorously bounded geometric tail. The common rounding at 499 places is verified directly with rational numbers.
+`refine_root.py` proposes a 570-digit rational center. `certify_root.py` independently checks a Banach contraction on the radius-$10^{-550}$ box, exactly evaluates the polynomial and Jacobian intervals, and checks that this box lies inside the previously isolated radius-$10^{-60}$ box. Thus this is the same algebraic root, not a numerically nearby stationary point. The numerical inverse Jacobian is only a proposal; all acceptance inequalities are rational. The logarithm is enclosed using directed integer rounding in its atanh series and a rigorously bounded geometric tail. The common rounding at 499 places is verified directly with rational numbers.
 
-`wide_lattice.py` uses high-precision Gram LLL in the dual quadratic form \(G^{-1}\) solely to propose integer vectors with odd coefficient sum. It tries the upper endpoint \(U=\lfloor N^{7/4}\rfloor\), reducing the range if the candidate is too long. No correctness property of the approximate LLL calculation is assumed. The proposed vector is tested by exact rational linear algebra.
+`wide_lattice.py` uses high-precision Gram LLL in the dual quadratic form $G^{-1}$ solely to propose integer vectors with odd coefficient sum. It tries the upper endpoint $U=\lfloor N^{7/4}\rfloor$, reducing the range if the candidate is too long. No correctness property of the approximate LLL calculation is assumed. The proposed vector is tested by exact rational linear algebra.
 
-The five successive blocks in `wide_certificate.json` cover \((10^{27},10^{250}]\) with no gaps. The discovery log reports the following approximate dual squared norms; the proof uses the exact comparison with 1/5, not these decimal renderings.
+The five successive blocks in `wide_certificate.json` cover $(10^{27},10^{250}]$ with no gaps. The discovery log reports the following approximate dual squared norms; the proof uses the exact comparison with 1/5, not these decimal renderings.
 
 | Block | Digits in upper endpoint | Dual squared norm (approx.) |
 |---:|---:|---:|
@@ -2105,7 +2392,7 @@ The five successive blocks in `wide_certificate.json` cover \((10^{27},10^{250}]
 | 4 | 157 | 0.000168849380 |
 | 5 | 251 | 1.06230275e-14 |
 
-`verify_wide.py` is an independent standard-library-only implementation. Instead of computing the dual norm using an inverse, it verifies positive definiteness of \(G-5\ell\ell^{\mathsf T}\) by exact Schur complements. All 40 rational pivots are strictly positive. It checks the parity and contiguity of every block and the necessary root transfer bounds. The executed verification returns:
+`verify_wide.py` is an independent standard-library-only implementation. Instead of computing the dual norm using an inverse, it verifies positive definiteness of $G-5\ell\ell^{\mathsf T}$ by exact Schur complements. All 40 rational pivots are strictly positive. It checks the parity and contiguity of every block and the necessary root transfer bounds. The executed verification returns:
 
 ```
 PASS block 28 to 38 digits; 8 positive rational pivots; odd coefficient sum
@@ -2116,48 +2403,48 @@ PASS block 157 to 251 digits; 8 positive rational pivots; odd coefficient sum
 PASS independent verification: all 5 blocks cover (10^27, 10^250] with no gaps.
 ```
 
-V20 covers all lengths through \(10^{27}\). For larger lengths than the present exclusion, the inherited universal bound gives \(H_n>H_*-2/(5n^2)\). The stated lower bound follows. To see the strict inequality for the infimum, use \(n\ge10^{250}+1\) in the denominator, which supplies a common strictly stronger lower bound.
+V20 covers all lengths through $10^{27}$. For larger lengths than the present exclusion, the inherited universal bound gives $H_n>H_*-2/(5n^2)$. The stated lower bound follows. To see the strict inequality for the infimum, use $n\ge10^{250}+1$ in the denominator, which supplies a common strictly stronger lower bound.
 
 #### 4. A new analytical restriction on infinite exceptional sequences
 
 The endpoint equations yield an additional exact rational relation. Define
 
-\[
+$$
 R_0=(4,0,6,-6,5,-7,10,-10).
-\]
+$$
 
-Then \(R_0\cdot X=0\), since it equals \(-2E_1+2E_2+E_3/(f-e)\) with the V19 equations. The division is valid since \(f>e\). This is a true rational identity, not a numerically discovered relation accepted on tolerance. Its coefficient sum is even, so it does not by itself contradict odd endpoint integers.
+Then $R_0\cdot X=0$, since it equals $-2E_1+2E_2+E_3/(f-e)$ with the V19 equations. The division is valid since $f>e$. This is a true rational identity, not a numerically discovered relation accepted on tolerance. Its coefficient sum is even, so it does not by itself contradict odd endpoint integers.
 
 Define two algebraic homogeneous linear forms by their coefficient rows
 
-\[
+$$
 \alpha=\nabla P(X)-Q(X)K,\qquad \beta=\nabla F(X).
-\]
+$$
 
-Here \(\nabla P(X)\cdot X=Q(X)\) follows from \(P(X)=0\), and \(\nabla F(X)\cdot X=0\). Thus \(\alpha\cdot q=\nabla P(X)\cdot e\) and \(\beta\cdot q=\nabla F(X)\cdot e\). The exact interval check `verify_rank.py` proves that the minor of the three rows \(R_0,\alpha,\beta\) using coordinates 2, 5 and 8 (one-based) lies strictly between 0.51 and 0.52. In particular \(\alpha,\beta\) remain linearly independent on the rational hyperplane \(R_0^\perp\).
+Here $\nabla P(X)\cdot X=Q(X)$ follows from $P(X)=0$, and $\nabla F(X)\cdot X=0$. Thus $\alpha\cdot q=\nabla P(X)\cdot e$ and $\beta\cdot q=\nabla F(X)\cdot e$. The exact interval check `verify_rank.py` proves that the minor of the three rows $R_0,\alpha,\beta$ using coordinates 2, 5 and 8 (one-based) lies strictly between 0.51 and 0.52. In particular $\alpha,\beta$ remain linearly independent on the rational hyperplane $R_0^\perp$.
 
-**Proposition (all-scale restriction).** If there are infinitely many candidate endpoint vectors satisfying the V20 necessary conditions, then \(X\) has a second rational linear relation independent of \(R_0\). More precisely, if \(S_{\min}\) is the smallest rational linear subspace containing \(X\), then the restrictions of \(\alpha\) and \(\beta\) to \(S_{\min}\) must be linearly dependent.
+**Proposition (all-scale restriction).** If there are infinitely many candidate endpoint vectors satisfying the V20 necessary conditions, then $X$ has a second rational linear relation independent of $R_0$. More precisely, if $S_{\min}$ is the smallest rational linear subspace containing $X$, then the restrictions of $\alpha$ and $\beta$ to $S_{\min}$ must be linearly dependent.
 
-*Proof.* Suppose the restrictions are independent and there are infinitely many candidate vectors. For each fixed length the number of possibilities is finite, so an infinite sequence has unbounded \(n\) and \(q/(2n)\to X\). Choose a rational linear subspace \(S\subseteq\mathbb R^8\) of least dimension containing infinitely many such vectors. Then \(X\in S\), and hence \(S_{\min}\subseteq S\). The two restrictions on \(S\) are independent. If \(s=\dim S\), the space of linear forms on \(S\) vanishing on \(X\) has dimension \(s-1\). The forms \(e_i(q)=q_i-X_i(K\cdot q)\) span that space; indeed the linear projection \(q\mapsto q-X(K\cdot q)\) has kernel \(\mathbb R X\). Extend \(\alpha,\beta\) to a basis of that space by choosing \(s-3\) of these error-coordinate forms. Together with \(K\), they give \(s\) independent algebraic linear forms on \(S\). Their product in absolute value on candidate vectors is \(O(n\cdot n^{-1}\cdot n^{-1})=O(n^{-1})\), using the bounded errors. In an integral lattice basis of \(S\cap\mathbb Z^8\), the coordinate height is comparable to \(n\), so for sufficiently large height this is within the Subspace Theorem inequality with exponent \(1/2\). Schmidt's Subspace Theorem puts all these vectors in finitely many proper rational linear subspaces of \(S\). At least one contains infinitely many candidates, contradicting minimality. Therefore independence on \(S_{\min}\) is impossible for an infinite family. If the only rational relation were \(R_0\), then \(S_{\min}=R_0^\perp\), on which independence has just been certified. This proves the proposition. \(\square\)
+*Proof.* Suppose the restrictions are independent and there are infinitely many candidate vectors. For each fixed length the number of possibilities is finite, so an infinite sequence has unbounded $n$ and $q/(2n)\to X$. Choose a rational linear subspace $S\subseteq\mathbb R^8$ of least dimension containing infinitely many such vectors. Then $X\in S$, and hence $S_{\min}\subseteq S$. The two restrictions on $S$ are independent. If $s=\dim S$, the space of linear forms on $S$ vanishing on $X$ has dimension $s-1$. The forms $e_i(q)=q_i-X_i(K\cdot q)$ span that space; indeed the linear projection $q\mapsto q-X(K\cdot q)$ has kernel $\mathbb R X$. Extend $\alpha,\beta$ to a basis of that space by choosing $s-3$ of these error-coordinate forms. Together with $K$, they give $s$ independent algebraic linear forms on $S$. Their product in absolute value on candidate vectors is $O(n\cdot n^{-1}\cdot n^{-1})=O(n^{-1})$, using the bounded errors. In an integral lattice basis of $S\cap\mathbb Z^8$, the coordinate height is comparable to $n$, so for sufficiently large height this is within the Subspace Theorem inequality with exponent $1/2$. Schmidt's Subspace Theorem puts all these vectors in finitely many proper rational linear subspaces of $S$. At least one contains infinitely many candidates, contradicting minimality. Therefore independence on $S_{\min}$ is impossible for an infinite family. If the only rational relation were $R_0$, then $S_{\min}=R_0^\perp$, on which independence has just been certified. This proves the proposition. $\square$
 
-The proposition does **not** prove that \(R_0\) is the only rational relation. Neither does it furnish an explicit cutoff for a finite set of exceptional vectors: the general Subspace Theorem is ineffective with respect to the heights of exceptional rational subspaces. Even establishing finiteness would not exclude a single vector above \(10^{250}\). It is important not to infer global equality from these facts.
+The proposition does **not** prove that $R_0$ is the only rational relation. Neither does it furnish an explicit cutoff for a finite set of exceptional vectors: the general Subspace Theorem is ineffective with respect to the heights of exceptional rational subspaces. Even establishing finiteness would not exclude a single vector above $10^{250}$. It is important not to infer global equality from these facts.
 
 References for the Subspace Theorem: W. M. Schmidt (1972); J.-H. Evertse, exposition at https://pub.math.leidenuniv.nl/~evertsejh/mahler-gn-17.pdf ; E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, chapter on the Subspace Theorem (including the ineffectivity discussion), https://www.cambridge.org/core/books/abs/heights-in-diophantine-geometry/subspace-theorem/CB771E73E324D62BA7A760E2FE6EDFDC . The theorem is used only for the new qualitative proposition, not the numerical exclusion.
 
 #### 5. Remaining obstruction
 
-The precise obstacle is still an all-length exclusion of candidate finite covers. The odd-parity certificate lemma proves each of the five enormous bounded ranges, but does not guarantee such a certificate at every later scale. The new rational-subspace proposition restricts possible infinite families but neither supplies an effective cutoff nor eliminates all finite exceptions. In particular, even if \(H_*\) is the exact asymptotic optimum (the inherited rounding theorem remains a dependency), global equality and nonattainment remain unproved. No claim of historical priority or independent human review is made.
+The precise obstacle is still an all-length exclusion of candidate finite covers. The odd-parity certificate lemma proves each of the five enormous bounded ranges, but does not guarantee such a certificate at every later scale. The new rational-subspace proposition restricts possible infinite families but neither supplies an effective cutoff nor eliminates all finite exceptions. In particular, even if $H_*$ is the exact asymptotic optimum (the inherited rounding theorem remains a dependency), global equality and nonattainment remain unproved. No claim of historical priority or independent human review is made.
 
 # Part VI — Reproduction instructions and source archive index
 
 The commands here are preserved from the original archives. Extract each named archive and any nested `prior_*.zip` as required, run from the specified directory, and install listed libraries. The archived logs are historical execution records, not evidence that every program was rerun for this compilation.
 
 
-## V22 reproduction README
+## Exact-infimum reproduction instructions
 
 *Original source: V22 archive, `README.md`. Full archived text follows; historical statements are preserved.*
 
-### V22 — exact global infimum
+### Exact global infimum
 
 Read `note.md` for the theorem, algebraic definition and complete new all-length proof. The new proof excludes every hypothetical improvement at n >= 10^20 by a seven-zone sorting argument followed by an odd/even dichotomy. V20 already excludes n <= 10^27. Thus no finite length is left unaddressed. The inherited positive continuum certificate and rounding theorem supply the matching upper bound.
 
@@ -2173,11 +2460,11 @@ The two executed logs accompany the scripts. The first checks rational vertical 
 This is a computer-assisted mathematical proof, not a proof-assistant formalization or an independently refereed paper. The existence of arbitrarily close finite covers uses the inherited nonconstructive rounding theorem. No finite optimizer can attain the transcendental infimum.
 
 
-## Supremum V1 reproduction README
+## Supremum reproduction instructions
 
 *Original source: Supremum V1 archive, `README.md`. Full archived text follows; historical statements are preserved.*
 
-### Supremum V1: exact rational certificates
+### Supremum — exact rational certificates
 
 Run `python verify_upper_tight.py` and `python verify_lower.py` in this directory. The first takes longer because it checks the exceptional finite lengths explicitly. Both require only Python's standard library. `note_max.md` gives the mathematical proof, including the proposed bidirectional rounding modification. The new upper bound 1.0823 does not require the prior rounding proof; the lower bound for integer covers does. The 712-orbit continuous construction is exactly feasible. No global optimum is claimed.
 
@@ -2467,7 +2754,7 @@ The qualitative rational-subspace proposition in Section 4 is not an all-length 
 
 All archived machine data are preserved, including raw rational arrays, exact root and weight data, and binary discovery artifacts. The manifest in the companion package indexes every unique extracted file by its source location and SHA-256.
 
-## Exact stationary root center (V22)
+## Exact-infimum stationary root center
 
 The entries are rational decimals, not exact algebraic values. The proof isolates the exact root in a radius-10^-60 box around this center.
 
@@ -2546,7 +2833,7 @@ The entries are rational decimals, not exact algebraic values. The proof isolate
 
 ## Latest recorded execution logs
 
-### V22: `verification.log`
+### Exact infimum: `verification.log`
 
 ```text
 PASS rank 2 allowed cells 293 excluded cells 775 minimum certified proxy gap 6.8845319168782306e-09
@@ -2558,7 +2845,7 @@ PASS even-middle point quadrature lower 0.419208444158692 modulus quadrature upp
 PASS all constants for seven-zone proof at n >= 100000000000000000000
 ```
 
-### V22: `independent.log`
+### Exact infimum: `independent.log`
 
 ```text
 PASS exact slopes and budget; odd-middle slack lower bound 0.45145092879061494 budget upper 0.3879
@@ -2571,7 +2858,7 @@ PASS polygon rank 4 allowed 15 excluded 82 min gap 6.884570135028222e-09
 PASS polygon rank 5 allowed 18 excluded 98 min gap 1.9435959925149555e-08
 ```
 
-### Supremum V1: `verify_upper_tight.log`
+### Supremum: `verify_upper_tight.log`
 
 ```text
 PASS exact continuous constraints 1380378 vertex evaluations
@@ -2580,7 +2867,7 @@ PASS all 4069 small lengths; exceptional discrete certificates 755
 PASS global upper bound <= 1.0823
 ```
 
-### Supremum V1: `verify_lower.log`
+### Supremum: `verify_lower.log`
 
 ```text
 PASS 712 reflection orbits; exact point and modulus densities in all 960 cells

@@ -9,7 +9,7 @@
 
 ## Lean 4.19
 
-The finite model, finite duality, certificate soundness, and V22 arithmetic modules compiled using a local subset of pinned mathlib. Switching three finite checks to `decide +kernel` verified the two length-23 certificates and exact length-146 heft. The stationary equations elaborated in an audit copy with explicitly typed operations. The abstract final V22 implication passed with four proof obligations as hypotheses. The full Lake build remains unverified.
+The finite model, finite duality, certificate soundness, and exact-infimum arithmetic modules compiled using a local subset of pinned mathlib. Switching three finite checks to `decide +kernel` verified the two length-23 certificates and exact length-146 heft. The stationary equations elaborated in an audit copy with explicitly typed operations. The abstract final exact-infimum implication passed with four proof obligations as hypotheses. The full Lake build remains unverified.
 
 ## Outstanding checks
 

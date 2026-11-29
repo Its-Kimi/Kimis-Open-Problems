@@ -6,6 +6,15 @@ The visual identity and deterministic typesetting standard for all papers, scien
 
 Keep the existing custom SVG status labels and their intrinsic sizes. For investigated extensions, stack the Main and Extensions Lean statuses inside the existing left-aligned Lean cell. Place each clickable badge first, then a small scope label using GitHub-compatible `<sub>` text; use a single HTML line break between entries. Align the badges to the same leading edge. Use a nonbreaking space in the Lean&nbsp;verification column heading (Markdown source: `Lean&nbsp;verification`) to reserve sufficient inline width for the longer scope label. At narrow widths, let the GitHub table scroll horizontally rather than wrapping a scope label onto a third line. Inspect actual rendered layout, including narrow widths, after catalogue edits. Avoid nested tables, added columns, new badge artwork, and decorative formatting. When extensions have not been investigated, display only the main badge with no scope label. Follow [AGENTS.md](AGENTS.md#lean-verification-scopes) for status meaning and link targets.
 
+## GitHub mathematical notation
+
+Apply to all reader-facing Markdown, including research dossiers and supplementary manuscripts.
+
+- Use standalone display blocks with opening and closing double-dollar delimiters on their own lines and blank lines around each block. Use dollar-delimited inline mathematics outside literal code.
+- Do not use LaTeX tags in GitHub-facing displays: preserve equation numbers in adjacent prose (e.g. **Equation (6).**) or a simple mathematical number. Avoid renderer-dependent alignment tables when separate compact displays are sufficient. Split long multi-equation displays at meaningful mathematical boundaries; never change the formulas or the referenced equation numbers.
+- Check the actual rendered math, particularly numbered displays, long formulas, narrow widths, and light/dark mode. Verify the raw math remains correct and machine-readable. Preserve fenced source code, archived data and original archive bytes.
+- PDF typesetting may retain native right-aligned equation tags; the canonical Markdown and PDF must remain mathematically consistent. Do not copy PDF-only layout into a GitHub display.
+
 ## Paper style · Combo 01
 
 Use this style for new papers and paper revisions. Maintain the repository’s established visual identity, including its existing SVG status labels. For label semantics and navigation, see [AGENTS.md](AGENTS.md#catalogue-and-status-policy).

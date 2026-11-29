@@ -19,11 +19,15 @@ The proof uses a weight on points and a nonnegative charge on moduli. The contin
 ## 2. A progression inequality
 Let w be an even, nonnegative piecewise-linear function on [−1,1], extended by zero outside. Its knots on [0,1] lie on the mesh j/160. Let p be a nonnegative piecewise-linear penalty on [0,1] with knots j/5120 and zero endpoint values. The integer nodal arrays W and P, both scaled by D = 10⁷, are embedded in the verifier [3]. Define
 
-$$ I = \frac{1}{2}\int_{-1}^{1}w(t)\,dt = \frac{1587772317}{1600000000},\quad B=\int_0^1p(t)\,dt=\frac{312115161}{51200000000}. $$
+$$
+I = \frac{1}{2}\int_{-1}^{1}w(t)\,dt = \frac{1587772317}{1600000000},\quad B=\int_0^1p(t)\,dt=\frac{312115161}{51200000000}.
+$$
 
 Set C = 3977152223820889/3977152000000000. For a lattice of spacing 2d with at least two points in (−1,1), the certificate proves
 
-$$ d\left(\sum_{t\in s+2d\mathbb{Z}} w(t)-p(d)\right)\leq C. \qquad (1) $$
+$$
+d\left(\sum_{t\in s+2d\mathbb{Z}} w(t)-p(d)\right)\leq C. \qquad (1)
+$$
 
 Figure 1. The certificate functions w(t) and p(d), reconstructed directly from the integer nodal arrays in the verifier. Both are piecewise linear; the panels use independent vertical scales.
 [Vector figure](figures/certificate-functions.svg) · [Exact data (W, P, D)](verify_standalone.py). Data definition: $w(j/160)=W_j/D$ for $0\leq j\leq160$, extended evenly to $[-1,1]$ and by zero outside; $p(j/5120)=P_j/D$ for $0\leq j\leq5120$. Interpolate linearly between consecutive knots.
@@ -31,13 +35,17 @@ Figure 1. The certificate functions w(t) and p(d), reconstructed directly from t
 ### 2.1. Verification of the progression inequality
 If k lattice points lie in the interval, reflect them so the midpoint s of the extreme points is nonnegative. The points have coordinates s+(2i−k+1)d, for i = 0,…,k−1. The closure of the admissible domain satisfies
 
-$$ \frac{1}{k+1}\leq d\leq\frac{1}{k-1},\qquad 0\leq s\leq\min\{1-(k-1)d,(k+1)d-1\}. $$
+$$
+\frac{1}{k+1}\leq d\leq\frac{1}{k-1},\qquad 0\leq s\leq\min\{1-(k-1)d,(k+1)d-1\}.
+$$
 
 For fixed d the point sum is piecewise linear in s, so a maximum occurs on a boundary or where one point crosses a knot of w. Restriction to each such line gives a piecewise quadratic objective in d after multiplication by d. The verifier checks segment endpoints and any interior critical point with rational comparisons. It uses p for k = 2,…,5, and zero penalty for k = 6,…,14, which gives a stronger inequality for those ranks.
 
 For k ≥ 15, d ≤ 1/14. On cells of width 2d centered at the lattice points, a unit slope jump contributes at most (2d)²/8 to the absolute midpoint error of the corresponding hinge. Only downward slope jumps contribute to an upper error. The even weight has total absolute slope variation 36814/3125, with half due to downward jumps. Summing over cells and dividing by two gives
 
-$$ d\sum_{t\in s+2d\mathbb{Z}}w(t)\leq I+\frac{36814/3125}{8\cdot14^2}<C. $$
+$$
+d\sum_{t\in s+2d\mathbb{Z}}w(t)\leq I+\frac{36814/3125}{8\cdot14^2}<C.
+$$
 
 This covers the remaining ranks because p is nonnegative.
 
@@ -46,33 +54,45 @@ Map each integer x to −1+2(x−1+u)/n for 0 < u < 1. A class with modulus m ma
 
 Averaging over u converts the total point weight to nI, since the shifted positions sweep n disjoint cells. The reciprocal-spacing terms sum to nh. Therefore
 
-$$ h\geq \frac{I-\frac{1}{n}\sum_{m=1}^{n-1}p(m/n)}{C}. \qquad (2) $$
+$$
+h\geq \frac{I-\frac{1}{n}\sum_{m=1}^{n-1}p(m/n)}{C}. \qquad (2)
+$$
 
 ## 4. Exact quadrature and exceptional lengths
 Put L = 5120 and A_j = P_{j+1}−2P_j+P_{j−1}. For r = 0,…,L−1 define
 
-$$ E_r=\sum_{j=1}^{L-1} A_j(rj\bmod L)\big(L-(rj\bmod L)\big). $$
+$$
+E_r=\sum_{j=1}^{L-1} A_j(rj\bmod L)\big(L-(rj\bmod L)\big).
+$$
 
 The trapezoid error of a unit hinge with corner b inside a cell [l,u] is (b−l)(u−b)/2. An affine function contributes zero. At j/L the slope jump of p is LA_j/D. Expanding p into affine and hinge terms and summing gives
 
-$$ \frac{1}{n}\sum_{m=1}^{n-1}p(m/n)-B=\frac{E_{n\bmod L}}{2DLn^2}. \qquad (3) $$
+$$
+\frac{1}{n}\sum_{m=1}^{n-1}p(m/n)-B=\frac{E_{n\bmod L}}{2DLn^2}. \qquad (3)
+$$
 
 The verifier obtains max_r E_r/(2DL) = 5163162279/12800000000 by integer arithmetic. Substitution into (2) proves the theorem for n ≥ 4096.
 
 For 2 ≤ n < 4096, exact evaluation of (3) suffices at 3459 lengths. Exact discrete dual certificates handle 62 lengths. At the remaining 573 lengths use the cell-average point weights b_x defined by
 
-$$ b_x=n\int_{(x-1)/n}^{x/n}w(2t-1)\,dt. $$
+$$
+b_x=n\int_{(x-1)/n}^{x/n}w(2t-1)\,dt.
+$$
 
 For each modulus charge the positive part of the maximum, over all admissible residue classes, of the sum of their b_x minus Cn/m. These charges make the per-class inequality valid by construction. A modulus with p(m/n) = 0 has zero charge by averaging (1) for its class. The verifier enumerates the other residue classes and rounds charges upward on a common integer scale. Summing the inequalities yields
 
-$$ h\geq \frac{\sum_x b_x-\sum_m q_m}{Cn}. $$
+$$
+h\geq \frac{\sum_x b_x-\sum_m q_m}{Cn}.
+$$
 
 Every one of the 573 checks meets the target rational. No class on a one-point interval meets the two-hit condition. This completes the computer-assisted proof of Theorem 1.
 
 ## 5. An explicit cover on 146 points
 The supplied witness uses 55 distinct moduli. Its verifier reconstructs full classes as well as checking the listed residue–modulus pairs directly. It checks that every point occurs exactly once and that every class has at least two points. Summing reciprocal moduli gives the fraction below, approximately 0.986516183796459.
 
-$$ \frac{141815007225717785884648616779831710277}{143753350989097891060894451413015058880}. $$
+$$
+\frac{141815007225717785884648616779831710277}{143753350989097891060894451413015058880}.
+$$
 
 Figure 2. The verified 146-point cover. Each row represents one modulus m; dots mark class members and horizontal segments connect them. Each integer x from 1 to 146 appears exactly once. Unused moduli leave gaps.
 [Vector figure](figures/finite-cover.svg) · [Exact residue-modulus pairs (PAIRS)](verify_length146.py). Data definition: the verifier uses zero-based integers $0,\ldots,145$; the figure and paper use one-based integers $1,\ldots,146$. For each pair $(a,m)$, the displayed row is the full class $\{x\in\{1,\ldots,146\}:x-1\equiv a\pmod m\}$.
@@ -83,7 +103,7 @@ The following directions are separate from Theorem 1. The original question is r
 
 ### 6.1. Exact asymptotic and global infima (partial)
 
-V22 proposes the value 0.98626919248130224684 (rounded), expressed exactly as the logarithm of a ratio of isolated algebraic endpoints. The recorded audit reproduced the root enclosure, dual-value identity, spectral certificate and finite-exclusion checks under the stated constraints. The positive-density residual and exact strengthened hinge replays remain pending, as do the end-to-end analytic dependencies and unconditional Lean proof. The dossier derives transcendence of the candidate from its algebraic definition; nonattainment of the infimum depends on establishing equality with that candidate. See the [V22 proof and obligations](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/research/IRDCS_complete_proofs.md#v22-complete-proposed-all-length-proof) and [verification audit](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/AUDIT.md).
+The exact-infimum investigation proposes the value 0.98626919248130224684 (rounded), expressed exactly as the logarithm of a ratio of isolated algebraic endpoints. The recorded audit reproduced the root enclosure, dual-value identity, spectral certificate and finite-exclusion checks under the stated constraints. The positive-density residual and exact strengthened hinge replays remain pending, as do the end-to-end analytic dependencies and unconditional Lean proof. The dossier derives transcendence of the candidate from its algebraic definition; nonattainment of the infimum depends on establishing equality with that candidate. See the [Exact-infimum proof and obligations](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/research/IRDCS_complete_proofs.md#exact-global-infimum--proposed-all-length-proof) and [verification audit](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/AUDIT.md).
 
 ### 6.2. Arbitrarily large minimum modulus (conditional)
 
@@ -91,7 +111,7 @@ The proposed V11 rounding theorem yields covers with every modulus at least cn, 
 
 ### 6.3. Supremum and continuum maximum (partial)
 
-The recorded audit reproduced the computer-assisted universal upper bound 1.0823 for the finite supremum, independently of rounding. Exact computational certificates bound the continuum maximum strictly between 1.0815245285 and 1.08222081. The proposed transfer of the lower bound to finite covers requires objective-preserving rounding. The exact supremum and its attainment remain open. See [Supremum V1](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/research/IRDCS_complete_proofs.md#supremum-v1-full-current-manuscript) and its [certificate archive](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/research/archives/irdcs_supremum_v1.zip).
+The recorded audit reproduced the computer-assisted universal upper bound 1.0823 for the finite supremum, independently of rounding. Exact computational certificates bound the continuum maximum strictly between 1.0815245285 and 1.08222081. The proposed transfer of the lower bound to finite covers requires objective-preserving rounding. The exact supremum and its attainment remain open. See [Supremum research](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/research/IRDCS_complete_proofs.md#supremum--current-bounds-and-proposed-proof) and its [certificate archive](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/research/archives/irdcs_supremum_v1.zip).
 
 ### 6.4. At least three hits per class (open)
 
@@ -108,7 +128,7 @@ python verify_standalone.py
 python verify_length146.py
 ~~~
 
-The finite duality and V22 arithmetic modules compiled under Lean 4.19 in a local mathlib subset. After switching the finite checks to kernel reduction, Lean also accepted the two length-23 certificates and the length-146 witness calculations. The universal bound in Theorem 1 is a computer-assisted mathematical proof using the verifier and the argument above. The full Lake build and the corresponding unconditional Lean proof remain open verification items.
+The finite duality and exact-infimum arithmetic modules compiled under Lean 4.19 in a local mathlib subset. After switching the finite checks to kernel reduction, Lean also accepted the two length-23 certificates and the length-146 witness calculations. The universal bound in Theorem 1 is a computer-assisted mathematical proof using the verifier and the argument above. The full Lake build and the corresponding unconditional Lean proof remain open verification items.
 
 The [verification audit](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/AUDIT.md) records the scope of the completed computations and the outstanding obligations. The [full proof dossier](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/research/IRDCS_complete_proofs.md) and [research dossier](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/research/IRDCS_complete_research.md) preserve the detailed extension arguments, experiments and archived evidence summarized in Section 6.
 
