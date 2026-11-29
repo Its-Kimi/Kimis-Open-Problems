@@ -6,6 +6,7 @@ anchors. Historical release/commit URLs and external sites are not fetched.
 """
 from collections import Counter
 import json
+import os
 from pathlib import Path
 import re
 from urllib.parse import unquote, urlsplit
@@ -18,7 +19,7 @@ CURRENT_PREFIXES = (
     "https://github.com/Its-Kimi/Kimis-Open-Problems/raw/main/",
 )
 FENCES = re.compile(r"(?ms)^ {0,3}(`{3,}|~{3,})[^\n]*\n.*?^ {0,3}\1[ \t]*$")
-LINKS = re.compile(r"\]\(([^)\s]+)\)")
+LINKS = re.compile(r"\]\((?:<([^>]+)>|([^\s)]+))(?:[ \t]+[\"'][^\n]*?[\"'])?\)")
 
 
 def prose(text):
@@ -77,14 +78,17 @@ def check_repository(root, inventory=None):
             if anchor not in anchors[target]:
                 errors.append(f"{source.relative_to(root)}: missing anchor: {ref}")
 
-    docs = sorted(set(root.glob("*.md")) | set(root.glob("*.txt")) |
-                  set((root/"problems").rglob("*.md")) |
-                  set((root/".github").rglob("*.md")))
-    for path in docs:
-        if any(part in {".lake", ".git", ".venv", "archives"} for part in path.relative_to(root).parts):
-            continue
-        for ref in LINKS.findall(prose(path.read_text(encoding="utf-8"))):
-            check(path, ref)
+    # Walk the current repository documentation, including license notices and
+    # future shared directories. Do not descend into local dependency caches
+    # or archived research, whose original references are historical evidence.
+    docs = set(root.glob("*.txt"))
+    excluded = {".lake", ".git", ".venv", "venv", "archives", "__pycache__", "node_modules", ".pytest_cache"}
+    for directory, subdirs, files in os.walk(root):
+        subdirs[:] = sorted(d for d in subdirs if d not in excluded)
+        docs.update(Path(directory)/name for name in files if name.endswith(".md"))
+    for path in sorted(docs):
+        for angle, plain in LINKS.findall(prose(path.read_text(encoding="utf-8"))):
+            check(path, angle or plain)
     for path in sorted((root/"problems").glob("*/status.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
         claims = [data["research"], data["lean_main"]]

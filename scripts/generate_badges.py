@@ -197,16 +197,34 @@ def catalogue_row(slug, data, specs):
     return f'| [{data["title"]}]({base}) | {data["field"]} | {cell("research")} | {cell("extensions")} | {lean} |'
 
 
+def status_text(spec):
+    _, status, done, total = spec
+    text = "—" if status == "none" else status.capitalize()
+    if total is not None:
+        text += f" · {done}/{total}"
+    return text
+
+
+def status_summary(specs, *, lean_only=False):
+    fields = [("Lean — Main", "lean-main"), ("Lean — Extensions", "lean-extensions")]
+    if not lean_only:
+        fields = [("Research", "research"), ("Extensions", "extensions")] + fields
+    return " · ".join(f"**{name}:** {status_text(specs[key])}" for name, key in fields)
+
+
+def update_optional_summary(text, specs, *, lean_only=False):
+    name = "STATUS SUMMARY"
+    if f"<!-- BEGIN GENERATED {name} -->" in text or f"<!-- END GENERATED {name} -->" in text:
+        return replace_section(text, name, status_summary(specs, lean_only=lean_only))
+    return text
+
+
 def text_catalogue_row(slug, data, specs, *, raw=False):
     base = f"problems/{slug}/README.md"
     if raw:
         base = "https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/" + base
     def cell(key):
-        _, status, done, total = specs[key]
-        text = "—" if status == "none" else status.capitalize()
-        if total is not None:
-            text += f" · {done}/{total}"
-        return text
+        return status_text(specs[key])
     return (f'| [{data["title"]}]({base}) | {data["field"]} | {cell("research")} | '
             f'{cell("extensions")} | {cell("lean-main")} | {cell("lean-extensions")} |')
 
@@ -254,7 +272,19 @@ def build(root: Path) -> dict[Path, bytes]:
                 outputs[dest] = generate_badge(*spec).encode()
                 body = f"![{label(spec)}](../../assets/badges/{slug}/{key}.svg)"
             text = replace_section(text, f"BADGE {key}", body)
-        outputs[readme] = text.encode("utf-8")
+        outputs[readme] = update_optional_summary(text, specs).encode("utf-8")
+        lean_readme = directory / "lean" / "README.md"
+        if lean_readme.is_file():
+            # Only own the explicit generated section. Do not rewrite other
+            # Lean documentation or normalize its existing line endings.
+            raw = lean_readme.read_bytes()
+            lean_text = raw.decode("utf-8")
+            normalized = lean_text.replace("\r\n", "\n")
+            updated = update_optional_summary(normalized, specs, lean_only=True)
+            if updated != normalized or "<!-- BEGIN GENERATED STATUS SUMMARY -->" in normalized:
+                if "\r\n" in lean_text:
+                    updated = updated.replace("\n", "\r\n")
+                outputs[lean_readme] = updated.encode("utf-8")
     require(bool(rows), "No problem status metadata found")
     # Refuse to silently omit an existing problem from the catalogue.
     readme = root / "README.md"

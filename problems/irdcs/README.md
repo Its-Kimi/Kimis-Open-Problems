@@ -6,6 +6,17 @@ Research author: [Kimi](https://x.com/KimiKnowsNothin) ([GitHub](https://github.
 
 [Main result](#main-result) · [Extensions](#extensions) · [Verification](#verification-and-reproduction) · [Research materials](#research-materials-and-references)
 
+<details>
+<summary>Text-only status overview</summary>
+
+<!-- BEGIN GENERATED STATUS SUMMARY -->
+
+**Research:** Resolved · **Extensions:** Partial · 2/7 · **Lean — Main:** Resolved · **Lean — Extensions:** Partial · 1/2
+
+<!-- END GENERATED STATUS SUMMARY -->
+
+</details>
+
 ## Original problem
 
 Can an incongruent restricted disjoint covering system (IRDCS) have heft below $0.98$?
@@ -45,7 +56,7 @@ The paper proves this by a progression inequality, shift averaging, exact quadra
 
 The original question is resolved independently of these additional directions. Write $H_{\inf}$ and $H_{\sup}$ for the global infimum and supremum of finite hefts.
 
-[Structured status inventory](status.json) · **Research completion: 2/7.** The two separately scoped [additional established results](#additional-established-results) and the five unfinished objectives below constitute the seven counted extension objectives. The finite witness and universal supremum upper bound are established claims in their own right; the exact optima are separate, stronger questions.
+[Structured status inventory](status.json). The separately scoped [additional established results](#additional-established-results) and the unfinished objectives below constitute the counted extension objectives. The finite witness and universal supremum upper bound are established claims in their own right; the exact optima are separate, stronger questions.
 
 - **Exact infimum (asymptotic and global) — Partial.** The exact-infimum investigation proposes $H_*\approx0.98626919248130224684$. Several exact certificates were replayed, but the positive-density residual, exact strengthened hinge replay and analytic dependencies remain outstanding. The dossier derives transcendence of the candidate from its algebraic definition; nonattainment of the actual infimum depends on establishing equality with that candidate. [Exact-infimum proof and obligations](research/IRDCS_complete_proofs.md#exact-global-infimum--proposed-all-length-proof) · [Audit](AUDIT.md#outstanding-checks).
 - **Arbitrarily large minimum modulus — Conditional.** V11 would yield covers with $m_{\min}\geq cn$ for a fixed $c>0$ and all sufficiently large even $n$. The repair and absorption argument still needs verification. [Extension III](research/IRDCS_complete_proofs.md#iii-arbitrarily-large-minimum-modulus) · [Rounding proof](research/IRDCS_complete_proofs.md#v11-asymptotic-rounding-spectral-repair-and-absorption).
@@ -93,14 +104,14 @@ The full pinned Lean and mathlib 4.19 project passed the [29 November 2026 kerne
 
 <!-- END GENERATED BADGE lean-extensions -->
 
-**Formal coverage: 1/2 established extension objectives.** The length-146 witness is fully verified; the universal supremum upper bound is not yet verified end to end in Lean. The five unfinished research objectives are reported below for transparency, but do not enter the formal coverage denominator.
+The length-146 witness is fully verified; the universal supremum upper bound is not yet verified end to end in Lean. Unfinished research objectives are reported below for transparency, but do not enter the formal coverage denominator.
 
 | Result or extension | Lean status and evidence |
 | --- | --- |
 | Length-146 witness (established) | **Resolved.** Validity and exact rational heft passed kernel checks. [Witness.lean](lean/IRDCS/Witness.lean) |
 | Universal supremum upper bound (established) | **Partial.** The length-23 upper certificate is checked, but the universal bound 1.0823 is not formally proved. [Finite certificate](lean/IRDCS/ExampleCertificates.lean) · [Universal upper-bound goal](lean/IRDCS/Goals.lean) |
 | Exact asymptotic and global infima; transcendence and nonattainment | **Partial.** Arithmetic and final conditional implication checked; root isolation, primal feasibility, geometry, finite exclusions, approximation and nonrationality remain proof obligations. [Arithmetic](lean/IRDCS/V22Arithmetic.lean) · [Root definitions](lean/IRDCS/Stationary.lean) · [Exact-infimum goals](lean/IRDCS/Goals.lean) |
-| Arbitrarily large minimum modulus | **Partial.** A conditional scaling implication is present in the locally compiled finite-model module; its existence hypothesis and rounding argument are unproved. [Scaling lemma](lean/IRDCS/Basic.lean) · [Rounding specification](lean/IRDCS/Continuum.lean) |
+| Arbitrarily large minimum modulus | **Partial.** A conditional scaling implication is present in the compiled finite-model module; its existence hypothesis and rounding argument are unproved. [Scaling lemma](lean/IRDCS/Basic.lean) · [Rounding specification](lean/IRDCS/Continuum.lean) |
 | Supremum and continuum maximum | **Partial.** Upper certificate at length 23 checked; continuum and global bounds are not formally proved. [Finite upper certificate](lean/IRDCS/ExampleCertificates.lean) · [Continuum specification](lean/IRDCS/Continuum.lean) · [Supremum goals](lean/IRDCS/Goals.lean) |
 | At least three hits per class | **Open (goal only).** `ThreeHitQuestion` is a proposition, not a proof of existence or impossibility. [Goal](lean/IRDCS/Goals.lean) |
 | Multidimensional generalization | — No formalization attempted. [Research formulation](research/IRDCS_complete_proofs.md#vii-multidimensional-generalization) |

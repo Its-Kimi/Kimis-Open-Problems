@@ -2,7 +2,13 @@
 
 This project supplements, rather than replaces, the original IRDCS research dossier. The combined archive preserves the original Markdown and original research source archive byte for byte.
 
-**Main: Resolved. Extensions: Partial (1/2 established objectives verified).** The project pins Lean and mathlib v4.19.0. The [full build and kernel audit](https://github.com/Its-Kimi/Kimis-Open-Problems/actions/runs/46302588208) passed on 29 November 2026. The original 0.98 question is proved unconditionally; the stronger computer-assisted lower bound and the exact-infimum extension are not formalized end to end. See [the audit summary](../AUDIT.md) for the most recent verification and [the original audit notes](AUDIT_STATUS.md) for the archive's earlier checks.
+<!-- BEGIN GENERATED STATUS SUMMARY -->
+
+**Lean — Main:** Resolved · **Lean — Extensions:** Partial · 1/2
+
+<!-- END GENERATED STATUS SUMMARY -->
+
+The project pins Lean and mathlib v4.19.0. The [full build and kernel audit](https://github.com/Its-Kimi/Kimis-Open-Problems/actions/runs/46302588208) passed on 29 November 2026. The original 0.98 question is proved unconditionally; the stronger computer-assisted lower bound and the exact-infimum extension are not formalized end to end. See [the audit summary](../AUDIT.md) for the most recent verification and [the original audit notes](AUDIT_STATUS.md) for the archive's earlier checks.
 
 ## Original question
 
@@ -33,7 +39,7 @@ All modules in the current project compiled in the recorded full build. The stat
 | [MainCertificates](IRDCS/MainCertificates.lean) | Bernstein cells and universal progression bound | Kernel-verified |
 | [Main98](IRDCS/Main98.lean) | Penalty budget and unconditional original theorem | Kernel-verified |
 
-`MainTheoremGoal` is a proposition, not a proved theorem. `V22_conditional` has explicit hypotheses encoding major outstanding proofs. None are asserted as axioms. The absence of `sorry` does not discharge these exact-infimum obligations. The project formally proves the original 0.98 problem, but not the stronger 0.9862616 bound, the global infimum, or the supremum bounds. The catalogue reports **Resolved** for the original result, **Resolved** for main Lean verification, and **Partial (1/2)** for extension Lean verification. The length-146 witness is fully checked; the established universal supremum upper bound is not. The five unfinished research objectives are excluded from formal coverage. Research completion is 2/7. These scopes are independent. See [main result verification](../README.md#main-result-verification) and [extension verification](../README.md#extension-verification) for the corresponding evidence and obligations.
+`MainTheoremGoal` is a proposition, not a proved theorem. `V22_conditional` has explicit hypotheses encoding major outstanding proofs. None are asserted as axioms. The absence of `sorry` does not discharge these exact-infimum obligations. The project formally proves the original 0.98 problem, but not the stronger 0.9862616 bound, the global infimum, or the supremum bounds. The length-146 witness is fully checked; the established universal supremum upper bound is not. Unfinished research objectives are excluded from formal coverage. Research completion and formal coverage are independent; see the generated status overview above and the [structured inventory](../status.json). See [main result verification](../README.md#main-result-verification) and [extension verification](../README.md#extension-verification) for the corresponding evidence and obligations.
 
 ## Build and inspect on a network-enabled Lean installation
 

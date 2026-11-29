@@ -122,7 +122,12 @@ class BadgeTests(unittest.TestCase):
                 (directory/"status.json").write_text(json.dumps(data),encoding="utf-8")
                 # Include optional markers even for the uninvestigated case.
                 (directory/"README.md").write_text("".join(marker("BADGE "+key)
-                      for key in ("research","extensions","lean-main","lean-extensions")),encoding="utf-8")
+                      for key in ("research","extensions","lean-main","lean-extensions"))+
+                      marker("STATUS SUMMARY"),encoding="utf-8")
+                if slug == "beta":
+                    (directory/"lean").mkdir()
+                    (directory/"lean/README.md").write_bytes(
+                        ("# Lean notes\n"+marker("STATUS SUMMARY")+"\nPreserve prose.\n").replace("\n","\r\n").encode())
             outputs=build(root)
             visual=outputs[root/"README.md"].decode()
             index=outputs[root/"llms.txt"].decode()
@@ -130,11 +135,24 @@ class BadgeTests(unittest.TestCase):
             self.assertIn("| Resolved | Partial · 3/5 | Resolved | Resolved · 3/3 |",index)
             self.assertIn("| Resolved | — | — | — |",index)
             self.assertNotIn(root/"assets/badges/alpha/extensions.svg",outputs)
-            self.assertIn("—",outputs[root/"problems/alpha/README.md"].decode())
+            self.assertIn("**Research:** Resolved · **Extensions:** —",outputs[root/"problems/alpha/README.md"].decode())
+            beta=root/"problems/beta"
+            self.assertIn("**Extensions:** Partial · 3/5",outputs[beta/"README.md"].decode())
+            self.assertIn("**Lean — Extensions:** Resolved · 3/3",outputs[beta/"README.md"].decode())
+            self.assertIn(b"**Lean",outputs[beta/"lean/README.md"])
+            self.assertIn("Resolved · 3/3",outputs[beta/"lean/README.md"].decode())
+            self.assertNotIn("**Research:**",outputs[beta/"lean/README.md"].decode())
+            self.assertTrue(outputs[beta/"lean/README.md"].endswith(b"Preserve prose.\r\n"))
             for path, data in outputs.items():
                 path.parent.mkdir(parents=True,exist_ok=True)
                 path.write_bytes(data)
             self.assertEqual(outputs,build(root))
+            data=json.loads((beta/"status.json").read_text())
+            data["extensions"][-1]["research"]=self.claim("resolved")
+            (beta/"status.json").write_text(json.dumps(data),encoding="utf-8")
+            refreshed=build(root)
+            self.assertIn("**Extensions:** Partial · 4/5",refreshed[beta/"README.md"].decode())
+            self.assertIn("Partial · 3/4",refreshed[beta/"lean/README.md"].decode())
             (root/"problems/delta").mkdir()
             with self.assertRaisesRegex(ValueError,"Missing status.json"):
                 build(root)
