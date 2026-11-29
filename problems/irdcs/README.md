@@ -60,16 +60,16 @@ python verify_length146.py
 
 [Main](#main-result-verification) · [Extensions](#extension-verification) · [Lean project and build instructions](lean/README.md) · [Recorded audit](AUDIT.md#lean-419)
 
-The following statuses reflect the recorded local Lean 4.19 audit, not a new end-to-end build. Computational verification is separate.
+The full pinned Lean and mathlib 4.19 project passed the [29 November 2026 kernel audit](https://github.com/Its-Kimi/Kimis-Open-Problems/actions/runs/46302588208). Computational verification and the scope of each formal theorem remain separate.
 
 #### Main result verification
 
-<img src="../../assets/partial.svg" alt="Main result Lean verification: Partial" width="58">
+<img src="../../assets/resolved.svg" alt="Main result Lean verification: Resolved" width="58">
 
-**Original 0.98 question.** The finite model, duality and certificate soundness modules compiled in the recorded local audit, and the length-23 lower certificate passed kernel checks. These are components of a proof, not an all-length formalization.
+**Original 0.98 question — Resolved in Lean.** The unconditional theorem `IRDCS.Main98.original_question_proved : IRDCS.OriginalQuestionGoal` proves that every nontrivial IRDCS has heft at least 0.98, for every admissible length. The independent proof uses exact rational polynomial weights, 87 Bernstein certificate cells, a rank-independent tail bound, and a finite/analytic penalty budget. No exact-infimum, rounding or external arithmetic-checker hypotheses are required.
 
-- [Finite model and lower-bound implication](lean/IRDCS/Basic.lean) · [Finite duality](lean/IRDCS/Dual.lean) · [Certificate soundness](lean/IRDCS/FiniteCertificates.lean) · [Length-23 certificate](lean/IRDCS/ExampleCertificates.lean).
-- Outstanding: prove the universal lower bound (including the progression inequality, transfer, quadrature and all finite cases) in Lean, and discharge `OriginalQuestionGoal` in [Goals.lean](lean/IRDCS/Goals.lean). Neither the original 0.98 statement nor the stronger 0.9862616 bound is verified end to end.
+- [Main theorem](lean/IRDCS/Main98.lean) · [Polynomial moments and geometry](lean/IRDCS/MainPolynomial.lean) · [Progression certificates](lean/IRDCS/MainCertificates.lean) · [Successful kernel audit](https://github.com/Its-Kimi/Kimis-Open-Problems/actions/runs/46302588208).
+- The full project builds under Lean and mathlib v4.19.0. The final theorem depends only on `propext`, `Classical.choice` and `Quot.sound`. The stronger computer-assisted bound 0.9862616 has not been formalized end to end.
 
 #### Extension verification
 
@@ -86,7 +86,7 @@ The additional results and extensions are assessed independently of the original
 | At least three hits per class | **Open (goal only).** `ThreeHitQuestion` is a proposition, not a proof of existence or impossibility. [Goal](lean/IRDCS/Goals.lean) |
 | Multidimensional generalization | — No formalization attempted. [Research formulation](research/IRDCS_complete_proofs.md#vii-multidimensional-generalization) |
 
-A full Lake build is unverified. In particular, `V22_conditional` does not discharge its four hypotheses, and `MainTheoremGoal` refers to the exact-infimum investigation, not the original 0.98 question. See [outstanding proof obligations](AUDIT.md#outstanding-checks) and the [historical Lean audit](lean/AUDIT_STATUS.md#remaining-lean-obligations).
+The full Lake build passed, but extension proofs remain incomplete. In particular, `V22_conditional` does not discharge its four hypotheses, and `MainTheoremGoal` refers to the exact-infimum investigation, not the original 0.98 question. See [outstanding proof obligations](AUDIT.md#outstanding-checks) and the [historical Lean audit](lean/AUDIT_STATUS.md#remaining-lean-obligations).
 
 ## Research materials and references
 

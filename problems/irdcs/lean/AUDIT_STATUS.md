@@ -1,6 +1,6 @@
 # Verification status — IRDCS Lean addendum
 
-> Historical audit record. The compiler-unavailable statements below describe that earlier audit, not the current repository status. See the [later audit summary](../AUDIT.md) and [Lean overview](README.md) for subsequent local compilation and kernel checks.
+> Historical audit record. The compiler-unavailable statements below describe that earlier audit, not the current repository status. See the [later audit summary](../AUDIT.md) and [Lean overview](README.md) for subsequent local compilation, the successful full build, and the end-to-end original-question proof.
 
 ## Scope and trust boundary
 

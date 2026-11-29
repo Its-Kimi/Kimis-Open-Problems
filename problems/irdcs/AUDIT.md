@@ -9,7 +9,11 @@
 
 ## Lean 4.19
 
-The finite model, finite duality, certificate soundness, and exact-infimum arithmetic modules compiled using a local subset of pinned mathlib. Switching three finite checks to `decide +kernel` verified the two length-23 certificates and exact length-146 heft. The stationary equations elaborated in an audit copy with explicitly typed operations. The abstract final exact-infimum implication passed with four proof obligations as hypotheses. The full Lake build remains unverified.
+The finite model, finite duality, certificate soundness, and exact-infimum arithmetic modules compiled using a local subset of pinned mathlib. Switching three finite checks to `decide +kernel` verified the two length-23 certificates and exact length-146 heft. The stationary equations elaborated in an audit copy with explicitly typed operations. The abstract final exact-infimum implication passed with four proof obligations as hypotheses. The full Lake build subsequently passed on 29 November 2026. [Preserved audit excerpt](lean/audit/original-question-kernel.log).
+
+### Original question — end-to-end kernel verification
+
+The [successful GitHub Actions audit](https://github.com/Its-Kimi/Kimis-Open-Problems/actions/runs/46302588208) checked commit `c8003f7a5c79ca542821225414fadb01ff266a5e` with Lean and mathlib v4.19.0. The complete independent polynomial-dual proof is in [Main98.lean](lean/IRDCS/Main98.lean). It uses exact rational identities, 87 Bernstein cells and an analytic tail and penalty estimate; finite checks use kernel reduction. The audited declarations `IRDCS.Main98.rational_lower98` and `IRDCS.Main98.original_question_proved` depend only on `propext`, `Classical.choice`, and `Quot.sound`. The placeholder scan passed. The latter theorem has type `IRDCS.OriginalQuestionGoal`, i.e. the universal lower bound 0.98 for nontrivial IRDCS. No additional hypotheses remain. This is a separate proof of the original question, not formal verification of the stronger 0.9862616 theorem or the exact-infimum extension.
 
 ## Outstanding checks
 

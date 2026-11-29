@@ -22,3 +22,7 @@ import IRDCS
 #check IRDCS.SupremumUpperGoal
 #check IRDCS.SupremumLowerGoal
 #check IRDCS.ThreeHitQuestion
+
+#print axioms IRDCS.Main98.rational_lower98
+#print axioms IRDCS.Main98.original_question_proved
+#check IRDCS.Main98.original_question_proved

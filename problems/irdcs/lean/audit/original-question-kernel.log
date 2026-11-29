@@ -1,0 +1,19 @@
+GitHub Actions audit excerpt
+Run: https://github.com/Its-Kimi/Kimis-Open-Problems/actions/runs/46302588208
+Verified commit: c8003f7a5c79ca542821225414fadb01ff266a5e
+Lean and mathlib: v4.19.0
+Conclusion: success
+
+2026-11-29T19:46:36.9690298Z ⚠ [6662/6671] Built IRDCS.MainPolynomial
+2026-11-29T19:46:39.6732185Z ✔ [6663/6671] Built IRDCS.MainCertificateBase
+2026-11-29T19:50:20.1376183Z ⚠ [6664/6671] Built IRDCS.MainCertificateRanks3to5
+2026-11-29T19:50:38.3006276Z ⚠ [6665/6671] Built IRDCS.MainCertificateRanks6to14
+2026-11-29T19:51:37.3457441Z ⚠ [6666/6671] Built IRDCS.MainCertificateRanks2
+2026-11-29T19:52:58.1200670Z ✔ [6667/6671] Built IRDCS.MainCertificateTail
+2026-11-29T19:53:02.3242508Z ✔ [6668/6671] Built IRDCS.MainCertificates
+2026-11-29T19:53:22.2436760Z ⚠ [6669/6671] Built IRDCS.Main98
+2026-11-29T19:53:24.8528215Z Build completed successfully.
+2026-11-29T19:53:32.2214363Z 'IRDCS.Main98.rational_lower98' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:53:32.2215280Z 'IRDCS.Main98.original_question_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-29T19:53:32.2215956Z IRDCS.Main98.original_question_proved : IRDCS.OriginalQuestionGoal
+2026-11-29T19:53:32.3495312Z PASS: no explicit proof placeholders, extra axioms, native_decide or unsafe declarations in source.

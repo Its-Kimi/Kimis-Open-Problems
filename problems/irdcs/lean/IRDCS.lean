@@ -7,3 +7,6 @@ import IRDCS.Stationary
 import IRDCS.V22Arithmetic
 import IRDCS.Continuum
 import IRDCS.Goals
+import IRDCS.MainPolynomial
+import IRDCS.MainCertificates
+import IRDCS.Main98
