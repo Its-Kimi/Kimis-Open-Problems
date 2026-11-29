@@ -1,6 +1,6 @@
 # Publication design · K.O.P.
 
-The visual identity and deterministic typesetting standard for all papers, scientific figures and publication assets. For research scope, verification, status labels, repository structure and navigation, follow [AGENTS.md](AGENTS.md). Design must never change the meaning or evidence status of a result.
+The visual identity and deterministic typesetting standard for all papers, scientific figures and publication assets. For research scope, verification, status labels, repository structure and navigation, follow [AGENTS.md](AGENTS.md). Design must never change the meaning or evidence status of a result. Apply the [repository-wide scalability policy](AGENTS.md#repository-wide-scalability): reuse shared design tokens, generators, layouts and deterministic build infrastructure; parameterize content-dependent variations rather than duplicating visual systems. Test representative growth cases without compromising the approved visual identity or scientific integrity.
 
 ## Excellence beyond the written rules
 
