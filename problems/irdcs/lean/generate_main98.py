@@ -110,8 +110,8 @@ def generate_cell(k,j,side,lo,hi,yl,yh,arr):
     global cells,min_coeff
     cells+=1;min_coeff=arr.min() if min_coeff is None else min(min_coeff,arr.min())
     name=f'cell_{cells}'
-    ds=f'({rat(lo)}+({rat(hi-lo)})*x)'
-    ys=f'({rat(yl)}+({rat(yh-yl)})*v)'
+    ds=f'({rat(lo)}+({rat(hi)}-{rat(lo)})*x)'
+    ys=f'({rat(yl)}+({rat(yh)}-{rat(yl)})*v)'
     lim=limtext(k,side,ds)
     out.append(f"""private theorem {name} (d y : ℚ) (hl : {rat(lo)}≤d) (hh : d≤{rat(hi)})
     (hy0 : {rat(yl)}≤y) (hy1 : y≤{rat(yh)}) :
@@ -208,11 +208,45 @@ out.append("""theorem polynomial_row_bound (k j : ℕ) (d s : ℚ)
     interval_cases k
 """)
 for k in range(2,15):
-    out.append(f'    · norm_num at hlo hhi hs1 hs2 ⊢\n      exact rank_{k} j d s hd hlo hhi hs1 hs2 hj hjl hjh\n')
+    if k==2:
+        out.append('    · norm_num at hlo hhi hs1 hs2 ⊢\n      exact rank_2 j d s hd hlo (by simpa only [one_mul] using hhi) (by simpa only [one_mul] using hs1) hs2 hj hjl hjh\n')
+    else:
+        out.append(f'    · norm_num at hlo hhi hs1 hs2 ⊢\n      exact rank_{k} j d s hd hlo hhi hs1 hs2 hj hjl hjh\n')
 out.append('\nend IRDCS.Main98\n')
 print('Exact certificates:',cells,'minimum coefficient',min_coeff,'tail minimum',tail.min())
 def generate(path):
-    Path(path).write_text(''.join(out),encoding='utf8')
+    full=''.join(out)
+    dest=Path(path).parent
+    dest.mkdir(parents=True,exist_ok=True)
+    split_at=full.index('private theorem tail_unit')
+    tail_end=full.index('private theorem cell_1')
+    base=full[:split_at]+'\nend IRDCS.Main98\n'
+    (dest/'MainCertificateBase.lean').write_text(base,encoding='utf8')
+    pre='import IRDCS.MainCertificateBase\n\nnamespace IRDCS.Main98\nopen scoped BigOperators\nset_option maxHeartbeats 0\nset_option maxRecDepth 10000\n\n'
+    (dest/'MainCertificateTail.lean').write_text(pre+full[split_at:tail_end]+'\nend IRDCS.Main98\n',encoding='utf8')
+    bounds_end=full.index('private theorem rank_2')
+    dispatcher_start=full.index('theorem polynomial_row_bound')
+    cellblocks=re.split(r'(?=private theorem cell_\d+|private theorem bound_\d+_)',full[tail_end:bounds_end])
+    rankblocks=re.split(r'(?=private theorem rank_\d+)',full[bounds_end:dispatcher_start])
+    grouped={2:[],3:[],4:[]}
+    pending=[]
+    for block in cellblocks:
+        if block.startswith('private theorem cell_'):pending.append(block)
+        elif block.startswith('private theorem bound_'):
+            k=int(re.match(r'private theorem bound_(\d+)_',block)[1])
+            group=2 if k==2 else 3 if k<=5 else 4
+            grouped[group].extend(pending+[block]);pending=[]
+    assert not pending
+    for block in rankblocks:
+        if not block:continue
+        k=int(re.match(r'private theorem rank_(\d+)',block)[1])
+        group=2 if k==2 else 3 if k<=5 else 4
+        grouped[group].append(block.replace('private theorem rank_','theorem rank_',1))
+    names=['MainCertificateRanks2','MainCertificateRanks3to5','MainCertificateRanks6to14']
+    for group,name in zip([2,3,4],names):
+        (dest/(name+'.lean')).write_text(pre+''.join(grouped[group])+'\nend IRDCS.Main98\n',encoding='utf8')
+    Path(path).write_text(''.join(f'import IRDCS.{n}\n' for n in ['MainCertificateTail']+names)+'\nnamespace IRDCS.Main98\n'+full[dispatcher_start:],encoding='utf8')
+
 if __name__=='__main__':
-    import sys
+    import sys,re
     generate(sys.argv[1] if len(sys.argv)>1 else 'MainCertificates.lean')
