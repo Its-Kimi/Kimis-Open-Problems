@@ -100,6 +100,24 @@ Organize each investigation as **Catalogue → Problem overview → Paper → De
 - Never downgrade an established original result because extensions or formalization remain unfinished. Equally, never promote a candidate, conditional argument, finite search, numerical experiment, or unverified proof to a resolved result. A maintainer may conclude an investigation and publish its established results without finishing every extension.
 - Check claims against the actual proof, exact verifier, audit and Lean statement. Distinguish current runs from historical logs, and mathematical implications from executable arithmetic. Status upgrades require adequate evidence, not merely an attractive presentation or an axiom/placeholder scan.
 
+### Known but uninvestigated extensions
+
+Investigating optional extensions is not a requirement for completing the original research objective. If the source problem explicitly lists optional extensions, follow-up questions or generalizations that the investigation does not pursue, document them concisely in the problem README under **Extensions**, in a clearly labeled **Not investigated** subsection. Preserve their original scope, cite their source, and state that no research or formal verification was attempted. Do not invent progress or a proof obligation merely because a direction is known.
+
+Distinguish these cases consistently:
+
+| Situation | Extensions status |
+| --- | --- |
+| No known extensions | — |
+| Known extensions, none investigated | — |
+| Investigated extensions, no established result or substantive progress | Open · 0/N |
+| Substantive but incomplete progress | Partial · K/N |
+| All investigated objectives established | Resolved · N/N |
+
+Here N counts explicitly investigated objectives only, and K counts the established subset. Merely listing a known extension does not constitute investigation. Keep known but uninvestigated directions outside the counted `extensions` array in `status.json`; document them separately in prose. If none have been investigated, use an empty array, an em dash in the Extensions column, and only the unscoped main Lean badge. Uninvestigated directions enter neither research completion nor formal coverage counts. If investigation begins later, add the objective and its evidence to the inventory and regenerate the affected views. Do not remove previously investigated objectives from the denominator simply because work on them has stopped.
+
+Check the original source carefully before classifying a question as optional. Required subquestions, cases, hypotheses and proof obligations belonging to the defined original objective are not extensions; they cannot be excluded to justify a Resolved main research status. If only a narrower objective has been answered, state its scope explicitly and do not claim resolution of the entire original problem.
+
 ### Independent extension counts
 
 Use two distinct denominators. In the Extensions column, show the number of established extension objectives over the total number of explicitly investigated extension objectives (research completion). In the extension Lean entry, show the number of fully kernel-verified established extension objectives over the number of established extension objectives (formal coverage). For example, five investigated objectives with three established and all three formally proved yield Extensions **Partial 3/5** and extension Lean **Resolved 3/3**. The two open research objectives do not count as missing formal proofs.
