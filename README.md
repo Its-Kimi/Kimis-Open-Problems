@@ -21,3 +21,5 @@ AI assistance is documented in each entry.
 ## Contributing
 
 Everyone is welcome to contribute, regardless of background or experience. Corrections, proof reviews, alternative approaches, new results, computational checks and Lean formalizations are all encouraged. Open an [issue](https://github.com/Its-Kimi/Kimis-Open-Problems/issues/new/choose) or submit a [pull request](https://github.com/Its-Kimi/Kimis-Open-Problems/pulls). I personally review contributions before accepting them, and substantial contributions will be appropriately credited. See the [contribution guidelines](CONTRIBUTING.md).
+
+Research credit is assigned **per result**, not merely per repository: independent contributors retain authorship of their own results, joint work credits its actual co-authors, and formalization, verification and corrections receive appropriate role-specific credit. See the [attribution policy](CONTRIBUTING.md#research-attribution).

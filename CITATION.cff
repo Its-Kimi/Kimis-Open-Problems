@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite Kimi and the specific paper, problem entry, or release used. Public profiles for attribution and related work: https://github.com/Its-Kimi and https://x.com/KimiKnowsNothin."
+message: "Please cite the actual authors of the specific paper, result, or release used. This metadata credits Kimi as collection creator and maintainer; it does not assign authorship of contributed results. Kimi's public profiles: https://github.com/Its-Kimi and https://x.com/KimiKnowsNothin."
 title: "Kimi's Open Problems"
 type: software
 authors:

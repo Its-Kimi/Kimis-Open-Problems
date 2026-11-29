@@ -25,4 +25,20 @@ State exact hypotheses, distinguish proofs from conjectures and numerical eviden
 
 Kimi personally reviews contributions and makes final acceptance decisions. Submission does not imply endorsement or mathematical verification. Changes may be accepted, revised or declined based on correctness, evidence and relevance. Substantial contributions will be credited by agreement, with appropriate acknowledgment or authorship reflecting actual intellectual contributions. Identify your preferred public attribution in the PR if desired. Respect third-party rights; do not submit material you lack permission to share. No new license or copyright transfer is implied by these guidelines.
 
+## Research attribution
+
+Kimi is the founder and maintainer of this collection, not automatically the author of every result published here. Attribution follows the actual intellectual contribution.
+
+| Contribution | Credit |
+| --- | --- |
+| Independently established result or proof | Author of that result |
+| Substantial joint mathematical or scientific work | Co-author of the relevant result or paper, by agreement |
+| Independent Lean formalization | Formalization author or contributor, with its precise scope |
+| Independent verification, computation, or important correction | Named contributor, with the specific role |
+| Minor editorial or documentation change | Contributor credit through the PR and commit history |
+
+For substantial accepted work, record the contributor's preferred public name or alias, optional public profile links, exact result or scope, role, and relevant PR or source in the problem page. Place authorship in the relevant publication and citation metadata when appropriate; preserve the distinction between the author of the original question and the author of a solution. A repository maintainer, reviewer or merger is not a co-author merely by virtue of that role. Never add, remove or change authorship without evidence and agreement from the affected contributors. Cite external work and preserve priority. Keep PDF and canonical Markdown author lists synchronized when publication authorship changes.
+
+When citing a result, cite the actual authors and the particular paper or result; cite Kimi separately as collection maintainer only when relevant. Public aliases are welcome; legal names are not required. Do not publish personal information without permission.
+
 Constructive disagreement is welcome. Focus criticism on claims and evidence, not people.

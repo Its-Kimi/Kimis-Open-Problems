@@ -25,7 +25,15 @@
 - [ ] Relevant AI assistance and third-party material are disclosed, if applicable.
 - [ ] Paper formats and related navigation are synchronized if affected.
 
-## Attribution (optional)
+## Research attribution
 
-<!-- Preferred public name or handle; describe substantial contributions. -->
+<!-- For substantial contributions, state proposed result-level credit. Public identity is optional; aliases are welcome. -->
+
+- Preferred public name / handle (optional):
+- Role: author / co-author / formalizer / verifier / correction / other
+- Exact result or contribution scope:
+- Public profile or source link (optional):
+- Other contributors and prior work (if applicable):
+
+<!-- Authorship reflects actual contributions and is agreed during review. See CONTRIBUTING.md#research-attribution. -->
 
