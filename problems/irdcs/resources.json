@@ -22,6 +22,11 @@
       "description": "Replay instructions, independent verification programs, immutable archive inputs and exact-arithmetic logs."
     },
     {
+      "label": "Supremum bounds and integer transfer",
+      "path": "research/supremum/ASYMPTOTIC_SUPREMUM.md",
+      "description": "Bidirectional rounding, attained continuum maximum, equality with asymptotic finite maximum, exact bounds and remaining objectives."
+    },
+    {
       "label": "Exact lower-bound verifier",
       "path": "verify_standalone.py",
       "description": "Integer/rational certificates and nodal arrays W, P, D."

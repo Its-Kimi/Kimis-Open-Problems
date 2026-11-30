@@ -38,21 +38,6 @@ The computer-assisted proof uses exact rational and integer arithmetic, independ
 
 [Read the proof (§§1–4)](IRDCS-paper.pdf) · [Canonical proof text](IRDCS-paper.md#1-problem-and-main-theorem) · [Exact verifier](verify_standalone.py)
 
-## Additional established results
-
-**Exact global and asymptotic infima.** Let $H_n$ denote the minimum heft at length $n$ (or $+\infty$ when no nontrivial cover exists). The [complete computer-assisted proof](research/exact-global-infimum/EXACT_GLOBAL_INFIMUM.md) establishes
-
-$$
-H_{\inf}=\inf_{n\ge1}H_n=\lim_{n\to\infty}H_n=\log\frac{bdfh}{aceg}.
-$$
-
-Here $a,b,c,d,e,f,g,h$ are isolated positive algebraic endpoints defined in the proof. The constant begins $0.98626919248130224684213058411849244247914821529935213573\ldots$. It is transcendental and no finite IRDCS attains it. The exact-infimum result is not yet formalized end to end in Lean. [Proof and certificates](research/exact-global-infimum/EXACT_GLOBAL_INFIMUM.md) · [Reproduce](research/exact-global-infimum/REPRODUCE.md).
-
-- **Arbitrarily large minimum modulus.** For any $M>0$ there is a nontrivial IRDCS whose every modulus exceeds $M$. The rounding and exact-completion argument produces covers for all sufficiently large integer lengths, with every modulus at least $n/10$ and heft converging to the infimum. [Proof](research/exact-global-infimum/EXACT_GLOBAL_INFIMUM.md).
-
-- **Explicit upper bound for the infimum.** A verified cover of length 146 with 55 classes has heft approximately $0.986516183796459$. Its exact rational value gives an upper bound for the global infimum. [Witness and exact heft](verify_length146.py) · [Lean witness](lean/IRDCS/Witness.lean).
-- **Universal upper bound for the supremum.** The computer-assisted bound $H_{\sup}\leq1.0823$ was reproduced in the recorded audit. This bound does not require the proposed rounding theorem. [Supremum proof and certificates](research/IRDCS_complete_proofs.md#supremum--current-bounds-and-proposed-proof) · [Audit](AUDIT.md#reproduced-checks).
-
 ## Extensions
 
 <!-- BEGIN GENERATED BADGE extensions -->
@@ -61,16 +46,29 @@ Here $a,b,c,d,e,f,g,h$ are isolated positive algebraic endpoints defined in the 
 
 <!-- END GENERATED BADGE extensions -->
 
-The original question is resolved independently of these additional directions. Write $H_{\inf}$ and $H_{\sup}$ for the global infimum and supremum of finite hefts.
+The original question is resolved independently of these additional directions. Write $H_{\inf}$ and $H_{\sup}$ for the global infimum and supremum of finite hefts. All counted objectives are listed below: established results first, then unfinished research. See the [structured inventory](status.json).
 
-The exact infimum and arbitrarily large minimum modulus are established in the closure proof. The exact supremum, three-hit question and multidimensional generalization remain unfinished.
+### Additional established results
+
+**Exact global and asymptotic infima — Resolved.** Let $H_n$ denote the minimum heft at length $n$ (or $+\infty$ when no nontrivial cover exists). The [complete computer-assisted proof](research/exact-global-infimum/EXACT_GLOBAL_INFIMUM.md) establishes
+
+$$
+H_{\inf}=\inf_{n\ge1}H_n=\lim_{n\to\infty}H_n=\log\frac{bdfh}{aceg}.
+$$
+
+Here $a,b,c,d,e,f,g,h$ are isolated positive algebraic endpoints defined in the proof. The constant begins $0.98626919248130224684213058411849244247914821529935213573\ldots$. It is transcendental and no finite IRDCS attains it. The exact-infimum result is not yet formalized end to end in Lean. [Proof and certificates](research/exact-global-infimum/EXACT_GLOBAL_INFIMUM.md) · [Reproduce](research/exact-global-infimum/REPRODUCE.md).
+
+- **Arbitrarily large minimum modulus — Resolved.** For any $M>0$ there is a nontrivial IRDCS whose every modulus exceeds $M$. The rounding and exact-completion argument produces covers for all sufficiently large integer lengths, with every modulus at least $n/10$ and heft converging to the infimum. [Proof](research/exact-global-infimum/EXACT_GLOBAL_INFIMUM.md).
+
+- **Explicit length-146 witness — Resolved.** A verified cover of length 146 with 55 classes has heft approximately $0.986516183796459$. Its exact rational value gives an upper bound for the global infimum. [Witness and exact heft](verify_length146.py) · [Lean witness](lean/IRDCS/Witness.lean).
+- **Universal upper bound for the supremum — Resolved.** The computer-assisted bound $H_{\sup}\leq1.0823$ was reproduced in the recorded audit. The universal bound is independent of rounding. [Supremum proof and certificates](research/IRDCS_complete_proofs.md#supremum--current-bounds-and-proposed-proof) · [Audit](AUDIT.md#reproduced-checks).
+
+### Unfinished extensions
 
 <details>
-<summary>Extension objectives and supporting evidence</summary>
+<summary>Research progress and supporting evidence</summary>
 
-The separately scoped [additional established results](#additional-established-results) and the unfinished objectives below constitute the counted extension objectives. See the [structured inventory](status.json).
-
-- **Exact supremum and continuum maximum — Partial.** Exact computational certificates bound the continuum maximum strictly between $1.0815245285$ and $1.08222081$. The proposed transfer of the lower bound to finite systems depends on objective-preserving rounding; exact optimality and attainment remain open. [Supremum research](research/IRDCS_complete_proofs.md#supremum--current-bounds-and-proposed-proof) · [Certificate archive](research/archives/irdcs_supremum_v1.zip).
+- **Exact supremum and continuum maximum — Partial.** Objective-preserving rounding establishes the asymptotic maximum $C_{\max}=\lim_{n\to\infty}M_n$, where $M_n$ is maximum heft at length $n$. The proved bounds are $1.0815245285<C_{\max}<1.08222081$ and $1.0815245285<H_{\sup}\leq1.0823$. The exact value and possible exceptional finite maximizer remain open. [Current proof and replay](research/supremum/ASYMPTOTIC_SUPREMUM.md).
 - **At least three hits per class — Open.** A nontrivial three-hit cover has not been established here. The dossier records an external search reporting exclusion of primitive lengths through 107, without independently certified proof traces for its larger runs. [Open question](OPEN.md#three-hit-irdcs) · [Search evidence](research/IRDCS_complete_proofs.md#external-evidence-and-reduction) · [Exact finite model](research/IRDCS_complete_proofs.md#exact-finite-feasibility-model).
 - **Multidimensional generalization — Open.** Candidate formulations are recorded, but no theorem or numerical certificate is claimed. [Extension VII](research/IRDCS_complete_proofs.md#vii-multidimensional-generalization).
 

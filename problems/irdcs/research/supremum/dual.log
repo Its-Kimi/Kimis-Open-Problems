@@ -1,0 +1,4 @@
+PASS exact continuous constraints 1380378 vertex evaluations
+PASS asymptotic upper < 1.08222081 and tail n >= 4070
+PASS all 4069 small lengths; exceptional discrete certificates 755
+PASS global upper bound <= 1.0823

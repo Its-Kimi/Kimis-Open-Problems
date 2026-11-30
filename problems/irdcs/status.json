@@ -38,6 +38,7 @@
       "research": {
         "status": "resolved",
         "evidence": [
+          "AUDIT.md#supremum-transfer",
           "AUDIT.md#reproduced-checks",
           "research/IRDCS_complete_proofs.md#supremum--current-bounds-and-proposed-proof"
         ]
@@ -92,6 +93,7 @@
       "research": {
         "status": "partial",
         "evidence": [
+          "research/supremum/ASYMPTOTIC_SUPREMUM.md",
           "research/IRDCS_complete_proofs.md#supremum--current-bounds-and-proposed-proof"
         ]
       },

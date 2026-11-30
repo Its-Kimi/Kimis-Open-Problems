@@ -12,6 +12,12 @@ This index presents the archived research manuscripts by mathematical contributi
 
 The consolidated proof establishes the exact global and asymptotic infima, transcendence, nonattainment and arbitrarily large minimum modulus. It completes the V22 certificate chain and supplies the analytic upper-bound proof. Full formalization in Lean remains partial.
 
+## Current supremum bounds
+
+[Integer transfer and asymptotic characterization](supremum/ASYMPTOTIC_SUPREMUM.md) · [Fresh audit](../AUDIT.md#supremum-transfer)
+
+The continuum maximum equals the asymptotic maximum of finite hefts and is attained in the measure LP. The strict lower bound transfers to finite covers. The exact numerical optimum and global attainment remain open.
+
 ## Latest archived revisions
 
 **Exact global infimum — Latest archived revision**
@@ -28,7 +34,7 @@ This is the historical all-length manuscript whose proof obligations are dischar
 
 Original ID: Supremum V1 · Manuscript dated 27 November 2026.
 
-The universal upper bound is established by the reproduced computational argument; the exact supremum and transfer of the continuum lower bound to finite covers remain unfinished. Its version numbering is independent of the exact-infimum sequence.
+The universal upper bound is established by the reproduced computational argument. The current supremum proof above discharges the proposed integer-transfer step; the exact supremum remains unfinished. Its version numbering is independent of the exact-infimum sequence.
 
 ## Current publication and later verification
 

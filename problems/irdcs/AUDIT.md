@@ -5,7 +5,7 @@
 - The standalone exact verifier reproduced the universal lower bound of 0.9862616.
 - The small-length exclusion through 4000 and the 79-block lattice replay through 10^27 completed under the documented candidate constraints.
 - Independent exact checks reproduced the stationary-root enclosure, the eight kernel compatibility identities, the exact dual-value identity, and the spectral certificate.
-- The supremum upper-bound verifier reproduced 1.0823. The continuum lower certificate above 1.0815245285 passed, and its transfer to integer covers depends on the rounding argument.
+- The supremum upper-bound verifier reproduced 1.0823. The continuum lower certificate above 1.0815245285 passed. Its transfer to integer covers is established in the [supremum transfer proof](research/supremum/ASYMPTOTIC_SUPREMUM.md).
 
 ## Exact infimum closure
 
@@ -24,6 +24,10 @@
 The previously pending density residual and strengthened hinge computations are complete. Sections 6–7 of the proof supply the analytic upper-bound argument, including exact positive feasibility, simultaneous weighted matching and exact completion for both parities. The lower-bound branch is independent of rounding. These are mathematical arguments supported by exact computations, not an end-to-end kernel proof or an independently refereed publication.
 
 [Reproduction commands and environment](research/exact-global-infimum/REPRODUCE.md) · [Original V22 archive](research/archives/irdcs_v22_exact_global_infimum.zip).
+
+## Supremum transfer
+
+**30 November 2026 — mathematical proof and fresh exact replay.** The [current supremum proof](research/supremum/ASYMPTOTIC_SUPREMUM.md) establishes bidirectional rounding, equality of the asymptotic finite maximum and the attained continuum maximum, and the strict lower bound for sufficiently large finite systems. The [primal replay](research/supremum/primal.log) checked 712 reflection orbits and 960 cells; the [dual replay](research/supremum/dual.log) checked 1,380,378 continuous evaluations and 4,069 small lengths. The resulting global bracket is $1.0815245285<H_{\sup}\leq1.0823$. Exact optimality and finite attainment are unresolved; end-to-end Lean verification and independent specialist review have not been obtained.
 
 ## Lean 4.19
 

@@ -234,10 +234,10 @@ Use concise problem titles describing the scientific objective. Avoid redundant 
 
 ### Problem-specific landing pages
 
-Use this hierarchy consistently: title and compact navigation; original problem and source; **Main result**; additional established results; **Extensions**; verification and reproduction (including **Lean verification** when applicable); research materials and references; a final collapsed agent-access disclosure. Follow the [human-first UX standard](DESIGN.md#human-first-repository-ux). Use stable heading anchors matching the catalogue.
+Use this hierarchy consistently: title and compact navigation; original problem and source; **Main result**; **Extensions** (additional established results followed by unfinished objectives); verification and reproduction (including **Lean verification** when applicable); research materials and references; a final collapsed agent-access disclosure. Follow the [human-first UX standard](DESIGN.md#human-first-repository-ux). Use stable heading anchors matching the catalogue.
 
 - Put the main theorem or discovery near the top, with a precise result, status, and direct proof/evidence links. Provide the PDF first and the Markdown second, using the scope-aware labels in [publication navigation](#publication-navigation). Readers should not need to understand the file tree to find the research.
-- Separate additional established results from open, partial, conditional, or conjectural extensions. Give each significant extension a concise objective, principal progress, precise status and direct link to its proof, certificate, formalization, or detailed research section.
+- Within the Extensions section, separate additional established results from open, partial, conditional, or conjectural extensions. Keep every counted objective within that section, with a clear status and evidence link; do not make a reader reconstruct the count from other sections. Give each significant extension a concise objective, principal progress, precise status and direct link to its proof, certificate, formalization, or detailed research section.
 - Prefer short paragraphs, succinct lists and only genuinely useful tables. Do not copy entire derivations, raw logs, or lengthy experiments into the landing page. Provide reproduction commands and describe what they do and do not establish.
 
 ### Publication and supporting research

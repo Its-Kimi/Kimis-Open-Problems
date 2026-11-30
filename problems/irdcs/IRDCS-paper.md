@@ -117,7 +117,7 @@ For every positive M there is a nontrivial IRDCS with every modulus greater than
 
 ### 6.3. Supremum and continuum maximum (partial)
 
-The recorded audit reproduced the computer-assisted universal upper bound 1.0823 for the finite supremum, independently of rounding. Exact computational certificates bound the continuum maximum strictly between 1.0815245285 and 1.08222081. The proposed transfer of the lower bound to finite covers requires objective-preserving rounding. The exact supremum and its attainment remain open. See [Supremum research](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/research/IRDCS_complete_proofs.md#supremum--current-bounds-and-proposed-proof) and its [certificate archive](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/research/archives/irdcs_supremum_v1.zip).
+Objective-preserving rounding proves that the attained continuum maximum equals the asymptotic maximum of finite hefts. Exact certificates bound this limit strictly between 1.0815245285 and 1.08222081. The global supremum is greater than 1.0815245285 and at most 1.0823. Its exact value and finite attainment remain open. See the [current proof and replay](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/research/supremum/ASYMPTOTIC_SUPREMUM.md).
 
 ### 6.4. At least three hits per class (open)
 
