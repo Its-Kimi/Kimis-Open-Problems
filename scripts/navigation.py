@@ -40,7 +40,11 @@ def load_resources(directory, *, load_json, exact_keys):
         require(target not in reserved, f"{path}: duplicate resource {target}")
         reserved.add(target)
     if paper is not None:
-        exact_keys(paper, ("markdown", "pdf"), path)
+        require(isinstance(paper, dict), f"{path}: paper must be an object")
+        fields = ("markdown", "pdf", "includes_extensions") if "includes_extensions" in paper else ("markdown", "pdf")
+        exact_keys(paper, fields, path)
+        require(type(paper.get("includes_extensions", False)) is bool,
+                f"{path}: includes_extensions must be a boolean")
         reserve(paper["markdown"], ".md")
         if paper["pdf"] is not None:
             reserve(paper["pdf"], ".pdf")
@@ -73,13 +77,18 @@ def absolute(slug, path, *, pdf=False):
     return (BLOB if pdf else RAW) + relative(f"problems/{slug}/{path}")
 
 
+def paper_label(paper, format_name):
+    title = "Paper + extensions" if paper.get("includes_extensions", False) else "Paper"
+    return f"{title} ({format_name})"
+
+
 def publication_nav(data):
     links = [link("Catalogue", "../../README.md#catalogue")]
     paper = data["paper"]
     if paper:
         if paper["pdf"]:
-            links.append("**" + link("Paper (PDF)", relative(paper["pdf"])) + "**")
-        links.append(link("Paper (Markdown)", relative(paper["markdown"])))
+            links.append("**" + link(paper_label(paper, "PDF"), relative(paper["pdf"])) + "**")
+        links.append(link(paper_label(paper, "Markdown"), relative(paper["markdown"])))
     if data["audit"]:
         links.append(link("Verification audit", relative(data["audit"])))
     return " · ".join(links)
@@ -99,7 +108,9 @@ def section_nav(text):
 def agent_nav(slug, data):
     links = []
     if data["paper"]:
-        links.append(link("Raw canonical paper", absolute(slug, data["paper"]["markdown"])))
+        paper = data["paper"]
+        label = "Raw canonical paper + extensions" if paper.get("includes_extensions", False) else "Raw canonical paper"
+        links.append(link(label, absolute(slug, paper["markdown"])))
     links.extend([link("Structured status inventory", "status.json"),
                   link("Resource index", "resources.json"), link("Agent index", "../../llms.txt")])
     if data["audit"]:
@@ -112,9 +123,10 @@ def agent_entry(slug, title, data, *, has_lean):
     def add(label, path, description, pdf=False):
         rows.append(f"- {link(label, absolute(slug, path, pdf=pdf))}: {description}")
     if data["paper"]:
-        add("Paper (Markdown)", data["paper"]["markdown"], "Canonical publication text; read first.")
-        if data["paper"]["pdf"]:
-            add("Paper (PDF)", data["paper"]["pdf"], "Typeset publication.", pdf=True)
+        paper = data["paper"]
+        add(paper_label(paper, "Markdown"), paper["markdown"], "Canonical publication text; read first.")
+        if paper["pdf"]:
+            add(paper_label(paper, "PDF"), paper["pdf"], "Typeset publication.", pdf=True)
     add("Problem page", "README.md", "Original question, results, extensions and verification scope.")
     add("Structured status inventory", "status.json", "Per-objective statuses and evidence; source of completion counts.")
     add("Resource index", "resources.json", "Canonical inventory of publication and supporting resource paths.")

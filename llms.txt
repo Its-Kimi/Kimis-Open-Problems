@@ -44,8 +44,8 @@ Read the canonical publication and problem page for the precise claim and limita
 
 ### IRDCS heft bounds
 
-- [Paper (Markdown)](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/IRDCS-paper.md): Canonical publication text; read first.
-- [Paper (PDF)](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/IRDCS-paper.pdf): Typeset publication.
+- [Paper + extensions (Markdown)](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/IRDCS-paper.md): Canonical publication text; read first.
+- [Paper + extensions (PDF)](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/IRDCS-paper.pdf): Typeset publication.
 - [Problem page](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/README.md): Original question, results, extensions and verification scope.
 - [Structured status inventory](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/status.json): Per-objective statuses and evidence; source of completion counts.
 - [Resource index](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/resources.json): Canonical inventory of publication and supporting resource paths.

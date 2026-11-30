@@ -1,7 +1,8 @@
 {
   "paper": {
     "markdown": "IRDCS-paper.md",
-    "pdf": "IRDCS-paper.pdf"
+    "pdf": "IRDCS-paper.pdf",
+    "includes_extensions": true
   },
   "audit": "AUDIT.md",
   "resources": [

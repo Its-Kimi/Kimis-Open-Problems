@@ -4,7 +4,7 @@ Research by Kimi ([GitHub](https://github.com/Its-Kimi) · [X/Twitter](https://x
 
 <!-- BEGIN GENERATED PUBLICATION NAV -->
 
-[Catalogue](../../README.md#catalogue) · **[Paper (PDF)](IRDCS-paper.pdf)** · [Paper (Markdown)](IRDCS-paper.md) · [Verification audit](AUDIT.md)
+[Catalogue](../../README.md#catalogue) · **[Paper + extensions (PDF)](IRDCS-paper.pdf)** · [Paper + extensions (Markdown)](IRDCS-paper.md) · [Verification audit](AUDIT.md)
 
 <!-- END GENERATED PUBLICATION NAV -->
 
@@ -152,7 +152,7 @@ AI assistance is documented in the paper. Original research and figures: [CC BY 
 
 <!-- BEGIN GENERATED AGENT NAV -->
 
-[Raw canonical paper](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/IRDCS-paper.md) · [Structured status inventory](status.json) · [Resource index](resources.json) · [Agent index](../../llms.txt) · [Audit](AUDIT.md)
+[Raw canonical paper + extensions](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/IRDCS-paper.md) · [Structured status inventory](status.json) · [Resource index](resources.json) · [Agent index](../../llms.txt) · [Audit](AUDIT.md)
 
 <!-- END GENERATED AGENT NAV -->
 

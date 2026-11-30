@@ -1,6 +1,6 @@
 # IRDCS — Research revisions
 
-[Problem overview](../README.md) · [Paper (PDF)](../IRDCS-paper.pdf) · [Verification audit](../AUDIT.md) · [Complete proof dossier](IRDCS_complete_proofs.md)
+[Problem overview](../README.md) · [Paper + extensions (PDF)](../IRDCS-paper.pdf) · [Verification audit](../AUDIT.md) · [Complete proof dossier](IRDCS_complete_proofs.md)
 
 This index presents the archived research manuscripts by mathematical contribution. Original version IDs and source files are retained for provenance. A latest revision is not necessarily a completed or verified result.
 

@@ -160,9 +160,15 @@ class Title(Flowable):
         return self.width,self.height
     def draw(self):
         c=self.canv
-        # The line break follows the grammatical structure of the original title.
-        lines=['Heft bounds for incongruent','restricted disjoint covering systems']
-        assert ' '.join(lines)==self.title
+        # Fit the canonical source title to the existing measure without hardcoded wording.
+        lines = []
+        for word in self.title.split():
+            proposal = (lines[-1] + " " + word) if lines else word
+            if lines and pdfmetrics.stringWidth(proposal,'STIXSemiBoldItalic',27.5) <= self.width:
+                lines[-1] = proposal
+            else:
+                lines.append(word)
+        assert len(lines) <= 2, "Title exceeds the two-line reference layout"
         c.setFillColor(INK)
         c.setFont('STIXSemiBoldItalic',27.5)
         for i,line in enumerate(lines):

@@ -126,7 +126,7 @@ class BadgeTests(unittest.TestCase):
                 if slug == "beta":
                     (directory/"paper.md").write_text("Canonical source")
                     (directory/"paper.pdf").write_bytes(b"fixture")
-                    resources["paper"] = {"markdown":"paper.md", "pdf":"paper.pdf"}
+                    resources["paper"] = {"markdown":"paper.md", "pdf":"paper.pdf", "includes_extensions":True}
                     resources["audit"] = "evidence.md"
                 if slug == "gamma":
                     (directory/"working notes.md").write_text("Draft")
@@ -150,8 +150,10 @@ class BadgeTests(unittest.TestCase):
             self.assertIn("### Beta",index)
             self.assertIn("### Gamma",index)
             self.assertIn("working%20notes.md",index)
-            self.assertEqual(index.count("[Paper (PDF)]"),1)
-            self.assertEqual(index.count("[Paper (Markdown)]"),2)
+            self.assertEqual(index.count("[Paper + extensions (PDF)]"),1)
+            self.assertEqual(index.count("[Paper + extensions (Markdown)]"),1)
+            self.assertEqual(index.count("[Paper (PDF)]"),0)
+            self.assertEqual(index.count("[Paper (Markdown)]"),1)
             self.assertEqual(index.count("[Lean project]"),1)
             self.assertIn("completed / investigated",visual)
             alpha_text = outputs[root/"problems/alpha/README.md"].decode()
@@ -160,8 +162,9 @@ class BadgeTests(unittest.TestCase):
             self.assertIn("[Research materials](#research-materials-and-references)",alpha_text)
             self.assertNotIn("[Extensions](#extensions)",alpha_text)
             beta_text = outputs[root/"problems/beta/README.md"].decode()
-            self.assertLess(beta_text.index("Paper (PDF)"), beta_text.index("Paper (Markdown)"))
-            self.assertIn("Raw canonical paper",beta_text)
+            self.assertLess(beta_text.index("Paper + extensions (PDF)"), beta_text.index("Paper + extensions (Markdown)"))
+            self.assertIn("Raw canonical paper + extensions",beta_text)
+            self.assertIn("[Paper (Markdown)]",outputs[root/"problems/gamma/README.md"].decode())
             self.assertNotIn(root/"assets/badges/alpha/extensions.svg",outputs)
             self.assertIn("**Research:** Resolved · **Extensions:** —",outputs[root/"problems/alpha/README.md"].decode())
             beta=root/"problems/beta"
@@ -194,6 +197,15 @@ class BadgeTests(unittest.TestCase):
             resources_path = beta/"resources.json"
             original_resources = resources_path.read_bytes()
             resource_data = json.loads(original_resources)
+            resource_data["paper"]["includes_extensions"] = "true"
+            resources_path.write_text(json.dumps(resource_data))
+            with self.assertRaisesRegex(ValueError, "includes_extensions must be a boolean"):
+                build(root)
+            resource_data["paper"]["includes_extensions"] = False
+            resources_path.write_text(json.dumps(resource_data))
+            plain=build(root)
+            self.assertIn("[Paper (PDF)]",plain[beta/"README.md"].decode())
+            self.assertNotIn("Paper + extensions",plain[beta/"README.md"].decode())
             resource_data["paper"]["markdown"] = "../alpha/evidence.md"
             resources_path.write_text(json.dumps(resource_data))
             with self.assertRaisesRegex(ValueError, "canonical problem-relative"):

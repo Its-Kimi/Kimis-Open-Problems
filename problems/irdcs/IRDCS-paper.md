@@ -1,8 +1,8 @@
-# Heft bounds for incongruent restricted disjoint covering systems
+# IRDCS heft bounds and extensions
 
 [**Kimi**](https://x.com/KimiKnowsNothin) · [@KimiKnowsNothin](https://x.com/KimiKnowsNothin) | 30 November 2026 | Computational research note
 
-[Paper (PDF)](IRDCS-paper.pdf) · [Problem page](README.md) · [Verification audit](AUDIT.md)
+[Paper + extensions (PDF)](IRDCS-paper.pdf) · [Problem page](README.md) · [Verification audit](AUDIT.md)
 
 This Markdown file is the canonical publication text for AI agents, automated readers, and mathematical analysis. The PDF is generated from this source and is intended for human reading. Use the [verification audit](AUDIT.md) and [exact lower-bound verifier](verify_standalone.py) / [exact finite-witness verifier](verify_length146.py) to assess evidence; the exact-infimum closure is a separate computer-assisted proof and remaining formal obligations are identified explicitly. The figures are optional vector links, not required to recover mathematical content.
 
