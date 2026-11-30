@@ -16,10 +16,10 @@ The proof review checked the deviation congruence, strict bounds on the sum, the
 
 On 30 November 2026, both programs were run using CPython 3.13.18:
 
-- [Exact verifier](verify.py): local trade identities, extremal sums, affine threshold assignments and coefficients, finite reduction for deviation stability, and exclusion of common entries for all parameters. Expanded instances up to order 100,002 are additional sanity checks.
+- [Exact verifier](verify.py): local trade identities, extremal sums, affine threshold assignments and coefficients, finite reduction for deviation stability, and exclusion of common entries for all parameters. Expanded instances cover every even order 28–200 and the selected orders 10,000, 10,002, 10,004, 10,006, 100,000 and 100,002; these are additional sanity checks, not an exhaustive search to 100,002.
 - [Independent checker](audit_independent.py): does not import the first checker. It constructs the base Latin squares directly, checks the integer row and column multiset trades, certifies deviation stability at exact affine breakpoints, tiles the parity classes with affine intervals, and uses rational roots to check total intersection. It also constructs and checks order 30 directly.
 
-The two programs use the same published exact certificate data but distinct implementations. Both passed; see the [fresh log](verification.log). As a negative control, each checker rejected a deliberately corrupted order-30 witness with a repeated column. The checkers and analytic reductions together establish the theorem. Neither program is a formal proof kernel.
+The two programs use the same published exact certificate data but distinct implementations. Both passed; see the [fresh log](verification.log). As a negative control, each checker rejected a deliberately corrupted order-30 witness with a repeated column. The constructive argument and exact finite certificate identities establish the theorem; the programs replay these identities. The manuscript appendix reproduces all the certificate data for direct inspection. Neither program is a formal proof kernel.
 
 Certificate data SHA-256: `cf953914adae0b78d808197a75985b33d550b123645bad23e73a842741375243`.
 
@@ -28,3 +28,7 @@ Certificate data SHA-256: `cf953914adae0b78d808197a75985b33d550b123645bad23e73a8
 - No Lean formalization or kernel audit was performed; Lean is not installed in the audit environment.
 - Independent human specialist review and publication peer review remain outstanding.
 - The other research questions in the source paper were not investigated. No extension status or formal coverage is claimed for them.
+
+## Editorial and reproducibility re-audit
+
+The 30 November 2026 editorial revision describes the work as a constructive combinatorial research article rather than computational research. The proof, scope and exact certificate data are unchanged. The definition of a pinned entry explicitly requires a nonempty transversal set; the theorem states at least two transversals, no disjoint pair, and no pinned entry. The original source’s larger-order result and the finite diagnostic sampling range are now distinguished precisely. All twelve witness permutations and their affine parameters are printed in the manuscript appendix. The appendix is generated from the same canonical JSON data; run `python verify.py --check-paper-appendix` to reject any divergence.

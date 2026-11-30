@@ -24,6 +24,7 @@ from paper_style import (PAPER, INK, BLUE, SLATE, W, H, MARGIN, MEASURE, TOP, BO
     BODY, ABSTRACT, LABEL, Title, Heading, Code, Equation, RuleBlock,
     page_chrome, prepare_fonts, ref_paragraph, draw_math)
 from navigation import BLOB
+from paper_metadata import parse_metadata
 
 ROOT=Path(__file__).resolve().parents[1]
 LINK=r'\[([^\[\]\n]+)\]\(([^\s)]+)\)'
@@ -182,23 +183,23 @@ class MathParagraph(Flowable):
             y-=height
 
 def parse_header(text):
-    lines=text.splitlines()
-    if not lines or not lines[0].startswith('# '):
-        raise ValueError('Paper needs a Markdown H1 title')
-    title=lines[0][2:].strip()
-    meta=lines[2].rsplit('|',2)
-    if len(meta)!=3:
-        raise ValueError('Expected author links | date | publication category')
-    author_text,date,category=map(str.strip,meta)
-    author_pairs=re.findall(LINK,author_text)
-    if not author_pairs:
-        raise ValueError('Expected linked author metadata')
+    title, authors, date, category = parse_metadata(text)
     metadata=[]
-    for i,(label,url) in enumerate(author_pairs):
-        if i: metadata.append(('  ·  ','InterRegular',SLATE,None))
-        metadata.append((label,'InterSemiBold' if i==0 else 'InterRegular',BLUE,url))
-    metadata.extend([('   |   ','InterRegular',SLATE,None),(date,'InterRegular',SLATE,None)])
-    return title,author_pairs,metadata,date,category
+    for i,(name,profiles) in enumerate(authors):
+        if i:
+            metadata.append(('  ;  ','InterRegular',SLATE,None))
+        metadata.append((name,'InterSemiBold',INK,None))
+        if profiles:
+            metadata.append((' (','InterRegular',SLATE,None))
+            for j,(label,url) in enumerate(profiles):
+                if j:
+                    metadata.append((' · ','InterRegular',SLATE,None))
+                metadata.append((label,'InterRegular',BLUE,url))
+            metadata.append((')','InterRegular',SLATE,None))
+    metadata.extend([('   |   ','InterRegular',SLATE,None),
+                     (date,'InterRegular',SLATE,None)])
+    return title,[name for name,_ in authors],metadata,date,category
+
 
 def split_blocks(body):
     """Delimit standalone display math, command fences, headings and paragraphs."""
@@ -235,7 +236,13 @@ def build_document(source,output,fonts,running_head=None):
                 level=1 if block.startswith('### ') else 0
                 story.append(Heading(current,level,'section'+str(i)))
         elif block.startswith('$$'):
-            story.append(Equation(normalize_math(block[2:-2].strip()),fonts))
+            adjacent_before=i>0 and blocks[i-1].startswith('$$')
+            adjacent_after=i+1<len(blocks) and blocks[i+1].startswith('$$')
+            eq=Equation(normalize_math(block[2:-2].strip()),fonts,
+                        above=3.0 if adjacent_before else 9.5,
+                        below=3.0 if adjacent_after else 9.5)
+            eq.keepWithNext=adjacent_after
+            story.append(eq)
         elif block.startswith('~~~'):
             story.append(Code(block.splitlines()[1:-1],
                               script_base=target_url(source,'./')+'/'))
@@ -256,7 +263,7 @@ def build_document(source,output,fonts,running_head=None):
     frame=Frame(MARGIN,BOTTOM,MEASURE,TOP-BOTTOM,leftPadding=0,rightPadding=0,
                 topPadding=0,bottomPadding=0,id='main')
     doc=BaseDocTemplate(str(output),pagesize=(W,H),pageCompression=1,invariant=1,
-          title=title,author=' · '.join(x[0] for x in authors),subject=category,
+          title=title,author='; '.join(authors),subject=category,
           creator='Kimi’s Open Problems',allowSplitting=1)
     def chrome(c,d):
         page_chrome(c,d,running_head=running_head,footer=running_head+'  /  K.O.P.',category=category.upper())

@@ -16,11 +16,11 @@ Research by Kimi ([GitHub](https://github.com/Its-Kimi) · [X/Twitter](https://x
 
 ## Original problem
 
-For every even order $n\geq28$, does there exist a Latin square whose transversals intersect pairwise but have empty total intersection?
+For every even order $n\geq28$, does there exist a Latin square with at least two transversals, no two disjoint, and no pinned entry?
 
-A transversal contains one entry from every row, column and symbol. A pinned entry belongs to every transversal.
+A transversal contains one entry from every row, column and symbol. An entry is pinned if at least one transversal exists and every transversal contains it.
 
-Source: [Ghafari and Wanless, Latin Squares whose transversals intersect in unusual ways, Conjecture 3](https://arxiv.org/abs/2607.17547v1). Their constructions establish order 28 and all even orders from 32 to 10,000.
+Source: [Ghafari and Wanless, Latin Squares whose transversals intersect in unusual ways, Conjecture 3](https://arxiv.org/abs/2607.17547v1). Their full result covers order 28 and even orders 32 through 10,000; pairwise intersection alone is established for their larger-order construction.
 
 ## Main result
 
@@ -30,9 +30,9 @@ Source: [Ghafari and Wanless, Latin Squares whose transversals intersect in unus
 
 <!-- END GENERATED BADGE research -->
 
-**Yes. For every even integer $n\geq28$, there is a Latin square with nonempty, pairwise-intersecting transversals and no pinned entry.**
+**Yes. For every even integer $n\geq28$, there is a Latin square with at least two transversals, no two disjoint, and no pinned entry.**
 
-The constructive computer-assisted proof uses two affine certificate families of orders $28+4t$ and $34+4t$ for every integer $t\geq0$, together with an explicit square of order 30. The universal claim follows from exact finite identities and symbolic reductions, not from extrapolation of numerical searches.
+The constructive combinatorial proof uses two explicit affine families of transversal witnesses of orders $28+4t$ and $34+4t$ for every integer $t\geq0$, together with an explicit square of order 30. The proof is valid for the entire parameter range by symbolic reductions and direct finite certificate identities; the two exact checkers independently verify those identities.
 
 [Read the proof (PDF)](latin-square-transversals-paper.pdf) · [Canonical proof text](latin-square-transversals-paper.md#1-problem-and-main-theorem) · [Exact certificates](certificates.json)
 
@@ -40,7 +40,7 @@ The constructive computer-assisted proof uses two affine certificate families of
 
 ### Not investigated
 
-No separate extension has been investigated. The smaller orders, odd orders and the separate dominant-transversal question in the source paper are outside the scope of this result.
+No separate extension has been investigated. The source discusses possible examples below order 28 (known impossible for orders at most 8) and separately asks whether a dominant transversal can exist at every order $n\geq7$ ([Question 1](https://arxiv.org/html/2607.17547v1#S5)). Neither direction has been investigated here; no formalization was attempted for either.
 
 ## Verification and reproduction
 
@@ -51,9 +51,10 @@ Run from this directory using Python 3 (standard library only; do not disable as
 ~~~sh
 python verify.py
 python audit_independent.py
+python verify.py --check-paper-appendix
 ~~~
 
-Both exact checkers passed. The second implementation reconstructs the local Latin trades and verifies affine partitions and wrapping breakpoints independently of the first program. The expanded-instance checks through order 100,002 are supplemental diagnostics, not the proof of the unbounded parameter range.
+Both exact checkers passed. The second implementation reconstructs the local Latin trades and verifies affine partitions and wrapping breakpoints independently of the first program. Expanded-instance checks cover all even orders 28–200 and six selected larger orders, up to 100,002. These are supplemental diagnostics, not the proof of the unbounded parameter range.
 
 [Verification audit](AUDIT.md) · [Fresh replay log](verification.log) · [Exact-arithmetic CI workflow](../../.github/workflows/latin-square-transversals-exact-audit.yml)
 

@@ -189,9 +189,60 @@ def check_instance(n,full_latin=False):
         L=[[(r+c+D(r,c))%n for c in range(n)] for r in range(n)]
         check(all(permutation(row,n) for row in L) and all(permutation(col,n) for col in zip(*L)),'instance Latin square')
 
+
+def certificate_appendix():
+    """Render the canonical JSON certificates as readable mathematical tuples."""
+    def vector(items):
+        return '(' + ','.join(map(str, items)) + ')'
+
+    def display(name, values):
+        return f'$$\n{name}={vector(values)}.\n$$'
+
+    def permutation_parts(P, i):
+        # Split long tuples at a fixed semantic boundary so both PDF and GitHub
+        # can present them legibly; concatenate the two consecutive blocks.
+        half = (len(P) + 1) // 2
+        return '\n\n'.join((display(f'P^{{({i})}}_{{0:{half-1}}}', P[:half]),
+                            display(f'P^{{({i})}}_{{{half}:{len(P)-1}}}', P[half:])))
+
+    out = ['The notation $P^{(i)}_{a:b}$ denotes the tuple of columns '
+           'in rows $a$ through $b$, inclusive, of witness $i$. '
+           'Concatenating the two displayed pieces gives the full permutation. '
+           'The vectors $C$ and $h$ are in the order $j=0,1,2,3$ of Section 5.']
+    for N, (_, _, _, _, certs) in sorted(FAMILIES.items()):
+        out.append(f'### Base order {N}')
+        for i, (C, h, P) in enumerate(certs, 1):
+            out.append(f'**Witness {i}.** $C={vector(C)}$, $h={vector(h)}$.')
+            out.append(permutation_parts(P, i))
+    out.append('### Exceptional order 30')
+    for i, P in enumerate(P30, 1):
+        out.append(f'**Witness {i}.**')
+        out.append(permutation_parts(P, i))
+    return '\n\n'.join(out)
+
+def synchronize_paper_appendix(write=False):
+    """Check or update only the generated certificate appendix."""
+    paper = Path(__file__).with_name('latin-square-transversals-paper.md')
+    text = paper.read_text(encoding='utf-8')
+    start = '## Appendix. Explicit certificates\n\n'
+    check(text.count(start)==1, 'unique appendix heading')
+    prefix, _ = text.split(start)
+    expected = prefix + start + certificate_appendix() + '\n'
+    if write:
+        paper.write_text(expected, encoding='utf-8')
+    else:
+        check(text == expected, 'paper appendix differs from exact certificate data')
+    print('PASS: manuscript certificate appendix matches canonical data.')
+
 if __name__=='__main__':
+    import sys
+    if sys.argv[1:] in (['--check-paper-appendix'], ['--write-paper-appendix']):
+        synchronize_paper_appendix(write=sys.argv[1]=='--write-paper-appendix')
+        sys.exit(0)
+    if sys.argv[1:]:
+        sys.exit('Usage: python verify.py [--check-paper-appendix|--write-paper-appendix]')
     verify_gadgets();verify_30();verify_family(28);verify_family(34)
     for n in range(28,202,2):check_instance(n,True)
     for n in (10000,10002,10004,10006,100000,100002):check_instance(n)
-    print('Expanded-instance sanity checks passed (through 100,002).')
+    print('Expanded-instance sanity checks passed (even orders 28–200 and six selected larger orders, up to 100,002).')
     print('Conjecture 3: all even n>=28 covered.')

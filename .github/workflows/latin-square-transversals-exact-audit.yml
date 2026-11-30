@@ -31,3 +31,5 @@ jobs:
         run: python -E verify.py
       - name: Independently audit all-parameter construction
         run: python -E audit_independent.py
+      - name: Check manuscript certificate appendix
+        run: python -E verify.py --check-paper-appendix

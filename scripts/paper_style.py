@@ -211,7 +211,7 @@ def draw_math(c,p,x,y,get_font):
 class Equation(Flowable):
     parser=MathTextParser('path')
     registered={}
-    def __init__(self,source,cache,size=13.4):
+    def __init__(self,source,cache,size=13.4,*,above=9.5,below=9.5):
         super().__init__()
         self.source=source
         match=re.search(r'\\qquad\s*\(([123])\)\s*$',source)
@@ -224,6 +224,8 @@ class Equation(Flowable):
         self.expression=expression
         self.cache=cache
         self.size=size
+        self.above=above
+        self.below=below
         self.parse()
     def parse(self):
         self.result=self.parser.parse('$'+self.expression+'$',dpi=72,
@@ -235,7 +237,7 @@ class Equation(Flowable):
             self.size*=limit/self.result.width
             self.parse()
         assert self.result.width<=limit+1
-        self.height=self.result.height+19
+        self.height=self.result.height+self.above+self.below
         return w,self.height
     def get_font(self,font):
         path=Path(font.fname)
@@ -251,7 +253,7 @@ class Equation(Flowable):
         c=self.canv
         p=self.result
         x=(self.width-p.width)/2
-        y=p.depth+9.5
+        y=p.depth+self.below
         draw_math(c,p,x,y,self.get_font)
         if self.tag:
             c.setFillColor(SLATE); c.setFont('InterRegular',9.2)
@@ -298,7 +300,7 @@ class Code(Flowable):
             else:
                 c.drawString(15,baseline,line)
             if self.script_base and line.startswith('python '):
-                script_name=line[7:]
+                script_name=line[7:].split()[0]
                 start=15+pdfmetrics.stringWidth('python ','JetBrainsMono',9.5)
                 width=pdfmetrics.stringWidth(script_name,'JetBrainsMono',9.5)
                 c.linkURL(self.script_base+script_name,

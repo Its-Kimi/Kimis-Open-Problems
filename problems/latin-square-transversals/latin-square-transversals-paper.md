@@ -1,6 +1,6 @@
 # Intersecting transversals without pinned entries in even-order Latin squares
 
-[Kimi](https://github.com/Its-Kimi) · [@KimiKnowsNothin](https://x.com/KimiKnowsNothin) | 30 November 2026 | Computational research note
+Kimi ([GitHub](https://github.com/Its-Kimi) · [X/Twitter](https://x.com/KimiKnowsNothin)) | 30 November 2026 | Research article
 
 [Paper (PDF)](latin-square-transversals-paper.pdf) · [Problem page](README.md) · [Verification audit](AUDIT.md)
 
@@ -10,13 +10,15 @@ This Markdown file is the canonical publication text. The PDF is the typeset edi
 
 ## Abstract
 
-We give a constructive proof of Conjecture 3 of Ghafari and Wanless [1], arising from a question of Nick Wormald. For every even order at least 28, we exhibit a Latin square whose transversals intersect pairwise but have empty total intersection. Two affine certificate families cover orders $28+4t$ and $34+4t$ for every nonnegative integer $t$, and a separate square covers order 30. A deviation-sum obstruction forces any transversal to contain at least two of three distinguished cells. Explicit transversals rule out a pinned entry. The proof reduces the infinite parameter range to finite exact identities, checked by two independently implemented integer-arithmetic verifiers. No search over unbounded orders is needed.
+We give a constructive proof of Conjecture 3 of Ghafari and Wanless [1], arising from a question of Nick Wormald. For every even order at least 28, we exhibit a Latin square with at least two transversals, no two disjoint, and no pinned entry. Two affine certificate families cover orders $28+4t$ and $34+4t$ for every nonnegative integer $t$, and a separate square covers order 30. A deviation-sum obstruction forces any transversal to contain at least two of three distinguished cells. Explicit transversals rule out a pinned entry. The proof reduces the infinite parameter range to finite exact identities, checked by two independently implemented integer-arithmetic verifiers. No search over unbounded orders is needed.
 
 ## 1. Problem and main theorem
 
-A Latin square of order $n$ is an array with $n$ rows and columns in which every symbol occurs exactly once in each row and column. A transversal is a set of $n$ cells meeting each row, each column and each symbol exactly once. An entry is pinned if it occurs in every transversal.
+Ghafari and Wanless [1] construct examples for order 28 and each even order from 32 to 10,000; for their larger-order construction, pairwise intersection is established but absence of pinned entries is not. The present theorem answers their existence conjecture using alternative squares.
 
-**Theorem 1.** For every even integer $n\ge 28$, there exists a Latin square of order $n$ with at least one transversal, such that any two transversals intersect but no entry belongs to every transversal.
+A Latin square of order $n$ is an array with $n$ rows and columns in which every symbol occurs exactly once in each row and column. A transversal is a set of $n$ cells meeting each row, each column and each symbol exactly once. An entry is pinned if the square admits a transversal and the entry belongs to every transversal.
+
+**Theorem 1.** For every even integer $n\ge 28$, there exists a Latin square of order $n$ with at least two transversals, any two of which intersect, but with no pinned entry.
 
 ## 2. The deviation criterion
 
@@ -72,7 +74,7 @@ The row maxima of $F$ are $(3,2,1,0)$ and its minima are $(0,0,-2,-2)$. Its thir
 
 ## 4. Two infinite Latin-square families
 
-Take $N\in\{28,34\}$, $t\ge0$, and $n=N+4t$. All parameters are listed below. A core block is specified by its pattern, first row and relative-column shift.
+Take $N\in\{28,34\}$, a nonnegative integer $t$, and $n=N+4t$. All parameters are listed below. A core block is specified by its pattern, first row and relative-column shift.
 
 For $N=28$, set $(A,B,p)=(13,16,0)$ and take the blocks
 
@@ -132,7 +134,7 @@ U_{C_j\bmod2,h_j}=C_j,\qquad
 V_{S_j\bmod2,1-h_j}=S_j.
 $$
 
-The published certificates ensure that every one of these eight threshold slots is assigned exactly once, and that for each parity $e$ each threshold pair is nondecreasing, of parity $e$, and lies between $e$ and $N+e$, inclusive. For any such pair array $W$, set
+The explicit certificates in the appendix ensure that every one of these eight threshold slots is assigned exactly once, and that for each parity $e$ each threshold pair is nondecreasing, of parity $e$, and lies between $e$ and $N+e$, inclusive. For any such pair array $W$, set
 
 $$
 \lambda_W(x)=2\bigl|\{k\in\{0,1\}:x\ge W_{x\bmod2,k}\}\bigr|.
@@ -184,35 +186,166 @@ Its symbol modulo $n$ is precisely $s+t\lambda_V(s)$, which lies in $[0,n-1]$ an
 
 ## 6. Empty total intersection
 
-For a fixed base row $r$, all certificates use the same lifted row but choose columns given by integer affine functions of $t$. For each new row of type $j$ and index $i$, the columns are likewise affine in $t$, with a common term $-2i$. A cell is shared by every certificate exactly when all the corresponding affine functions are equal. We check that for each base row these functions have no common equality at a nonnegative integer $t$, and for each new-row type at no integer $t\ge1$. This is an exact finite check: either two functions have identical slope and unequal constant term, or two with different slopes determine the only possible equality parameter as a rational number. One then checks integrality, the lower bound on $t$, and the other equalities. There is no search over an unbounded interval. The certificates in the published data pass all these checks; hence there is no pinned entry for any order in either family.
+For a fixed base row $r$, all certificates use the same lifted row but choose columns given by integer affine functions of $t$. For each new row of type $j$ and index $i$, the columns are likewise affine in $t$, with a common term $-2i$. A cell is shared by every certificate exactly when all the corresponding affine functions are equal. We check that for each base row these functions have no common equality at a nonnegative integer $t$, and for each new-row type at no integer $t\ge1$. This is an exact finite check: either two functions have identical slope and unequal constant term, or two with different slopes determine the only possible equality parameter as a rational number. One then checks integrality, the lower bound on $t$, and the other equalities. There is no search over an unbounded interval. Direct substitution of the certificates in the appendix verifies these conditions; hence there is no pinned entry for any order in either family.
 
 ## 7. The missing order 30
 
 Start with the addition square of order 30. For $(a,x)=(0,1),(4,8),(8,2)$, swap rows $a,a+3$ in the columns congruent to $x$ modulo three. Then swap the entries of rows $a,a+1$ at each of the three columns $x,x+1,x+2$. The first operation is valid because translation by three permutes the selected columns. For the second operation, the two rows have the same multiset of symbols within these three columns: relative to $a$, the ordered lists are $(x+3,x+1,x+2)$ and $(x+1,x+2,x+3)$. Swapping the entries preserves both the row and column multisets. Finally, swap rows 12 and 14 in all even columns. The operations take place in disjoint row blocks, so they give a Latin square.
 
-The deviations in each of the first three blocks are: row $a$ has maximum 3 and minimum 0; row $a+1$ has a unique maximum 2 at column $x$, and minimum -1; row $a+2$ is unchanged; row $a+3$ has maximum 0 and minimum -3. The final row pair contributes maximum sum 2 and minimum sum -2. Thus $M=17$ and $m=-14$. The unique maxima in cells $(1,1),(5,8),(9,2)$ each have gap 2. The deviation criterion with $g=2$ gives pairwise intersection, since $17-15=2<4$. The three permutations in the order-30 certificate data define transversals and have empty total intersection.
+The deviations in each of the first three blocks are: row $a$ has maximum 3 and minimum 0; row $a+1$ has a unique maximum 2 at column $x$, and minimum -1; row $a+2$ is unchanged; row $a+3$ has maximum 0 and minimum -3. The final row pair contributes maximum sum 2 and minimum sum -2. Thus $M=17$ and $m=-14$. The unique maxima in cells $(1,1),(5,8),(9,2)$ each have gap 2. The deviation criterion with $g=2$ gives pairwise intersection, since $17-15=2<4$. The three permutations in the appendix define transversals and have empty total intersection.
 
 The orders covered by the two infinite families and order 30 are exactly all even $n\ge28$. This proves the theorem.
 
 ## 8. Exact certificate data and reproduction
 
-The complete integer certificates are published in [certificates.json](certificates.json). The field `F` contains the four patched rows on columns 0 through 10; `G` contains the three rows on columns 13 and 14. For each of the base orders 28 and 34, `families` gives the insertion thresholds, padding parity, core row trades and the certificate records $(C,h,P)$. The array $P$ lists one column per row, with zero-based indices. The field `order30` contains three full column permutations.
+The appendix records the complete integer certificates explicitly, so the proof can be checked directly from the manuscript. The same data are available in machine-readable form in [certificates.json](certificates.json). The field `F` contains the four patched rows on columns 0 through 10; `G` contains the three rows on columns 13 and 14. For each of the base orders 28 and 34, `families` gives the insertion thresholds, padding parity, core row trades and the certificate records $(C,h,P)$. The array $P$ lists one column per row, with zero-based indices. The field `order30` contains three full column permutations.
 
 There are four affine certificates for base order 28, five for base order 34, and three ordinary transversals at order 30. The integer identities in Sections 3, 5 and 6 are checked by the following commands, run from the problem directory with Python 3 and no external dependencies.
 
 ~~~sh
 python verify.py
 python audit_independent.py
+python verify.py --check-paper-appendix
 ~~~
 
-The first checker verifies the row and column multiset identities, deviations, ordered thresholds, base permutations, affine symbol coefficients, deviation stability and absence of common affine equalities. The second reconstructs the base trades directly, verifies exact piecewise-affine wrapping breakpoints, partitions rows, columns and symbols into adjacent parity intervals, and uses rational roots to test for a common cell. It does not import the first checker. The expanded-instance tests, including orders up to 100,002, are additional diagnostics; the symbolic reduction, not those tests, supplies the proof for every order.
+The first checker verifies the row and column multiset identities, deviations, ordered thresholds, base permutations, affine symbol coefficients, deviation stability and absence of common affine equalities. The second reconstructs the base trades directly, verifies exact piecewise-affine wrapping breakpoints, partitions rows, columns and symbols into adjacent parity intervals, and uses rational roots to test for a common cell. It does not import the first checker. The expanded-instance tests cover every even order from 28 through 200, together with six selected larger orders (10,000, 10,002, 10,004, 10,006, 100,000 and 100,002). These are additional diagnostics; the symbolic reduction, not those tests, supplies the proof for every order.
 
-The original conjecture asks only for the existence of suitable Latin squares. These constructions need not coincide with the particular families in [1]. The separate question of dominant transversals and the cases outside the stated even-order range are not addressed. See the [verification audit](AUDIT.md) and [fresh replay log](verification.log). Expert peer review and end-to-end Lean verification have not been performed.
+The original conjecture asks only for the existence of suitable Latin squares. These constructions need not coincide with the particular families in [1]. The separate question of dominant transversals and the cases outside the stated even-order range are not addressed. See the [verification audit](AUDIT.md) and [fresh replay log](verification.log). Independent specialist review and end-to-end Lean verification have not been performed.
 
 ## Acknowledgments
 
-The original question is credited to Nick Wormald, and the deviation lemma and local trade inspiration to Afsane Ghafari and Ian M. Wanless. This AI-assisted investigation by Kimi used ChatGPT to develop the constructions, locate the exact certificates, prepare the manuscript and perform the computational audit. The finite certificates and explicit affine extensions are the contributions of this note. No independent specialist endorsement or priority claim is implied.
+The original question is credited to Nick Wormald, and the deviation lemma and local trade inspiration to Afsane Ghafari and Ian M. Wanless. This AI-assisted investigation by Kimi used ChatGPT to develop the constructions, locate the exact certificates, prepare the manuscript and perform the computational audit. The local trades, explicit order-30 construction and uniform affine families are the mathematical contributions of this article. No independent specialist endorsement or priority claim is implied.
 
 ## References
 
 [1] A. Ghafari and I. M. Wanless. Latin Squares whose transversals intersect in unusual ways. arXiv:2607.17547v1, 20 July 2026. https://arxiv.org/abs/2607.17547v1
+
+## Appendix. Explicit certificates
+
+The notation $P^{(i)}_{a:b}$ denotes the tuple of columns in rows $a$ through $b$, inclusive, of witness $i$. Concatenating the two displayed pieces gives the full permutation. The vectors $C$ and $h$ are in the order $j=0,1,2,3$ of Section 5.
+
+### Base order 28
+
+**Witness 1.** $C=(10,15,7,28)$, $h=(0,1,0,1)$.
+
+$$
+P^{(1)}_{0:13}=(25,19,8,12,1,17,27,10,4,2,9,21,15,24).
+$$
+
+$$
+P^{(1)}_{14:27}=(7,18,13,22,26,16,11,5,3,0,6,23,20,14).
+$$
+
+**Witness 2.** $C=(10,15,7,28)$, $h=(0,1,0,1)$.
+
+$$
+P^{(2)}_{0:13}=(25,3,23,12,1,17,8,10,0,2,9,19,15,20).
+$$
+
+$$
+P^{(2)}_{14:27}=(7,22,13,5,26,16,11,4,24,18,27,14,6,21).
+$$
+
+**Witness 3.** $C=(10,15,7,28)$, $h=(0,1,0,1)$.
+
+$$
+P^{(3)}_{0:13}=(25,13,23,14,1,3,27,12,4,15,17,19,0,26).
+$$
+
+$$
+P^{(3)}_{14:27}=(7,16,6,20,11,22,5,2,24,10,8,18,9,21).
+$$
+
+**Witness 4.** $C=(6,17,11,26)$, $h=(0,1,0,1)$.
+
+$$
+P^{(4)}_{0:13}=(21,5,23,12,25,11,14,10,6,2,19,17,26,18).
+$$
+
+$$
+P^{(4)}_{14:27}=(8,22,3,16,24,4,15,20,27,7,1,9,13,0).
+$$
+
+### Base order 34
+
+**Witness 1.** $C=(31,12,22,7)$, $h=(1,0,1,0)$.
+
+$$
+P^{(1)}_{0:16}=(33,17,20,16,28,14,30,9,0,32,2,13,15,12,24,26,7).
+$$
+
+$$
+P^{(1)}_{17:33}=(22,10,29,6,19,27,21,8,5,25,4,18,23,3,11,31,1).
+$$
+
+**Witness 2.** $C=(31,12,22,7)$, $h=(1,0,1,0)$.
+
+$$
+P^{(2)}_{0:16}=(33,15,31,12,28,16,19,17,0,30,2,11,9,7,13,24,22).
+$$
+
+$$
+P^{(2)}_{17:33}=(26,8,25,20,29,10,5,18,4,27,21,23,1,3,6,14,32).
+$$
+
+**Witness 3.** $C=(31,12,22,7)$, $h=(1,0,1,0)$.
+
+$$
+P^{(3)}_{0:16}=(2,13,31,16,28,14,30,15,0,22,33,9,1,12,24,26,11).
+$$
+
+$$
+P^{(3)}_{17:33}=(7,10,29,6,21,18,8,25,19,4,5,23,17,27,32,20,3).
+$$
+
+**Witness 4.** $C=(15,27,8,30)$, $h=(0,1,0,1)$.
+
+$$
+P^{(4)}_{0:16}=(33,32,31,18,1,16,3,17,0,30,2,29,27,12,8,14,15).
+$$
+
+$$
+P^{(4)}_{17:33}=(10,28,9,24,11,4,26,6,13,25,21,5,23,7,19,22,20).
+$$
+
+**Witness 5.** $C=(33,12,22,9)$, $h=(1,0,1,0)$.
+
+$$
+P^{(5)}_{0:16}=(33,17,16,8,28,0,30,15,4,12,2,13,22,14,24,11,9).
+$$
+
+$$
+P^{(5)}_{17:33}=(26,10,25,20,21,31,6,27,23,29,5,18,1,3,19,7,32).
+$$
+
+### Exceptional order 30
+
+**Witness 1.**
+
+$$
+P^{(1)}_{0:14}=(13,27,22,6,14,8,0,28,20,2,7,19,24,29,23).
+$$
+
+$$
+P^{(1)}_{15:29}=(10,11,17,4,1,12,5,18,26,9,16,3,21,25,15).
+$$
+
+**Witness 2.**
+
+$$
+P^{(2)}_{0:14}=(4,1,16,14,23,20,10,13,17,2,21,3,26,11,19).
+$$
+
+$$
+P^{(2)}_{15:29}=(24,22,25,8,0,9,15,5,29,27,28,6,18,7,12).
+$$
+
+**Witness 3.**
+
+$$
+P^{(3)}_{0:14}=(19,1,15,2,17,8,12,3,20,11,6,28,16,13,29).
+$$
+
+$$
+P^{(3)}_{15:29}=(23,21,25,14,22,9,0,5,10,4,24,18,26,27,7).
+$$
