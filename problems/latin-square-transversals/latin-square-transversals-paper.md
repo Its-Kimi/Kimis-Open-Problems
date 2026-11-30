@@ -1,6 +1,6 @@
 # Intersecting transversals without pinned entries in even-order Latin squares
 
-Kimi ([GitHub](https://github.com/Its-Kimi) · [X/Twitter](https://x.com/KimiKnowsNothin)) | 30 November 2026 | Research article
+Kimi ([GitHub](https://github.com/Its-Kimi) · [X/Twitter](https://x.com/KimiKnowsNothin)) | 30 November 2026 | Combinatorics
 
 [Paper (PDF)](latin-square-transversals-paper.pdf) · [Problem page](README.md) · [Verification audit](AUDIT.md)
 
