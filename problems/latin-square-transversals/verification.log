@@ -1,0 +1,19 @@
+Fresh replay: 2026-11-30; 3.13.18 (main, Oct 25 2026, 23:45:39) [GCC 14.2.0]
+
+$ python -E verify.py
+Gadgets: row/column multiset identities and extrema verified.
+n=30: exact Latin-square and three-transversal certificate verified.
+N=28: 4 affine transversal certificates verified for every n=28+4t, t>=0.
+N=34: 5 affine transversal certificates verified for every n=34+4t, t>=0.
+Expanded-instance sanity checks passed (through 100,002).
+Conjecture 3: all even n>=28 covered.
+
+$ python -E audit_independent.py
+n=30: directly executed trades, extrema, transversals, intersection PASS
+N=28: direct base trades, exact wrap breakpoints, parity interval tilings, and no-pinning roots PASS
+N=34: direct base trades, exact wrap breakpoints, parity interval tilings, and no-pinning roots PASS
+PASS: independent exact audit (unbounded integer parameter).
+
+Negative control: verify.py rejected a repeated column in the order-30 witness.
+
+Negative control: audit_independent.py rejected a repeated column in the order-30 witness.

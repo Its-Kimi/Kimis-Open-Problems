@@ -11,6 +11,7 @@ Independent research into open problems across mathematics, physics and computer
 | Problem | Field | Research status | Extensions | Lean&nbsp;verification |
 | --- | --- | :---: | :---: | :--- |
 | [IRDCS heft bounds](problems/irdcs/README.md) | Number theory · Combinatorics | [![Resolved](assets/badges/irdcs/research.svg)](problems/irdcs/README.md#main-result) | [![Partial · 4/7](assets/badges/irdcs/extensions.svg)](problems/irdcs/README.md#extensions) | [![Main · Resolved](assets/badges/irdcs/lean-main.svg)](problems/irdcs/README.md#main-result-verification)<br>[![Extensions · Partial · 1/4](assets/badges/irdcs/lean-extensions.svg)](problems/irdcs/README.md#extension-verification) |
+| [Intersecting transversals in Latin squares](problems/latin-square-transversals/README.md) | Combinatorics | [![Resolved](assets/badges/latin-square-transversals/research.svg)](problems/latin-square-transversals/README.md#main-result) | — | [—](problems/latin-square-transversals/README.md#main-result-verification) |
 
 <!-- END GENERATED CATALOGUE -->
 
@@ -56,6 +57,7 @@ Read the [agent index](llms.txt) ([raw text](https://raw.githubusercontent.com/I
 | Problem | Field | Research status | Extensions | Lean — Main | Lean — Extensions |
 | --- | --- | --- | --- | --- | --- |
 | [IRDCS heft bounds](problems/irdcs/README.md) | Number theory · Combinatorics | Resolved | Partial · 4/7 | Resolved | Partial · 1/4 |
+| [Intersecting transversals in Latin squares](problems/latin-square-transversals/README.md) | Combinatorics | Resolved | — | — | — |
 
 <!-- END GENERATED TEXT CATALOGUE -->
 

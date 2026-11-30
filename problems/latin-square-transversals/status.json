@@ -1,0 +1,18 @@
+{
+  "title": "Intersecting transversals in Latin squares",
+  "field": "Combinatorics",
+  "research": {
+    "status": "resolved",
+    "evidence": [
+      "latin-square-transversals-paper.md#1-problem-and-main-theorem",
+      "verify.py",
+      "audit_independent.py",
+      "AUDIT.md"
+    ]
+  },
+  "lean_main": {
+    "status": "none",
+    "evidence": []
+  },
+  "extensions": []
+}

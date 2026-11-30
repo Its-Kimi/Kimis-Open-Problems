@@ -9,6 +9,6 @@ The PDF typesetter uses fonts from the Google Fonts distribution. These notices 
 | Inter | [OFL 1.1](inter-OFL.txt) · [Upstream](https://github.com/google/fonts/tree/main/ofl/inter) |
 | JetBrains Mono | [OFL 1.1](jetbrainsmono-OFL.txt) · [Upstream](https://github.com/google/fonts/tree/main/ofl/jetbrainsmono) |
 
-The upstream notices were retrieved from their Google Fonts family directories. The build pins the font binaries by Git blob hash in [typeset_paper.py](../../problems/irdcs/typeset_paper.py). No standalone font binaries are included. The document embedding and any separately distributed font files remain subject to the applicable font licenses. Matplotlib's bundled fallback fonts retain their upstream terms.
+The upstream notices were retrieved from their Google Fonts family directories. The build pins the font binaries by Git blob hash in [paper_style.py](../../scripts/paper_style.py). No standalone font binaries are included. The document embedding and any separately distributed font files remain subject to the applicable font licenses. Matplotlib's bundled fallback fonts retain their upstream terms.
 
 See [repository licensing](../../LICENSE.md).

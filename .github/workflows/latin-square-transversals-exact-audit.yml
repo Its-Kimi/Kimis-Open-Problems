@@ -1,0 +1,33 @@
+name: Latin square transversals exact arithmetic audit
+
+on:
+  push:
+    paths:
+      - 'problems/latin-square-transversals/**'
+      - '.github/workflows/latin-square-transversals-exact-audit.yml'
+  pull_request:
+    paths:
+      - 'problems/latin-square-transversals/**'
+      - '.github/workflows/latin-square-transversals-exact-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+        working-directory: problems/latin-square-transversals
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Replay exact certificates
+        run: python -E verify.py
+      - name: Independently audit all-parameter construction
+        run: python -E audit_independent.py

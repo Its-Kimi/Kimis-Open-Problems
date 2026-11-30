@@ -1,0 +1,29 @@
+{
+  "paper": {
+    "markdown": "latin-square-transversals-paper.md",
+    "pdf": "latin-square-transversals-paper.pdf"
+  },
+  "audit": "AUDIT.md",
+  "resources": [
+    {
+      "label": "Exact certificate data",
+      "path": "certificates.json",
+      "description": "Integer patches, affine transversal certificates and the explicit order-30 witness."
+    },
+    {
+      "label": "Exact verifier",
+      "path": "verify.py",
+      "description": "Integer identities, deviation stability, affine lifts and expanded-instance diagnostics."
+    },
+    {
+      "label": "Independent audit checker",
+      "path": "audit_independent.py",
+      "description": "Direct Latin trades, exact wrap breakpoints, parity-interval tilings and rational-root checks."
+    },
+    {
+      "label": "Verification replay",
+      "path": "verification.log",
+      "description": "Fresh exact arithmetic run of both checkers."
+    }
+  ]
+}

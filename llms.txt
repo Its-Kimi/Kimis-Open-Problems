@@ -33,6 +33,7 @@ Generated from the same problem metadata as the visual catalogue. All statuses a
 | Problem | Field | Research status | Extensions | Lean — Main | Lean — Extensions |
 | --- | --- | --- | --- | --- | --- |
 | [IRDCS heft bounds](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/README.md) | Number theory · Combinatorics | Resolved | Partial · 4/7 | Resolved | Partial · 1/4 |
+| [Intersecting transversals in Latin squares](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/latin-square-transversals/README.md) | Combinatorics | Resolved | — | — | — |
 
 <!-- END GENERATED TEXT CATALOGUE -->
 
@@ -62,5 +63,18 @@ Read the canonical publication and problem page for the precise claim and limita
 - [Source manifest](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/research/IRDCS_source_manifest.json): Inventory of archived supporting material.
 - [Open questions](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/OPEN.md): Remaining research questions.
 - [Figure-generation code](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/paper_figures.py): Deterministic visualizations generated from the exact verifier inputs.
+
+### Intersecting transversals in Latin squares
+
+- [Paper (Markdown)](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/latin-square-transversals/latin-square-transversals-paper.md): Canonical publication text; read first.
+- [Paper (PDF)](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/latin-square-transversals/latin-square-transversals-paper.pdf): Typeset publication.
+- [Problem page](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/latin-square-transversals/README.md): Original question, results, extensions and verification scope.
+- [Structured status inventory](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/latin-square-transversals/status.json): Per-objective statuses and evidence; source of completion counts.
+- [Resource index](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/latin-square-transversals/resources.json): Canonical inventory of publication and supporting resource paths.
+- [Verification audit](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/latin-square-transversals/AUDIT.md): Scope, evidence and pending checks.
+- [Exact certificate data](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/latin-square-transversals/certificates.json): Integer patches, affine transversal certificates and the explicit order-30 witness.
+- [Exact verifier](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/latin-square-transversals/verify.py): Integer identities, deviation stability, affine lifts and expanded-instance diagnostics.
+- [Independent audit checker](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/latin-square-transversals/audit_independent.py): Direct Latin trades, exact wrap breakpoints, parity-interval tilings and rational-root checks.
+- [Verification replay](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/latin-square-transversals/verification.log): Fresh exact arithmetic run of both checkers.
 
 <!-- END GENERATED PROBLEM RESOURCES -->
