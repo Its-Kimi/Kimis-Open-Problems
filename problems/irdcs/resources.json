@@ -6,6 +6,11 @@
   "audit": "AUDIT.md",
   "resources": [
     {
+      "label": "Research revisions",
+      "path": "research/README.md",
+      "description": "Latest archived manuscript per research lineage, descriptive revision titles, and original version provenance."
+    },
+    {
       "label": "Exact lower-bound verifier",
       "path": "verify_standalone.py",
       "description": "Integer/rational certificates and nodal arrays W, P, D."

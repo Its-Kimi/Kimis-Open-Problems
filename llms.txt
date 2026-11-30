@@ -51,6 +51,7 @@ Read the canonical publication and problem page for the precise claim and limita
 - [Resource index](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/resources.json): Canonical inventory of publication and supporting resource paths.
 - [Verification audit](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/AUDIT.md): Scope, evidence and pending checks.
 - [Lean project](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/lean/README.md): Formal verification scope and build instructions.
+- [Research revisions](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/research/README.md): Latest archived manuscript per research lineage, descriptive revision titles, and original version provenance.
 - [Exact lower-bound verifier](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/verify_standalone.py): Integer/rational certificates and nodal arrays W, P, D.
 - [Exact finite-witness verifier](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/verify_length146.py): 146-point cover, residue-modulus pairs and exact heft.
 - [Proof dossier](https://raw.githubusercontent.com/Its-Kimi/Kimis-Open-Problems/main/problems/irdcs/research/IRDCS_complete_proofs.md): Detailed exact-infimum candidate, supremum bounds, rounding, extensions and inherited arguments; distinguish these from established publication claims.

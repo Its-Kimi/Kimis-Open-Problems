@@ -129,6 +129,7 @@ The full Lake build passed, but extension proofs remain incomplete. In particula
 
 ## Research materials and references
 
+- [Research revisions](research/README.md) — latest archived manuscripts, earlier revisions and inherited arguments.
 - [Proof dossier](research/IRDCS_complete_proofs.md) — exact infimum, supremum, extensions, inherited arguments and reproduction instructions.
 - [Complete research dossier](research/IRDCS_complete_research.md) — experiments, intermediate results and historical investigations.
 - [Source manifest](research/IRDCS_source_manifest.json) · [Certificate archives](research/archives/) · [Archival release](https://github.com/Its-Kimi/Kimis-Open-Problems/releases/tag/irdcs-v0.1.0).

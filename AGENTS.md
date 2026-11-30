@@ -121,6 +121,14 @@ When describing the chronology of a result, distinguish these events and use the
 
 Use descriptive public names based on the mathematical problem or objective, never an internal iteration number alone (such as V22). Prefer titles such as “Exact global infimum of IRDCS heft” and “Supremum of IRDCS heft.” Keep version identifiers, archive filenames, formal source identifiers, commit hashes, and historical manuscript labels as provenance where they are needed for reproduction. When changing a public heading, preserve old citation anchors and update current links. Do not imply that a proposed result is established merely by renaming it.
 
+### Research revisions and latest-version tracking
+
+When a problem has multiple archived investigations or manuscript revisions, maintain a single reader-facing revision index in its research directory and register that index in `resources.json`. Use descriptive display titles for every revision (including older ones), based on the actual mathematical contribution. Keep original version IDs, filenames, hashes, source headings, archive contents, theorem identifiers and dependencies unchanged; expose them as provenance rather than primary display names. Preserve old links and citation anchors. A display-name change is not a new research revision.
+
+Group revisions by research objective or lineage, not by the largest version number across unrelated tracks. Explicitly identify the **latest archived revision** of each active lineage using the documented chronology and supersession evidence, with a direct link to the manuscript, its original identifier, and its actual verification scope. Put current revisions first, then earlier revisions and inherited dependencies. Distinguish the latest archived manuscript, the current publication, and later independent verification work. Never infer freshness from a renamed file, upload date alone, or a version identifier belonging to a different lineage. If the chronology is unknown, say so. Never label the latest draft as resolved merely because it is newest.
+
+Update the canonical revision index when a genuinely new revision is added. Reuse its links from the problem page and generated agent index rather than duplicating manually maintained latest-version flags. If a lineage has parallel current branches, identify their distinct scopes instead of pretending there is one latest version. Retain all earlier evidence; revisions do not create new catalogue entries or extension objectives merely by existing. Verify all links, original IDs, lineage assignments and unchanged proof status during review. See [DESIGN.md](DESIGN.md#research-revision-presentation) for the visual treatment.
+
 ## Research status, extensions, and progressive disclosure
 
 Organize each investigation as **Catalogue → Problem overview → Paper → Detailed research and verification**. Keep the primary discovery immediately visible, and expose more detail only where useful.
