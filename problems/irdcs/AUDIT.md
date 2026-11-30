@@ -7,6 +7,24 @@
 - Independent exact checks reproduced the stationary-root enclosure, the eight kernel compatibility identities, the exact dual-value identity, and the spectral certificate.
 - The supremum upper-bound verifier reproduced 1.0823. The continuum lower certificate above 1.0815245285 passed, and its transfer to integer covers depends on the rounding argument.
 
+## Exact infimum closure
+
+**30 November 2026 — computer-assisted mathematical proof.** The [consolidated proof](research/exact-global-infimum/EXACT_GLOBAL_INFIMUM.md) completes the proposed all-length exclusion and the matching-based rounding argument. It establishes the exact global and asymptotic infima, strict inequality for every finite cover, transcendence and arbitrarily large minimum modulus. The original V22 archive and historical logs are preserved.
+
+| Evidence | Replay result |
+| --- | --- |
+| [Root isolation and dual geometry](research/exact-global-infimum/logs/dual_geometry.log) | PASS: exact inequalities, parity and seven-zone geometry |
+| [Strengthened hinge](research/exact-global-infimum/logs/hinge.log) | PASS: all ranks |
+| [Small lengths](research/exact-global-infimum/logs/independent_small.log) | PASS: independent exact check of 3,999 lengths |
+| [Lattice exclusion](research/exact-global-infimum/logs/lattice.log) | PASS: 79 contiguous blocks through $10^{27}$; five residual profiles excluded |
+| [Spectral certificate](research/exact-global-infimum/logs/spectral_hardened.log) and [transport](research/exact-global-infimum/logs/transport.log) | PASS: hardened fixed-point checks and perturbation estimates |
+| [Positive density and marginal residual](research/exact-global-infimum/logs/density.log) | PASS: 997,152 intervals |
+| [Closure interfaces](research/exact-global-infimum/fresh/closure_interfaces.log) | PASS: common inputs, exact margins, clipping arithmetic and lattice constants |
+
+The previously pending density residual and strengthened hinge computations are complete. Sections 6–7 of the proof supply the analytic upper-bound argument, including exact positive feasibility, simultaneous weighted matching and exact completion for both parities. The lower-bound branch is independent of rounding. These are mathematical arguments supported by exact computations, not an end-to-end kernel proof or an independently refereed publication.
+
+[Reproduction commands and environment](research/exact-global-infimum/REPRODUCE.md) · [Original V22 archive](research/archives/irdcs_v22_exact_global_infimum.zip).
+
 ## Lean 4.19
 
 The finite model, finite duality, certificate soundness, and exact-infimum arithmetic modules compiled using a local subset of pinned mathlib. Switching three finite checks to `decide +kernel` verified the two length-23 certificates and exact length-146 heft. The stationary equations elaborated in an audit copy with explicitly typed operations. The abstract final exact-infimum implication passed with four proof obligations as hypotheses. The full Lake build subsequently passed on 29 November 2026. [Preserved audit excerpt](lean/audit/original-question-kernel.log).
@@ -19,4 +37,6 @@ The historical audit predates the repository's commit-metadata privacy rewrite. 
 
 ## Outstanding checks
 
-The positive-density replay reached the final rank before interruption, leaving the combined residual check pending. The full exact strengthened hinge replay also remains pending. In Lean, `MainTheoremGoal` is a stated proposition. The finite exclusions, geometry, approximation, and nonrationality require end-to-end formal proofs.
+The exact-infimum and large-minimum-modulus research results are established by the closure proof. In Lean, however, the finite exclusions, root and geometry certificates, primal feasibility, approximation, and nonrationality still require end-to-end formal proofs. The original kernel-verified 0.98 theorem is unchanged. No new Lean kernel audit is claimed by this closure. Independent specialist review of the new mathematical argument has not yet been obtained.
+
+The exact supremum, three-hit existence and multidimensional extension remain unfinished research objectives; see the [structured inventory](status.json).

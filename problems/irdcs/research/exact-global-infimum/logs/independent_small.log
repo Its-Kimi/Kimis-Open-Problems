@@ -1,0 +1,60 @@
+reached length 500
+profile length 907 vars 1 tested 1 status 1
+profile length 962 vars 0 tested 1 status 1
+reached length 1000
+profile length 1062 vars 0 tested 1 status 1
+profile length 1067 vars 0 tested 1 status 1
+profile length 1339 vars 0 tested 1 status 1
+profile length 1451 vars 0 tested 1 status 1
+profile length 1469 vars 0 tested 1 status 1
+reached length 1500
+profile length 1606 vars 0 tested 1 status 1
+profile length 1611 vars 0 tested 1 status 1
+profile length 1741 vars 0 tested 1 status 1
+profile length 1807 vars 0 tested 1 status 1
+profile length 1901 vars 0 tested 1 status 1
+reached length 2000
+profile length 2013 vars 0 tested 1 status 1
+profile length 2022 vars 0 tested 1 status 1
+profile length 2214 vars 0 tested 1 status 1
+profile length 2209 vars 0 tested 1 status 1
+profile length 2314 vars 0 tested 1 status 1
+profile length 2351 vars 0 tested 1 status 1
+profile length 2369 vars 1 tested 1 status 1
+profile length 2424 vars 0 tested 1 status 1
+reached length 2500
+profile length 2566 vars 1 tested 1 status 1
+profile length 2584 vars 0 tested 1 status 1
+profile length 2753 vars 0 tested 1 status 1
+profile length 2771 vars 0 tested 1 status 1
+profile length 2858 vars 0 tested 1 status 1
+profile length 2913 vars 1 tested 1 status 1
+profile length 2931 vars 1 tested 1 status 1
+profile length 2968 vars 0 tested 1 status 1
+profile length 2986 vars 0 tested 1 status 1
+profile length 2993 vars 0 tested 1 status 1
+reached length 3000
+profile length 3073 vars 0 tested 1 status 1
+profile length 3128 vars 1 tested 1 status 1
+profile length 3173 vars 0 tested 1 status 1
+profile length 3208 vars 0 tested 1 status 1
+profile length 3260 vars 0 tested 1 status 1
+profile length 3315 vars 0 tested 1 status 1
+profile length 3363 vars 0 tested 1 status 1
+profile length 3420 vars 0 tested 1 status 1
+profile length 3475 vars 0 tested 1 status 1
+profile length 3493 vars 0 tested 1 status 1
+reached length 3500
+profile length 3530 vars 1 tested 1 status 1
+profile length 3610 vars 0 tested 1 status 1
+profile length 3635 vars 0 tested 1 status 1
+profile length 3676 vars 0 tested 1 status 1
+profile length 3692 vars 0 tested 1 status 1
+profile length 3765 vars 0 tested 1 status 1
+profile length 3822 vars 0 tested 1 status 1
+profile length 3831 vars 0 tested 1 status 1
+profile length 3882 vars 0 tested 1 status 1
+profile length 3907 vars 0 tested 1 status 1
+reached length 4000
+PASS 3999 lengths: stored 111 direct 3682 rank DP 156 profiles 50
+EXIT:0

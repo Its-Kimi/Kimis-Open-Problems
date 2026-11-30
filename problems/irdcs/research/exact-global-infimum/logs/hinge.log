@@ -1,0 +1,7 @@
+stationary elimination obtained
+PASS exact algebraic endpoint and switch equalities
+PASS rank 2 164 symbolic zeros 17 sec 4.291589975357056
+PASS rank 3 136 symbolic zeros 17 sec 5.976859092712402
+PASS rank 4 101 symbolic zeros 17 sec 7.362063884735107
+PASS rank 5 122 symbolic zeros 17 sec 9.02614712715149
+EXIT:0

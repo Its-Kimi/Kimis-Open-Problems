@@ -1,0 +1,10 @@
+geometry rank 2 secs 1.3665049076080322
+geometry rank 3 secs 4.057131290435791
+geometry rank 4 secs 7.554903268814087
+geometry rank 5 secs 14.229886531829834
+PASS zone-specific diagonal lower bounds
+exact rational proxy relative error 0.10269492617974817 dimension 4068 min D 0.26301029781645047
+checked fixed-point entry bound 896277
+exact integer Cholesky residual 493871537/500000000000 entry uncertainty row bound 8.136e-05
+PASS rational proxy spectral gap > .096; transfer to algebraic geometry gives > .095 with explicit perturbation bounds in note
+EXIT:0

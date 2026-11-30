@@ -1,0 +1,15 @@
+PASS certificate_small.json through 100000000
+PASS certificate_large.json through 1000000000000000000000000000
+PASS independent enumeration 4001 1000000000000000000000000000 blocks 79 lattice points 79250 profiles 5
+PROFILE 5069 2005 3111 1463 1992 1247 1436 1009 1109
+PROFILE 5139 2032 3152 1483 2020 1266 1457 1023 1125
+PROFILE 10699 4230 6565 3088 4206 2633 3032 2129 2342
+PROFILE 13712 5421 8415 3957 5391 3374 3886 2729 3001
+PROFILE 45999 18184 28228 13271 18087 11321 13042 9154 10067
+5069 heft below universal quadrature bound; cannot cover scaled gap interval -19.460115324069708 -18.72022952024987
+5139 heft below universal quadrature bound; cannot cover scaled gap interval -15.94524300059137 -15.205273850729279
+13712 heft above H* scaled gap interval 40.04656782840608 40.78598247794115
+10699 heft below universal quadrature bound; cannot cover scaled gap interval -50.7875620177178 -50.047644795166576
+45999 heft below universal quadrature bound; cannot cover scaled gap interval -5.554968640828844 -4.815770753894024
+PASS all 5 surviving profiles
+EXIT:0

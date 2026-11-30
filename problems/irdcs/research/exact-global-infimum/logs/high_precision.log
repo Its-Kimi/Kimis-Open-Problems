@@ -1,0 +1,43 @@
+PASS rank 2 candidate pieces 259
+PASS rank 3 candidate pieces 184
+PASS rank 4 candidate pieces 318
+PASS rank 5 candidate pieces 234
+PASS rank 6 candidate pieces 228
+PASS rank 7 candidate pieces 289
+PASS rank 8 candidate pieces 250
+PASS rank 9 candidate pieces 186
+PASS rank 10 candidate pieces 337
+PASS rank 11 candidate pieces 254
+PASS rank 12 candidate pieces 261
+PASS rank 13 candidate pieces 218
+PASS rank 14 candidate pieces 242
+PASS rank 15 candidate pieces 218
+PASS rank 16 candidate pieces 277
+PASS rank 17 candidate pieces 233
+PASS rank 18 candidate pieces 224
+PASS rank 19 candidate pieces 257
+PASS rank 20 candidate pieces 220
+PASS rank 21 candidate pieces 202
+PASS rank 22 candidate pieces 279
+PASS rank 23 candidate pieces 194
+PASS rank 24 candidate pieces 317
+PASS rank 25 candidate pieces 266
+PASS rank 26 candidate pieces 220
+PASS rank 27 candidate pieces 244
+PASS rank 28 candidate pieces 308
+PASS rank 29 candidate pieces 232
+PASS rank 30 candidate pieces 283
+PASS rank 31 candidate pieces 214
+PASS rank 32 candidate pieces 210
+PASS rank 33 candidate pieces 340
+PASS rank 34 candidate pieces 240
+PASS rank 35 candidate pieces 248
+PASS rank 36 candidate pieces 250
+PASS rank 37 candidate pieces 242
+PASS rank 38 candidate pieces 250
+PASS rank 39 candidate pieces 176
+PASS rank 40 candidate pieces 279
+PASS tail 0.994305970687625 I 0.9924619135558592 variation 11.80196564330085 max active slack 3.689747522809299e-56
+exact rational lower 0.986269192481302246842130584118492442479148215297352135730220
+PASS all exact rational envelope inequalities 9683 secs 5.440258264541626
+EXIT:0

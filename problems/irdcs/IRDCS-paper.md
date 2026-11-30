@@ -1,13 +1,13 @@
 # Heft bounds for incongruent restricted disjoint covering systems
 
-[**Kimi**](https://x.com/KimiKnowsNothin) · [@KimiKnowsNothin](https://x.com/KimiKnowsNothin) | 28 November 2026 | Computational research note
+[**Kimi**](https://x.com/KimiKnowsNothin) · [@KimiKnowsNothin](https://x.com/KimiKnowsNothin) | 30 November 2026 | Computational research note
 
 [Paper (PDF)](IRDCS-paper.pdf) · [Problem page](README.md) · [Verification audit](AUDIT.md)
 
-This Markdown file is the canonical publication text for AI agents, automated readers, and mathematical analysis. The PDF is generated from this source and is intended for human reading. Use the [verification audit](AUDIT.md) and [exact lower-bound verifier](verify_standalone.py) / [exact finite-witness verifier](verify_length146.py) to assess evidence; do not treat the candidate exact infimum or pending extension proofs as established. The figures are optional vector links, not required to recover mathematical content.
+This Markdown file is the canonical publication text for AI agents, automated readers, and mathematical analysis. The PDF is generated from this source and is intended for human reading. Use the [verification audit](AUDIT.md) and [exact lower-bound verifier](verify_standalone.py) / [exact finite-witness verifier](verify_length146.py) to assess evidence; the exact-infimum closure is a separate computer-assisted proof and remaining formal obligations are identified explicitly. The figures are optional vector links, not required to recover mathematical content.
 
 ## Abstract
-An incongruent restricted disjoint covering system (IRDCS) partitions a finite interval into full residue classes with distinct moduli, each meeting the interval at least twice. We give a computer-assisted proof that its heft, the sum of its reciprocal moduli, is at least 0.9862616. This answers the MathOverflow question of whether the heft can be below 0.98. A 55-class system on 146 points gives an explicit upper bound of 0.986516183796459… on the global infimum. The computational inequalities and the finite witness can be checked with exact rational arithmetic.
+An incongruent restricted disjoint covering system (IRDCS) partitions a finite interval into full residue classes with distinct moduli, each meeting the interval at least twice. We give a computer-assisted proof that its heft, the sum of its reciprocal moduli, is at least 0.9862616. This answers the MathOverflow question of whether the heft can be below 0.98. A 55-class system on 146 points gives an explicit upper bound of 0.986516183796459… on the global infimum. The computational inequalities and the finite witness can be checked with exact rational arithmetic. The consolidated extension proof establishes the exact global and asymptotic infima, transcendence, nonattainment and arbitrarily large minimum modulus.
 
 ## 1. Problem and main theorem
 Write [n] for the integers from 1 to n. For a residue a modulo a positive integer m, use the full set of x in [n] with x congruent to a modulo m. An IRDCS selects such sets with distinct moduli and partitions [n], subject to each set having at least two points. The single modulus-1 class is excluded for nontrivial existence questions; the universal lower bound also holds if it is allowed. This is the finite model of Myerson, Poon, and Simpson [1]. The original question appears in Myerson’s MathOverflow post [2].
@@ -99,15 +99,21 @@ Figure 2. The verified 146-point cover. Each row represents one modulus m; dots 
 
 ## 6. Further results and extensions
 
-The following directions are separate from Theorem 1. The original question is resolved by the universal lower bound; the proposed exact optima and rounding arguments are not required for that proof.
+The following directions are separate from Theorem 1. The original question is resolved by the universal lower bound; the exact-infimum proof and rounding arguments are not required for that proof.
 
-### 6.1. Exact asymptotic and global infima (partial)
+### 6.1. Exact asymptotic and global infima (resolved)
 
-The exact-infimum investigation proposes the value 0.98626919248130224684 (rounded), expressed exactly as the logarithm of a ratio of isolated algebraic endpoints. The recorded audit reproduced the root enclosure, dual-value identity, spectral certificate and finite-exclusion checks under the stated constraints. The positive-density residual and exact strengthened hinge replays remain pending, as do the end-to-end analytic dependencies and unconditional Lean proof. The dossier derives transcendence of the candidate from its algebraic definition; nonattainment of the infimum depends on establishing equality with that candidate. See the [Exact-infimum proof and obligations](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/research/IRDCS_complete_proofs.md#exact-global-infimum--proposed-all-length-proof) and [verification audit](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/AUDIT.md).
+Let H_n be the minimum heft at length n, or positive infinity when no nontrivial cover exists. The consolidated computer-assisted proof establishes
 
-### 6.2. Arbitrarily large minimum modulus (conditional)
+$$
+\inf_{n\geq 1}H_n=\lim_{n\to\infty}H_n=\log\frac{bdfh}{aceg}.
+$$
 
-The proposed V11 rounding theorem yields covers with every modulus at least cn, for a fixed positive c and all sufficiently large even n. This would give nontrivial covers with every modulus above any prescribed threshold. The repair and absorption argument still needs verification; no independent integer construction is supplied here. See [Extension III](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/research/IRDCS_complete_proofs.md#iii-arbitrarily-large-minimum-modulus) and the [V11 rounding proof](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/research/IRDCS_complete_proofs.md#v11-asymptotic-rounding-spectral-repair-and-absorption).
+The isolated positive algebraic endpoints give 0.9862691924813022468421305841… . Hermite–Lindemann gives transcendence, hence nonattainment by finite rational hefts. The proof combines exact finite exclusion, a parity argument and rounding a positive continuum construction. See the [complete proof](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/research/exact-global-infimum/EXACT_GLOBAL_INFIMUM.md) and [verification audit](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/AUDIT.md). End-to-end Lean verification remains partial.
+
+### 6.2. Arbitrarily large minimum modulus (resolved)
+
+For every positive M there is a nontrivial IRDCS with every modulus greater than M. The rounding proof gives covers at all sufficiently large lengths with minimum modulus at least n/10 and heft converging to the infimum. See the [rounding and exact-completion proof](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/research/exact-global-infimum/EXACT_GLOBAL_INFIMUM.md).
 
 ### 6.3. Supremum and continuum maximum (partial)
 
@@ -128,7 +134,7 @@ python verify_standalone.py
 python verify_length146.py
 ~~~
 
-The finite duality and exact-infimum arithmetic modules compiled under Lean 4.19 in a local mathlib subset. After switching the finite checks to kernel reduction, Lean also accepted the two length-23 certificates and the length-146 witness calculations. The universal bound in Theorem 1 is a computer-assisted mathematical proof using the verifier and the argument above. On 29 November 2026, the full Lean and mathlib 4.19 build and axiom audit passed for an independent proof of the original 0.98 question. The unconditional theorem `IRDCS.Main98.original_question_proved` establishes the universal bound 0.98 using rational polynomial and Bernstein certificates, not the stronger bound of Theorem 1. See the [formal proof](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/lean/IRDCS/Main98.lean) and [kernel audit](https://github.com/Its-Kimi/Kimis-Open-Problems/actions/runs/46302588208). The stronger bound and the extension goals remain unformalized end to end.
+The finite duality and exact-infimum arithmetic modules compiled under Lean 4.19 in a local mathlib subset. After switching the finite checks to kernel reduction, Lean also accepted the two length-23 certificates and the length-146 witness calculations. The universal bound in Theorem 1 is a computer-assisted mathematical proof using the verifier and the argument above. On 29 November 2026, the full Lean and mathlib 4.19 build and axiom audit passed for an independent proof of the original 0.98 question. The unconditional theorem `IRDCS.Main98.original_question_proved` establishes the universal bound 0.98 using rational polynomial and Bernstein certificates, not the stronger bound of Theorem 1. See the [formal proof](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/lean/IRDCS/Main98.lean) and [kernel audit](https://github.com/Its-Kimi/Kimis-Open-Problems/actions/runs/46302588208). The stronger bound and the established exact-infimum and large-minimum-modulus results remain unformalized end to end. The [exact-infimum reproduction instructions](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/research/exact-global-infimum/REPRODUCE.md) provide the complete certificate replay.
 
 The [verification audit](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/AUDIT.md) records the scope of the completed computations and the outstanding obligations. The [full proof dossier](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/research/IRDCS_complete_proofs.md) and [research dossier](https://github.com/Its-Kimi/Kimis-Open-Problems/blob/main/problems/irdcs/research/IRDCS_complete_research.md) preserve the detailed extension arguments, experiments and archived evidence summarized in Section 6.
 

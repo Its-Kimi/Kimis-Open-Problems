@@ -1,0 +1,5 @@
+PASS exact maximum zone transport displacement < 3e-14
+PASS exact relative zone length change < 1e-11
+PASS continuous unitary cross-kernel / diagonal / kernel-penalty bounds
+normalized operator perturbation < 6.133946215384615e-06
+PASS transferred coercivity > 0.09

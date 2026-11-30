@@ -1,5 +1,7 @@
 # IRDCS — Complete research dossier and proof handoff
 
+> **Current result (30 November 2026):** The [exact global infimum closure](exact-global-infimum/EXACT_GLOBAL_INFIMUM.md) supersedes this historical snapshot for the exact infimum and large-minimum-modulus results. See the [current verification audit](../AUDIT.md#exact-infimum-closure). The original text and historical status descriptions below are retained for provenance.
+
 **Snapshot:** 28 November 2026. **Language:** English. **Status:** proposed computer-assisted research, not independently peer reviewed. This is a compilation of the actual archived manuscripts, code, and certificate logs from the investigation, not a new independent proof or a claim that the outstanding extensions have been solved. The complete raw data and original archive structure are supplied in `IRDCS_complete_sources.zip`.
 
 ## 0. What is currently known, what is conditional, and what remains

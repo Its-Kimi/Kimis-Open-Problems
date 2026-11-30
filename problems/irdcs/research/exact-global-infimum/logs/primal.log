@@ -1,0 +1,16 @@
+PASS polynomial kernel degree 0 dimension 4
+PASS polynomial kernel degree 1 dimension 3
+PASS polynomial kernel degree 2 dimension 1
+PASS all eight compatibility equalities as polynomial consequences of E1--E6
+PASS 38 strict exact geometric inequalities
+PASS rational density geometry, factor slopes, correction slopes, and deterministic branches
+PASS exact transfer residual < 1e-6; positivity repair bound 0.05893333333333333 and final density ratio > .06
+geometry rank 2 secs 2.628934860229492
+geometry rank 3 secs 7.409996271133423
+geometry rank 4 secs 11.183448553085327
+geometry rank 5 secs 21.34666633605957
+PASS zone-specific diagonal lower bounds
+exact rational proxy relative error 0.10269492617974817 dimension 4068 min D 0.26301029781645047
+exact integer Cholesky residual 493871537/500000000000 entry uncertainty row bound 8.136e-05
+PASS rational proxy spectral gap > .096; transfer to algebraic geometry gives > .095 with explicit perturbation bounds in note
+EXIT:0

@@ -10,7 +10,7 @@ Independent research into open problems across mathematics, physics and computer
 
 | Problem | Field | Research status | Extensions | Lean&nbsp;verification |
 | --- | --- | :---: | :---: | :--- |
-| [IRDCS heft bounds](problems/irdcs/README.md) | Number theory · Combinatorics | [![Resolved](assets/badges/irdcs/research.svg)](problems/irdcs/README.md#main-result) | [![Partial · 2/7](assets/badges/irdcs/extensions.svg)](problems/irdcs/README.md#extensions) | [![Main · Resolved](assets/badges/irdcs/lean-main.svg)](problems/irdcs/README.md#main-result-verification)<br>[![Extensions · Partial · 1/2](assets/badges/irdcs/lean-extensions.svg)](problems/irdcs/README.md#extension-verification) |
+| [IRDCS heft bounds](problems/irdcs/README.md) | Number theory · Combinatorics | [![Resolved](assets/badges/irdcs/research.svg)](problems/irdcs/README.md#main-result) | [![Partial · 4/7](assets/badges/irdcs/extensions.svg)](problems/irdcs/README.md#extensions) | [![Main · Resolved](assets/badges/irdcs/lean-main.svg)](problems/irdcs/README.md#main-result-verification)<br>[![Extensions · Partial · 1/4](assets/badges/irdcs/lean-extensions.svg)](problems/irdcs/README.md#extension-verification) |
 
 <!-- END GENERATED CATALOGUE -->
 
@@ -55,7 +55,7 @@ Read the [agent index](llms.txt) ([raw text](https://raw.githubusercontent.com/I
 
 | Problem | Field | Research status | Extensions | Lean — Main | Lean — Extensions |
 | --- | --- | --- | --- | --- | --- |
-| [IRDCS heft bounds](problems/irdcs/README.md) | Number theory · Combinatorics | Resolved | Partial · 2/7 | Resolved | Partial · 1/2 |
+| [IRDCS heft bounds](problems/irdcs/README.md) | Number theory · Combinatorics | Resolved | Partial · 4/7 | Resolved | Partial · 1/4 |
 
 <!-- END GENERATED TEXT CATALOGUE -->
 

@@ -150,9 +150,10 @@ def page_chrome(c,doc):
     c.restoreState()
 
 class Title(Flowable):
-    def __init__(self,title):
+    def __init__(self,title,publication_date):
         super().__init__()
         self.title=title
+        self.publication_date=publication_date
     def wrap(self,availWidth,availHeight):
         self.width=availWidth
         self.height=100
@@ -172,7 +173,7 @@ class Title(Flowable):
         for txt,font,color,href in [
             ('Kimi','InterSemiBold',BLUE,X),('  ·  ','InterRegular',SLATE,None),
             ('@KimiKnowsNothin','InterRegular',BLUE,X),('   |   ','InterRegular',SLATE,None),
-            ('28 November 2026','InterRegular',SLATE,None)]:
+            (self.publication_date,'InterRegular',SLATE,None)]:
             c.setFillColor(color); c.setFont(font,9.3)
             c.drawString(x,baseline,txt)
             w=pdfmetrics.stringWidth(txt,font,9.3)
@@ -423,7 +424,8 @@ def build_document(source,output,cache):
             blocks.append(tok)
         else:
             blocks.extend(p.strip() for p in re.split(r'\n\s*\n',tok) if p.strip())
-    story=[Title(title)]
+    publication_date=re.search(r'\|\s*(\d{1,2} [A-Za-z]+ \d{4})\s*\|',lines[2]).group(1)
+    story=[Title(title,publication_date)]
     current=None
     for i,block in enumerate(blocks):
         if re.match(r'^#{2,3} ',block):

@@ -1,0 +1,35 @@
+rank 2 exact enlarged-box density ratio min 0.258089 max 2.95373
+rank 3 exact enlarged-box density ratio min 0.133219 max 26.1125
+rank 4 exact enlarged-box density ratio min 0.29968 max 11.3282
+rank 5 exact enlarged-box density ratio min 0.155088 max 139.708
+rank 2 exact polygon cells 28040
+  processed 20000 contributions 97836
+base rank 2 complete 137253
+correction rank 2 complete 228851
+rank 3 exact polygon cells 72587
+  processed 20000 contributions 388713
+  processed 40000 contributions 548638
+  processed 60000 contributions 708557
+base rank 3 complete 809213
+correction rank 3 complete 991911
+rank 4 exact polygon cells 41971
+  processed 20000 contributions 1194415
+  processed 40000 contributions 1396266
+base rank 4 complete 1416495
+correction rank 4 complete 1674085
+rank 5 exact polygon cells 55606
+  processed 20000 contributions 1953975
+  processed 40000 contributions 2233880
+base rank 5 complete 2452178
+correction rank 5 complete 2753398
+zone 0 events 118790 residual bound 2.10055e-06
+zone 1 events 64108 residual bound 7.77671e-07
+zone 2 events 229791 residual bound 9.92885e-06
+zone 3 events 400831 residual bound 1.24326e-05
+zone 4 events 22075 residual bound 2.99887e-07
+zone 5 events 71614 residual bound 3.24861e-06
+zone 6 events 41037 residual bound 3.20101e-06
+zone 7 events 48906 residual bound 1.97966e-06
+exact residual sup 1.24326e-05 L2 bound 1.00437e-06 rounding 2.20273e-33 intervals 997152
+PASS exact polynomial marginal certificate; residual sup < 1/30000, L2 < 1/100000 (up to coefficient rounding)
+EXIT:0

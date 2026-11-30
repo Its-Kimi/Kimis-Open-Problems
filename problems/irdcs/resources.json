@@ -8,7 +8,17 @@
     {
       "label": "Research revisions",
       "path": "research/README.md",
-      "description": "Latest archived manuscript per research lineage, descriptive revision titles, and original version provenance."
+      "description": "Current consolidated proofs and archived manuscripts by research lineage, with original version provenance."
+    },
+    {
+      "label": "Exact global infimum",
+      "path": "research/exact-global-infimum/EXACT_GLOBAL_INFIMUM.md",
+      "description": "Complete computer-assisted proof of the exact global and asymptotic infima, transcendence, nonattainment and arbitrarily large minimum modulus."
+    },
+    {
+      "label": "Exact-infimum reproduction",
+      "path": "research/exact-global-infimum/REPRODUCE.md",
+      "description": "Replay instructions, independent verification programs, immutable archive inputs and exact-arithmetic logs."
     },
     {
       "label": "Exact lower-bound verifier",
@@ -23,7 +33,7 @@
     {
       "label": "Proof dossier",
       "path": "research/IRDCS_complete_proofs.md",
-      "description": "Detailed exact-infimum candidate, supremum bounds, rounding, extensions and inherited arguments; distinguish these from established publication claims."
+      "description": "Historical detailed manuscripts and inherited arguments; see the exact-infimum closure for the current proof."
     },
     {
       "label": "Complete research dossier",

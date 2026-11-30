@@ -1,0 +1,5 @@
+PASS common root, zone ordering, fixed-label separation and deterministic branches
+PASS exact density-proxy zone/jump displacement < 1e-16; all subinterval length ratios < 1e-12 from one
+PASS signed 64/128-bit clipping arithmetic envelope, max input knot count 10168
+PASS lattice gradient bounds and reciprocal quadrature constant < 1; outward constant 0.7504001734362495
+PASS all closure interfaces

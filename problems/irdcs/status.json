@@ -54,10 +54,10 @@
       "id": "exact-infimum",
       "title": "Exact asymptotic and global infima",
       "research": {
-        "status": "partial",
+        "status": "resolved",
         "evidence": [
-          "research/IRDCS_complete_proofs.md#exact-global-infimum--proposed-all-length-proof",
-          "AUDIT.md#outstanding-checks"
+          "research/exact-global-infimum/EXACT_GLOBAL_INFIMUM.md",
+          "AUDIT.md#exact-infimum-closure"
         ]
       },
       "lean": {
@@ -72,9 +72,10 @@
       "id": "large-minimum-modulus",
       "title": "Arbitrarily large minimum modulus",
       "research": {
-        "status": "partial",
+        "status": "resolved",
         "evidence": [
-          "research/IRDCS_complete_proofs.md#iii-arbitrarily-large-minimum-modulus"
+          "research/exact-global-infimum/EXACT_GLOBAL_INFIMUM.md",
+          "AUDIT.md#exact-infimum-closure"
         ]
       },
       "lean": {

@@ -1,0 +1,74 @@
+PASS unique stationary point in radius 1e-60 contraction 2.263293000090495e-54 center displacement 3.032739165230488e-70
+cost interval 0.98626919248130224684213058411849244247914821529935213573019289976834 0.98626919248130224684213058411849244247914821529935213573024760624854
+All certificate inequalities exact. No primal feasibility claim.
+stationary elimination obtained
+PASS exact algebraic endpoint and switch equalities
+PASS rank 2 234 symbolic zeros 17 sec 6.135744571685791
+PASS rank 3 184 symbolic zeros 17 sec 8.546171188354492
+PASS rank 4 318 symbolic zeros 17 sec 13.298250913619995
+PASS rank 5 234 symbolic zeros 17 sec 17.49103617668152
+PASS exact nonnegative envelope on active bands
+PASS exact algebraic tail k>=41 and uniform background 0.994305970687625
+PASS uniform comparison to rational proxy, error < 2.03e-38
+PASS exact symbolic dual value: integral weight = sum integral envelopes, without using any primal feasibility theorem
+PASS rank 6 candidate pieces 228
+PASS rank 7 candidate pieces 289
+PASS rank 8 candidate pieces 250
+PASS rank 9 candidate pieces 186
+PASS rank 10 candidate pieces 337
+PASS rank 11 candidate pieces 254
+PASS rank 12 candidate pieces 261
+PASS rank 13 candidate pieces 218
+PASS rank 14 candidate pieces 242
+PASS rank 15 candidate pieces 218
+PASS rank 16 candidate pieces 277
+PASS rank 17 candidate pieces 233
+PASS rank 18 candidate pieces 224
+PASS rank 19 candidate pieces 257
+PASS rank 20 candidate pieces 220
+PASS rank 21 candidate pieces 202
+PASS rank 22 candidate pieces 279
+PASS rank 23 candidate pieces 194
+PASS rank 24 candidate pieces 317
+PASS rank 25 candidate pieces 266
+PASS rank 26 candidate pieces 220
+PASS rank 27 candidate pieces 244
+PASS rank 28 candidate pieces 308
+PASS rank 29 candidate pieces 232
+PASS rank 30 candidate pieces 283
+PASS rank 31 candidate pieces 214
+PASS rank 32 candidate pieces 210
+PASS rank 33 candidate pieces 340
+PASS rank 34 candidate pieces 240
+PASS rank 35 candidate pieces 248
+PASS rank 36 candidate pieces 250
+PASS rank 37 candidate pieces 242
+PASS rank 38 candidate pieces 250
+PASS rank 39 candidate pieces 176
+PASS rank 40 candidate pieces 279
+PASS all high rank proxy inequalities with 1e-4 strict margin 8688
+stationary elimination obtained
+PASS exact algebraic endpoint and switch equalities
+PASS rank 2 80 symbolic zeros 7 sec 0.5294086933135986
+PASS rank 3 48 symbolic zeros 7 sec 0.916132926940918
+PASS rank 4 218 symbolic zeros 7 sec 3.477759838104248
+PASS rank 5 112 symbolic zeros 7 sec 5.387775421142578
+PASS band-edge slopes > 1/2, interior penalty > 1/2500
+PASS one-sided quadrature budget < 0.4/n^2 for n>=1001, jumps 9.308122175819182 TV2 625.1496163305084
+PASS exact outward scan constants
+PASS rank 2 allowed cells 293 excluded cells 775 minimum certified proxy gap 6.8845319168782306e-09
+PASS rank 3 allowed cells 254 excluded cells 579 minimum certified proxy gap 1.9435921706999562e-08
+PASS rank 4 allowed cells 123 excluded cells 564 minimum certified proxy gap 6.884570135028222e-09
+PASS rank 5 allowed cells 178 excluded cells 601 minimum certified proxy gap 1.9435959925149555e-08
+PASS exact slopes and budget; odd-middle slack lower bound 0.45145092879061494 budget upper 0.3879
+PASS even-middle point quadrature lower 0.419208444158692 modulus quadrature upper 0.3879519167492649
+PASS all constants for seven-zone proof at n >= 100000000000000000000
+PASS exact slopes and budget; odd-middle slack lower bound 0.45145092879061494 budget upper 0.3879
+PASS even-middle point quadrature lower 0.419208444158692 modulus quadrature upper 0.3879519167492649
+PASS all constants for seven-zone proof at n >= 100000000000000000000
+PASS folded prefix formulas (direct integer checks n<=100)
+PASS polygon rank 2 allowed 72 excluded 160 min gap 6.8845319168782306e-09
+PASS polygon rank 3 allowed 24 excluded 62 min gap 1.9435921706999562e-08
+PASS polygon rank 4 allowed 15 excluded 82 min gap 6.884570135028222e-09
+PASS polygon rank 5 allowed 18 excluded 98 min gap 1.9435959925149555e-08
+EXIT:0

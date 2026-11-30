@@ -4,6 +4,14 @@
 
 This index presents the archived research manuscripts by mathematical contribution. Original version IDs and source files are retained for provenance. A latest revision is not necessarily a completed or verified result.
 
+## Current exact-infimum proof
+
+**Exact global infimum — 30 November 2026 closure**
+
+[Complete proof](exact-global-infimum/EXACT_GLOBAL_INFIMUM.md) · [Replay instructions](exact-global-infimum/REPRODUCE.md) · [Verification audit](../AUDIT.md#exact-infimum-closure)
+
+The consolidated proof establishes the exact global and asymptotic infima, transcendence, nonattainment and arbitrarily large minimum modulus. It completes the V22 certificate chain and supplies the analytic upper-bound proof. Full formalization in Lean remains partial.
+
 ## Latest archived revisions
 
 **Exact global infimum — Latest archived revision**
@@ -12,7 +20,7 @@ This index presents the archived research manuscripts by mathematical contributi
 
 Original ID: V22 · Manuscript dated 27 November 2026.
 
-The newest archived revision in the exact-infimum lineage proposes the all-length proof. Equality with the candidate remains unestablished pending the residual, strengthened hinge replay and inherited analytic obligations; see the [current audit](../AUDIT.md#outstanding-checks).
+This is the historical all-length manuscript whose proof obligations are discharged in the current closure above. The original archive is retained unchanged.
 
 **Supremum — Latest archived revision of a separate investigation**
 
@@ -24,7 +32,7 @@ The universal upper bound is established by the reproduced computational argumen
 
 ## Current publication and later verification
 
-The [published paper](../IRDCS-paper.md) establishes the stronger lower bound 0.9862616. The [29 November 2026 Lean kernel audit](../lean/README.md#original-question) establishes the original 0.98 question independently. This is a later formal-verification milestone, not a new exact-infimum manuscript or a verification of the full latest archive. See [History](../../../HISTORY.md) for publication and verification dates.
+The [published paper](../IRDCS-paper.md) preserves the standalone lower bound 0.9862616 and summarizes the exact-infimum closure. The [29 November 2026 Lean kernel audit](../lean/README.md#original-question) establishes the original 0.98 question independently. This is a later formal-verification milestone, not a new exact-infimum manuscript or a verification of the full latest archive. See [History](../../../HISTORY.md) for publication and verification dates.
 
 <details>
 <summary>Earlier revisions and inherited arguments</summary>
@@ -41,9 +49,9 @@ The following records are in descending version order within the infimum-related
 | [Exact rational bands](IRDCS_complete_proofs.md#v16-exact-rational-bands) | V16 | Historical intermediate revision. |
 | [Four-band structure](IRDCS_complete_proofs.md#v15-four-band-structure) | V15 | Historical intermediate revision. |
 | [Strong duality and quantitative repair](IRDCS_complete_proofs.md#v14-strong-duality-and-quantitative-repair) | V14 | Inherited supporting argument. |
-| [Measure LP, compactness and generalized rounding](IRDCS_complete_proofs.md#v13-measure-lp-compactness-and-generalized-rounding) | V13 | Proposed rounding bridge; audit obligations remain. |
+| [Measure LP, compactness and generalized rounding](IRDCS_complete_proofs.md#v13-measure-lp-compactness-and-generalized-rounding) | V13 | Historical rounding bridge; the required finite-rank case is established in the closure. |
 | [Certified bounds](IRDCS_complete_proofs.md#v12-certified-bounds) | V12 | Historical bounds. |
-| [Asymptotic rounding, spectral repair and absorption](IRDCS_complete_proofs.md#v11-asymptotic-rounding-spectral-repair-and-absorption) | V11 | Inherited rounding proposal; not independently discharged. |
+| [Asymptotic rounding, spectral repair and absorption](IRDCS_complete_proofs.md#v11-asymptotic-rounding-spectral-repair-and-absorption) | V11 | Historical rounding argument; superseded for the infimum by the closure. |
 | [Lower-bound certificate](IRDCS_complete_proofs.md#v11-lower-bound-certificate) | V11 | Supporting lower-bound argument. |
 
 The [algebraic root and contact problem](IRDCS_complete_proofs.md#v17-candidate-as-inherited-by-v18-algebraic-root-and-contact-problem) is the inherited form of the V17 candidate used by V18.
